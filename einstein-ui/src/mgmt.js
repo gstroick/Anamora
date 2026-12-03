@@ -3,12 +3,13 @@ import { h, money, pretty, hhmm, hex } from './util.js';
 import { chip, btn, card, kv, empty } from './ui.js';
 import { db } from './store.js';
 import { quoteTotals, INTAKE_STATES } from './domain.js';
+import { caseRate } from './taxrates.js';
 import { sec, verifyAll, tamper } from './pqc.js';
 
 export function dashboard(ctx) {
   const open = db.cases.filter((c) => !['closed', 'completed'].includes(c.state));
-  const secured = db.cases.filter((c) => c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled).total, 0);
-  const pending = db.cases.filter((c) => !c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled).total, 0);
+  const secured = db.cases.filter((c) => c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled, caseRate(c).total).total, 0);
+  const pending = db.cases.filter((c) => !c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled, caseRate(c).total).total, 0);
   const reorder = db.inventory.filter((i) => i.qty <= i.reorder), hot = db.temps.filter((t) => t.c < t.min || t.c > t.max);
   const open_disc = db.cs.discrepancies.filter((d) => d.open).length, custody = db.aftercare.filter((a) => a.state !== 'aftercare_complete').length, holds = db.aftercare.filter((a) => a.hold).length;
   const by = INTAKE_STATES.map((s) => [s, db.cases.filter((c) => c.state === s).length]).filter(([, n]) => n); const max = Math.max(1, ...by.map(([, n]) => n));

@@ -63,7 +63,7 @@ export function validateUse(container, e) {
   return p;
 }
 
-// ---- Quote and tax: money in integer cents; rate in 1/100,000 units (6.875% = 6875). PLACEHOLDER rate. ----
+// ---- Quote and tax: money in integer cents; rate in 1/100,000 units (6.875% = 6875). state rate; local rates come from taxrates.js. ----
 export const TAX_RATE = 6875;
 export const QUOTE_CATALOG = [
   { id: 'cremation_private', label: 'Private cremation', cents: 24500, kind: 'cremation' },
@@ -72,13 +72,13 @@ export const QUOTE_CATALOG = [
   { id: 'paw_print', label: 'Paw print keepsake', cents: 6500, kind: 'memorial' },
   { id: 'visit', label: 'In-home visit', cents: 34500, kind: 'service' },
 ];
-export function taxLine(cents, kind) {
-  const rate = kind === 'cremation' || kind === 'service' ? 0 : TAX_RATE; // MN DOR: cremation service not taxable; urns taxable
+export function taxLine(cents, kind, combined = TAX_RATE) {
+  const rate = kind === 'cremation' || kind === 'service' ? 0 : combined; // MN DOR: cremation service not taxable; urns taxable
   const num = cents * rate; let q = Math.floor(num / 100000); if ((num % 100000) * 2 >= 100000) q += 1; return q;
 }
-export function quoteTotals(ids, bundled) {
+export function quoteTotals(ids, bundled, combined = TAX_RATE) {
   const items = QUOTE_CATALOG.filter((i) => ids.includes(i.id));
   const sub = items.reduce((s, i) => s + i.cents, 0);
-  const tax = items.reduce((s, i) => s + taxLine(i.cents, bundled && i.kind === 'cremation' && ids.includes('urn_standard') ? 'urn' : i.kind), 0);
+  const tax = items.reduce((s, i) => s + taxLine(i.cents, bundled && i.kind === 'cremation' && ids.includes('urn_standard') ? 'urn' : i.kind, combined), 0);
   return { items, sub, tax, total: sub + tax };
 }

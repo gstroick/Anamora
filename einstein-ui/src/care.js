@@ -2,7 +2,8 @@
 import { h, pretty, money, hhmm } from './util.js';
 import { field, check, chip, btn, card, kv, empty, form } from './ui.js';
 import { db, getCase, actions, toast } from './store.js';
-import { RFS_ITEMS, rfsMissing, intakeGuard, nextIntake, QUOTE_CATALOG, quoteTotals, TAX_RATE } from './domain.js';
+import { RFS_ITEMS, rfsMissing, intakeGuard, nextIntake, QUOTE_CATALOG, quoteTotals } from './domain.js';
+import { COUNTIES, caseRate, guessJurisdiction, fmtPct, RATES_EFFECTIVE } from './taxrates.js';
 
 const stateKind = (s) => (['ready_for_service', 'scheduled', 'completed'].includes(s) ? 'good' : ['inquiry', 'contact_attempted'].includes(s) ? 'info' : 'warn');
 export function queue(ctx) {
@@ -35,7 +36,7 @@ export function newCase(ctx) {
 export function detail(ctx) {
   const c = getCase(ctx.id); if (!c) return empty('Case not found.');
   const to = nextIntake(c.state), why = to ? intakeGuard(c, to) : null, miss = rfsMissing(c);
-  const t = quoteTotals(c.quote, c.bundled);
+  const jr = caseRate(c), t = quoteTotals(c.quote, c.bundled, jr.total), cj = c.taxJ || guessJurisdiction(c.address) || { county: 'other', city: '' };
   return h('div', { class: 'stack' },
     h('div', { class: 'toolbar' }, btn('Back to queue', () => ctx.go('queue'), 'ghost'), h('div', { class: 'grow' }),
       to ? btn(`Move to ${pretty(to)}`, () => actions.advanceCase(c.id), why ? 'secondary' : 'primary', { 'data-primary': '' }) : null),
@@ -48,8 +49,16 @@ export function detail(ctx) {
     h('div', { class: 'two' },
       card('Quote', h('div', {}, QUOTE_CATALOG.map((i) => check(`${i.label} · ${money(i.cents)}`, c.quote.includes(i.id), (v) => actions.setQuote(c.id, v ? [...c.quote, i.id] : c.quote.filter((x) => x !== i.id), c.bundled))),
         check('Sold as one bundled price (cremation plus urn)', c.bundled, (v) => actions.setQuote(c.id, c.quote, v)),
-        h('div', { class: 'totals' }, kv('Subtotal', money(t.sub)), kv(`Tax (${(TAX_RATE / 1000).toFixed(3)}% placeholder)`, money(t.tax)), kv('Total', money(t.total))),
-        h('p', { class: 'hint' }, 'Cremation service is not taxable and urns are; a one-price bundle is wholly taxable. Rates need accountant approval.'))),
+        h('div', { class: 'sublist' }, h('h4', {}, 'Tax location'),
+          h('div', { class: 'grid' },
+            h('div', { class: 'field' }, h('label', { for: 'tx-county' }, 'County'), h('div', { class: 'ctl' }, h('select', { id: 'tx-county', onChange: (e) => { const k = e.target.value; actions.setTaxJ(c.id, k, k === 'other' ? '' : Object.keys(COUNTIES[k].cities)[0]); } },
+              [['other', 'Outside metro (state rate only)'], ...Object.entries(COUNTIES).map(([k, v]) => [k, v.label])].map(([k, l]) => h('option', { value: k, selected: k === cj.county }, l))))),
+            h('div', { class: 'field' }, h('label', { for: 'tx-city' }, 'City or township'), h('div', { class: 'ctl' }, h('select', { id: 'tx-city', disabled: cj.county === 'other', onChange: (e) => actions.setTaxJ(c.id, cj.county, e.target.value) },
+              cj.county === 'other' ? [h('option', {}, 'Not applicable')] : Object.keys(COUNTIES[cj.county].cities).map((n) => h('option', { value: n, selected: n === cj.city }, n.replace('*', ''))))))),
+          h('p', { class: 'hint' }, c.taxJ ? 'Set manually. ' : 'Matched from the service address. ', jr.known ? '' : 'No metro match: state rate only. ', jr.straddle ? 'This city spans more than one taxing area; confirm by street address. ' : '', c.taxJ ? btn('Use address match', () => actions.setTaxJ(c.id, 'auto'), 'ghost') : null)),
+        h('div', { class: 'totals' }, kv('Subtotal', money(t.sub)), kv(`Sales tax (${fmtPct(jr.total)})`, money(t.tax)), kv('Total', money(t.total))),
+        h('details', {}, h('summary', {}, 'Rate breakdown'), jr.parts.map(([l, r]) => kv(l, fmtPct(r)))),
+        h('p', { class: 'hint' }, `Rates effective ${RATES_EFFECTIVE} (MN Dept. of Revenue metro guide). Cremation service is not taxable and urns are; a one-price bundle is wholly taxable. Confirm with your accountant and the DOR rate calculator.`))),
       card('Contact log', h('div', {}, form([
         field({ label: 'Channel', name: 'channel', options: ['phone', 'text', 'email', 'in person'] }),
         field({ label: 'Note', name: 'text', rows: 3, required: true, full: true }),

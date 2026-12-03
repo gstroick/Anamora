@@ -71,6 +71,7 @@ export const actions = {
   async setFlag(id, k, v) { getCase(id).flags[k] = v; await signed('rfs_flag', id, { k, v }); notify(); },
   async addLog(id, text, channel) { getCase(id).log.unshift({ at: Date.now(), text, channel }); await signed('contact_log', id, { channel }); notify(); },
   async toggleTask(id, i) { const t = getCase(id).tasks[i]; t.done = !t.done; await signed('task', id, { i, done: t.done }); notify(); },
+  async setTaxJ(id, county, city) { const c = getCase(id); c.taxJ = county === 'auto' ? null : { county, city }; await signed('tax_jurisdiction', id, { county, city }); notify(); },
   async setQuote(id, ids, bundled) { const c = getCase(id); c.quote = ids; c.bundled = bundled; await signed('quote', id, { ids }); notify(); },
   async advanceAftercare(id) {
     const a = db.aftercare.find((x) => x.id === id), to = nextAftercare(a.state); if (!to) return toast('Case is complete', 'warn');
