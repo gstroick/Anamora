@@ -1,0 +1,1 @@
+{"name":"einstein-ui","version":"0.1.0","private":true,"type":"module","scripts":{"build":"esbuild src/main.js --bundle --minify --format=iife --outfile=public/app.js"},"dependencies":{"@noble/hashes":"2.4.0","@noble/post-quantum":"0.7.1"},"devDependencies":{"esbuild":"*"}}
