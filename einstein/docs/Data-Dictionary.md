@@ -2,9 +2,130 @@
 
 Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 101 tables and 7 reporting views, listed with the schema as prefix.
 
+
+
+## Table index
+
+| Table | Purpose | Columns |
+|---|---|---|
+| `casework.case_file` | Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags. | 31 |
+| `casework.case_state_history` | Append-only log of every case state change with actor, time and reason. | 7 |
+| `casework.case_task` | Task on a case, with owner and due time; a task can block Ready for Service. | 8 |
+| `casework.contact_log` | Each call, text or email attempt to or from the family, and whether it connected. | 8 |
+| `casework.intake_data_point` | Individual intake facts (code, category, value, source) with a status and a blocks-progress flag. | 10 |
+| `casework.records_request` | Request for the pet's records from a referring clinic, from authorization to receipt. | 8 |
+| `casework.rfs_checklist` | Ready for Service checklist item per case: satisfied, who verified and when. | 6 |
+| `casework.safety_review` | Safety review of reported facts (for example a bite or access risk) with disposition and conditions. | 9 |
+| `casework.vet_review` | Clinical question put to a veterinarian during intake, with urgency and decision. | 7 |
+| `comms.complaint` | Complaint or concern from any source, with owner, resolution and a hold on surveys. | 11 |
+| `comms.message` | Outbound or inbound message record (channel, template, provider id, delivery status); body is stored by reference. | 11 |
+| `comms.survey` | One survey instance sent for a case, with hashed access token, schedule and completion times. | 11 |
+| `comms.survey_question` | Question within a survey template, with position, kind and topic. | 6 |
+| `comms.survey_response` | Answer (score or text) to one question of one survey. | 4 |
+| `comms.survey_template` | Versioned survey template with send delay and active flag. | 5 |
+| `cs.container` | Controlled-substance container (vial or bottle) with lot, expiry, balance, holder and DEA receiving references. | 15 |
+| `cs.destruction` | Destruction of controlled-substance quantity, with method, witness and DEA Form 41 reference. | 8 |
+| `cs.discrepancy` | Open discrepancy found at reconciliation, with facts, escalation and resolution. | 9 |
+| `cs.drug_product` | Drug catalogue entry: schedule, concentration, NDC and storage temperature range. | 10 |
+| `cs.field_transfer` | Daily transfer of a container to a veterinarian's vehicle, with starting balance, signed acceptance and return balance. | 11 |
+| `cs.inventory_count` | Header of an open- or close-of-business controlled-substance count, with counter and witness. | 6 |
+| `cs.inventory_count_line` | Counted versus book quantity for one container in a count. | 4 |
+| `cs.loss_report` | Loss or theft report with circumstances and DEA, police and Board of Pharmacy notifications. | 11 |
+| `cs.reconciliation` | End-of-day reconciliation of expected versus physical balance with the variance. | 8 |
+| `cs.storage_area` | Approved controlled-substance or temperature-controlled storage area, with approved temperature range. | 7 |
+| `cs.temperature_excursion` | Period a storage area was outside its approved range, with peak, cause and disposition of affected containers. | 10 |
+| `cs.temperature_reading` | Time-stamped temperature and humidity reading from a logger device. | 6 |
+| `cs.use_entry` | Append-only ledger line for each draw, administration and waste, with running balance, witness and consent link. | 14 |
+| `custody.aftercare_case` | Aftercare case for one pet: current state (18 states), disposition plan, hold and hand-off acceptance. | 11 |
+| `custody.aftercare_gate` | Aftercare gate passed (number, who, when, evidence), including conditional passes. | 6 |
+| `custody.aftercare_state_history` | Append-only log of aftercare state changes with actor and reason. | 7 |
+| `custody.clinic_notification` | Notification sent to the referring clinic about the case outcome. | 6 |
+| `custody.crematory_transfer` | Hand-off of remains to a crematory on a route, with receipt reference and package condition. | 7 |
+| `custody.crematory_transfer_item` | One custody tag within a crematory transfer, with acceptance and completion references. | 5 |
+| `custody.custody_event` | Append-only chain-of-custody event for a tag: who, verified by, where, when, how. | 13 |
+| `custody.custody_tag` | Custody tag (code, business date, case, patient, cremation type) issued to travel with the remains. | 10 |
+| `custody.memorial_item` | Memorial item for an aftercare case (type, engraving, quality check), linked to inventory and price. | 9 |
+| `custody.release_record` | Return of remains to the family: recipient, identity check, signature and tag match. | 8 |
+| `custody.return_appointment` | Scheduled return of remains (delivery or pick-up) with window, assignee and status. | 8 |
+| `custody.storage_location` | Place where remains are held (storage area or vehicle) for custody movements. | 5 |
+| `fin.accounting_sync` | Status and retry log for syncing an entity to the accounting system. | 8 |
+| `fin.invoice` | Invoice for a case with subtotal, tax, adjustments and amount due in cents. | 10 |
+| `fin.invoice_line` | Invoice line with quantity, unit price, tax code and tax. | 8 |
+| `fin.payment` | Payment against an invoice, with Stripe references, collector device and idempotency key. | 12 |
+| `fin.payment_exception` | Approved exception to payment rules (kind, amount, approver authority, reason). | 8 |
+| `fin.price_item` | Price list entry per jurisdiction with SKU, tax code and effective dates. | 10 |
+| `fin.quote` | Versioned quote for a case with total, tax, mandatory-fee disclosure and acceptance. | 11 |
+| `fin.quote_line` | Quote line, optional or bundled, with price and tax. | 9 |
+| `fin.refund` | Refund against a payment, with approver and Stripe reference. | 8 |
+| `hr.availability` | Employee availability or time-off window. | 5 |
+| `hr.credential` | Employee license or registration (type, jurisdiction, encrypted identifier, expiry, verification). | 8 |
+| `hr.employee` | Employee record linked to the identity provider; contact details and employment dates. | 10 |
+| `hr.employee_role` | Role granted to an employee with grant and revoke times (drives access control). | 5 |
+| `inv.cycle_count` | Scheduled inventory cycle count with counter and approver. | 6 |
+| `inv.cycle_count_line` | Expected, counted and variance quantity per item and lot in a cycle count. | 6 |
+| `inv.daily_readiness` | Evening readiness check for tomorrow's vehicle: route, kits, vehicle, paperwork, sanitation and exceptions. | 11 |
+| `inv.item` | Inventory item with SKU, unit cost, lot tracking, reorder point, par level and default supplier. | 15 |
+| `inv.kit` | Visit kit built for an appointment, with bag size and special-request items. | 7 |
+| `inv.kit_line` | Item and quantity within a kit. | 3 |
+| `inv.lot` | Lot of an item with lot number, expiry and quarantine flag. | 5 |
+| `inv.po_line` | Purchase-order line with ordered and received quantity and unit cost. | 6 |
+| `inv.purchase_order` | Purchase order to a supplier with status, approver and expected date. | 9 |
+| `inv.receipt` | Receipt of goods against a PO line into a lot, linked to a controlled-substance container when applicable. | 7 |
+| `inv.stock_balance` | Current quantity per item, location and lot. | 4 |
+| `inv.stock_location` | Stock location (shelf, room or vehicle). | 4 |
+| `inv.stock_movement` | Ledger of stock movements between locations or to a visit, with type, quantity and mover. | 11 |
+| `party.address` | Service or billing address with access notes, pet location, safety notes and encrypted access code. | 16 |
+| `party.client` | Client (pet owner) contact record with channel preferences and consent times; supports anonymization. | 15 |
+| `party.clinic_contact` | Named contact at a referring clinic. | 6 |
+| `party.crematory_partner` | Crematory partner with license reference and integration mode. | 7 |
+| `party.patient` | Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic. | 18 |
+| `party.referring_clinic` | Referring veterinary clinic with contact and relationship notes. | 8 |
+| `party.supplier` | Supplier, including whether it is DEA registered, with accounting vendor id. | 7 |
+| `platform.audit_log` | Append-only, hash-chained audit trail of actions with before and after data. | 11 |
+| `platform.device` | Registered phone or tablet or printer with capabilities, versions and remote-wipe time. | 9 |
+| `platform.document` | Stored document reference (storage key, SHA-256, type) with retention date. | 9 |
+| `platform.integration_log` | Log of calls to external systems with status and error code; no PHI. | 9 |
+| `platform.outbox_event` | Transactional outbox event waiting to be published to integrations. | 8 |
+| `platform.privacy_request` | Client privacy request (access, deletion) with due date, outcome and legal hold. | 8 |
+| `platform.report_snapshot` | Frozen report output for a period, for reproducible management and compliance reports. | 7 |
+| `platform.stripe_webhook_event` | Stripe webhook event id, used to process each event once. | 4 |
+| `platform.sync_conflict` | Offline sync conflict with both versions kept until a person resolves it. | 8 |
+| `ref.jurisdiction` | Tree of jurisdictions (country, state, metro, county) via parent id. | 6 |
+| `ref.policy` | Dated, approved policy rule per jurisdiction (value as JSON with citation). | 10 |
+| `ref.service_area_zip` | ZIP codes within a service region, with county. | 3 |
+| `ref.service_region` | Service region with launch date and active flag. | 5 |
+| `ref.tax_code` | Tax code and rate in basis points per jurisdiction with effective dates. | 8 |
+| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 9 |
+| `sched.route` | Daily route for a team with draft and approval and optimizer version. | 8 |
+| `sched.route_stop` | Ordered stop on a route with planned and actual times and override reason. | 9 |
+| `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 5 |
+| `sched.vehicle` | Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags. | 6 |
+| `visit.consent_record` | Signed consent with template version, signer, authority check, signature image and witness. | 11 |
+| `visit.escalation` | Escalation raised during a visit to the Medical Director, with guidance and resolution. | 8 |
+| `visit.guide_note` | Guide's note on memorial activities, family notes and pauses completed. | 7 |
+| `visit.incident_report` | Incident report for a visit or case, with escalation and closure. | 9 |
+| `visit.medical_record` | Clinical record for the visit; locks when signed (changes then use addenda). | 16 |
+| `visit.medical_record_addendum` | Append-only addendum to a signed medical record. | 5 |
+| `visit.medication_administration` | Medication given during the visit, linked to the controlled-substance use entry. | 9 |
+| `visit.records_release` | Request to release the medical record, with due date and release time. | 6 |
+| `visit.visit` | In-home visit with arrival and departure, participants, offline capture and sync time. | 13 |
+
+Each table below carries an entry (purpose, keys, relationships, integrity rules) followed by its column list. The diagrams `diagrams/Einstein-Database-Schema.svg` and `diagrams/Einstein-Object-Architecture.svg` show the same design visually.
+
 ## Schema casework
 
 ### casework.case_file
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags.
+
+- **Primary key:** `case_id`  ·  **Columns:** 31
+- **References:** `hr.employee`, `party.address`, `party.client`, `party.patient`, `party.referring_clinic`, `ref.jurisdiction`
+- **Referenced by:** `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `comms.message`, `comms.survey`, `custody.aftercare_case`, `custody.clinic_notification`, `custody.custody_tag`, `fin.invoice`, `fin.payment_exception`, `fin.quote`, `platform.document`, `sched.appointment`, `visit.incident_report`, `visit.visit`
+- **Integrity:** State changes are written to `casework.case_state_history` by trigger `trg_case_state`.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -42,6 +163,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### casework.case_state_history
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only log of every case state change with actor, time and reason.
+
+- **Primary key:** `history_id`  ·  **Columns:** 7
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+- **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | history_id | uuid | no | PK |
@@ -53,6 +185,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | reason | text | yes |  |
 
 ### casework.case_task
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Task on a case, with owner and due time; a task can block Ready for Service.
+
+- **Primary key:** `task_id`  ·  **Columns:** 8
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -67,6 +209,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### casework.contact_log
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Each call, text or email attempt to or from the family, and whether it connected.
+
+- **Primary key:** `contact_id`  ·  **Columns:** 8
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | contact_id | uuid | no | PK |
@@ -79,6 +231,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | employee_id | uuid | yes | FK to hr.employee |
 
 ### casework.intake_data_point
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Individual intake facts (code, category, value, source) with a status and a blocks-progress flag.
+
+- **Primary key:** `data_point_id`  ·  **Columns:** 10
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -95,6 +257,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### casework.records_request
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Request for the pet's records from a referring clinic, from authorization to receipt.
+
+- **Primary key:** `request_id`  ·  **Columns:** 8
+- **References:** `casework.case_file`, `hr.employee`, `party.referring_clinic`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | request_id | uuid | no | PK |
@@ -108,6 +280,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### casework.rfs_checklist
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Ready for Service checklist item per case: satisfied, who verified and when.
+
+- **Primary key:** `case_id`, `item_no`  ·  **Columns:** 6
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | case_id | uuid | no | PK, FK to casework.case_file |
@@ -118,6 +300,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | note | text | yes |  |
 
 ### casework.safety_review
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Safety review of reported facts (for example a bite or access risk) with disposition and conditions.
+
+- **Primary key:** `review_id`  ·  **Columns:** 9
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -141,6 +333,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### casework.vet_review
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Clinical question put to a veterinarian during intake, with urgency and decision.
+
+- **Primary key:** `vet_review_id`  ·  **Columns:** 7
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | vet_review_id | uuid | no | PK |
@@ -154,6 +356,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 ## Schema comms
 
 ### comms.complaint
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Complaint or concern from any source, with owner, resolution and a hold on surveys.
+
+- **Primary key:** `complaint_id`  ·  **Columns:** 11
+- **References:** `casework.case_file`, `comms.survey`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -171,6 +383,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### comms.message
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Outbound or inbound message record (channel, template, provider id, delivery status); body is stored by reference.
+
+- **Primary key:** `message_id`  ·  **Columns:** 11
+- **References:** `casework.case_file`, `party.client`, `party.referring_clinic`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | message_id | uuid | no | PK |
@@ -186,6 +408,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | status | text | no |  |
 
 ### comms.survey
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** One survey instance sent for a case, with hashed access token, schedule and completion times.
+
+- **Primary key:** `survey_id`  ·  **Columns:** 11
+- **References:** `casework.case_file`, `comms.survey_template`, `party.referring_clinic`, `sched.team`
+- **Referenced by:** `comms.complaint`, `comms.survey_response`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -203,6 +435,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### comms.survey_question
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Question within a survey template, with position, kind and topic.
+
+- **Primary key:** `question_id`  ·  **Columns:** 6
+- **References:** `comms.survey_template`
+- **Referenced by:** `comms.survey_response`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | question_id | uuid | no | PK |
@@ -214,6 +456,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### comms.survey_response
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Answer (score or text) to one question of one survey.
+
+- **Primary key:** `survey_id`, `question_id`  ·  **Columns:** 4
+- **References:** `comms.survey`, `comms.survey_question`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | survey_id | uuid | no | PK, FK to comms.survey |
@@ -222,6 +474,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | answer_text | text | yes |  |
 
 ### comms.survey_template
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Versioned survey template with send delay and active flag.
+
+- **Primary key:** `template_id`  ·  **Columns:** 5
+- **References:** none outside itself
+- **Referenced by:** `comms.survey`, `comms.survey_question`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -245,6 +507,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.container
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Controlled-substance container (vial or bottle) with lot, expiry, balance, holder and DEA receiving references.
+
+- **Primary key:** `container_id`  ·  **Columns:** 15
+- **References:** `cs.drug_product`, `hr.employee`, `party.supplier`
+- **Referenced by:** `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count_line`, `cs.loss_report`, `cs.use_entry`, `inv.receipt`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | container_id | uuid | no | PK |
@@ -265,6 +537,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.destruction
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Destruction of controlled-substance quantity, with method, witness and DEA Form 41 reference.
+
+- **Primary key:** `destruction_id`  ·  **Columns:** 8
+- **References:** `cs.container`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | destruction_id | uuid | no | PK |
@@ -277,6 +559,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | dea_form_41_ref | text | yes |  |
 
 ### cs.discrepancy
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Open discrepancy found at reconciliation, with facts, escalation and resolution.
+
+- **Primary key:** `discrepancy_id`  ·  **Columns:** 9
+- **References:** `cs.container`, `cs.reconciliation`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -292,6 +584,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.drug_product
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Drug catalogue entry: schedule, concentration, NDC and storage temperature range.
+
+- **Primary key:** `drug_product_id`  ·  **Columns:** 10
+- **References:** none outside itself
+- **Referenced by:** `cs.container`, `inv.item`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | drug_product_id | uuid | no | PK |
@@ -306,6 +608,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | protect_from_light | boolean | no |  |
 
 ### cs.field_transfer
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Daily transfer of a container to a veterinarian's vehicle, with starting balance, signed acceptance and return balance.
+
+- **Primary key:** `transfer_id`  ·  **Columns:** 11
+- **References:** `cs.container`, `hr.employee`, `sched.vehicle`
+- **Referenced by:** `cs.reconciliation`, `cs.use_entry`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -323,6 +635,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.inventory_count
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Header of an open- or close-of-business controlled-substance count, with counter and witness.
+
+- **Primary key:** `count_id`  ·  **Columns:** 6
+- **References:** `hr.employee`
+- **Referenced by:** `cs.inventory_count_line`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | count_id | uuid | no | PK |
@@ -334,6 +656,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.inventory_count_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Counted versus book quantity for one container in a count.
+
+- **Primary key:** `count_id`, `container_id`  ·  **Columns:** 4
+- **References:** `cs.container`, `cs.inventory_count`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | count_id | uuid | no | PK, FK to cs.inventory_count |
@@ -342,6 +674,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | book_quantity | numeric | no |  |
 
 ### cs.loss_report
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Loss or theft report with circumstances and DEA, police and Board of Pharmacy notifications.
+
+- **Primary key:** `loss_report_id`  ·  **Columns:** 11
+- **References:** `cs.container`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -359,6 +701,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.reconciliation
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** End-of-day reconciliation of expected versus physical balance with the variance.
+
+- **Primary key:** `reconciliation_id`  ·  **Columns:** 8
+- **References:** `cs.field_transfer`, `hr.employee`
+- **Referenced by:** `cs.discrepancy`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | reconciliation_id | uuid | no | PK |
@@ -372,6 +724,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.storage_area
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Approved controlled-substance or temperature-controlled storage area, with approved temperature range.
+
+- **Primary key:** `storage_area_id`  ·  **Columns:** 7
+- **References:** `hr.employee`, `sched.vehicle`
+- **Referenced by:** `cs.temperature_excursion`, `cs.temperature_reading`, `custody.storage_location`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | storage_area_id | uuid | no | PK |
@@ -383,6 +745,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | approved_by | uuid | yes | FK to hr.employee |
 
 ### cs.temperature_excursion
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Period a storage area was outside its approved range, with peak, cause and disposition of affected containers.
+
+- **Primary key:** `excursion_id`  ·  **Columns:** 10
+- **References:** `cs.storage_area`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -399,6 +771,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### cs.temperature_reading
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Time-stamped temperature and humidity reading from a logger device.
+
+- **Primary key:** `reading_id`  ·  **Columns:** 6
+- **References:** `cs.storage_area`, `platform.device`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | reading_id | bigint | no | PK |
@@ -409,6 +791,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | humidity_pct | numeric | yes |  |
 
 ### cs.use_entry
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only ledger line for each draw, administration and waste, with running balance, witness and consent link.
+
+- **Primary key:** `use_id`  ·  **Columns:** 14
+- **References:** `cs.container`, `cs.field_transfer`, `hr.employee`, `party.patient`, `platform.device`, `visit.visit`
+- **Referenced by:** `visit.medication_administration`
+- **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -455,6 +848,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.aftercare_case
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Aftercare case for one pet: current state (18 states), disposition plan, hold and hand-off acceptance.
+
+- **Primary key:** `aftercare_id`  ·  **Columns:** 11
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.memorial_item`, `custody.return_appointment`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | aftercare_id | uuid | no | PK |
@@ -471,6 +874,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.aftercare_gate
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Aftercare gate passed (number, who, when, evidence), including conditional passes.
+
+- **Primary key:** `aftercare_id`, `gate_no`  ·  **Columns:** 6
+- **References:** `custody.aftercare_case`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | aftercare_id | uuid | no | PK, FK to custody.aftercare_case |
@@ -481,6 +894,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | evidence_ref | text | yes |  |
 
 ### custody.aftercare_state_history
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only log of aftercare state changes with actor and reason.
+
+- **Primary key:** `history_id`  ·  **Columns:** 7
+- **References:** `custody.aftercare_case`, `hr.employee`
+- **Referenced by:** none
+- **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -494,6 +918,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.clinic_notification
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Notification sent to the referring clinic about the case outcome.
+
+- **Primary key:** `notification_id`  ·  **Columns:** 6
+- **References:** `casework.case_file`, `party.referring_clinic`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | notification_id | uuid | no | PK |
@@ -504,6 +938,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | channel | USER-DEFINED | yes |  |
 
 ### custody.crematory_transfer
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Hand-off of remains to a crematory on a route, with receipt reference and package condition.
+
+- **Primary key:** `transfer_id`  ·  **Columns:** 7
+- **References:** `hr.employee`, `party.crematory_partner`, `sched.route`
+- **Referenced by:** `custody.crematory_transfer_item`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -517,6 +961,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.crematory_transfer_item
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** One custody tag within a crematory transfer, with acceptance and completion references.
+
+- **Primary key:** `transfer_id`, `tag_id`  ·  **Columns:** 5
+- **References:** `custody.crematory_transfer`, `custody.custody_tag`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | transfer_id | uuid | no | PK, FK to custody.crematory_transfer |
@@ -526,6 +980,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | crematory_record_ref | text | yes |  |
 
 ### custody.custody_event
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only chain-of-custody event for a tag: who, verified by, where, when, how.
+
+- **Primary key:** `event_id`  ·  **Columns:** 13
+- **References:** `custody.custody_tag`, `custody.storage_location`, `hr.employee`, `platform.device`
+- **Referenced by:** none
+- **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -545,6 +1010,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.custody_tag
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Custody tag (code, business date, case, patient, cremation type) issued to travel with the remains.
+
+- **Primary key:** `tag_id`  ·  **Columns:** 10
+- **References:** `casework.case_file`, `hr.employee`, `party.patient`
+- **Referenced by:** `custody.crematory_transfer_item`, `custody.custody_event`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | tag_id | uuid | no | PK |
@@ -560,6 +1035,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.memorial_item
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Memorial item for an aftercare case (type, engraving, quality check), linked to inventory and price.
+
+- **Primary key:** `memorial_item_id`  ·  **Columns:** 9
+- **References:** `custody.aftercare_case`, `fin.price_item`, `hr.employee`, `inv.item`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | memorial_item_id | uuid | no | PK |
@@ -574,6 +1059,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.release_record
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Return of remains to the family: recipient, identity check, signature and tag match.
+
+- **Primary key:** `release_id`  ·  **Columns:** 8
+- **References:** `custody.return_appointment`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | release_id | uuid | no | PK |
@@ -587,6 +1082,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### custody.return_appointment
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Scheduled return of remains (delivery or pick-up) with window, assignee and status.
+
+- **Primary key:** `return_id`  ·  **Columns:** 8
+- **References:** `custody.aftercare_case`, `hr.employee`, `sched.route_stop`
+- **Referenced by:** `custody.release_record`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | return_id | uuid | no | PK |
@@ -599,6 +1104,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | status | text | no |  |
 
 ### custody.storage_location
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Place where remains are held (storage area or vehicle) for custody movements.
+
+- **Primary key:** `location_id`  ·  **Columns:** 5
+- **References:** `cs.storage_area`, `sched.vehicle`
+- **Referenced by:** `custody.custody_event`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -622,6 +1137,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### fin.accounting_sync
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Status and retry log for syncing an entity to the accounting system.
+
+- **Primary key:** `sync_id`  ·  **Columns:** 8
+- **References:** none outside itself
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | sync_id | uuid | no | PK |
@@ -634,6 +1159,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | last_attempt_at | timestamp with time zone | yes |  |
 
 ### fin.invoice
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Invoice for a case with subtotal, tax, adjustments and amount due in cents.
+
+- **Primary key:** `invoice_id`  ·  **Columns:** 10
+- **References:** `casework.case_file`, `fin.quote`
+- **Referenced by:** `fin.invoice_line`, `fin.payment`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -650,6 +1185,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### fin.invoice_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Invoice line with quantity, unit price, tax code and tax.
+
+- **Primary key:** `invoice_line_id`  ·  **Columns:** 8
+- **References:** `fin.invoice`, `fin.price_item`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | invoice_line_id | uuid | no | PK |
@@ -662,6 +1207,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | tax_cents | bigint | no |  |
 
 ### fin.payment
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Payment against an invoice, with Stripe references, collector device and idempotency key.
+
+- **Primary key:** `payment_id`  ·  **Columns:** 12
+- **References:** `fin.invoice`, `hr.employee`, `platform.device`
+- **Referenced by:** `fin.refund`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -680,6 +1235,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### fin.payment_exception
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Approved exception to payment rules (kind, amount, approver authority, reason).
+
+- **Primary key:** `exception_id`  ·  **Columns:** 8
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | exception_id | uuid | no | PK |
@@ -692,6 +1257,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | approved_at | timestamp with time zone | no |  |
 
 ### fin.price_item
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Price list entry per jurisdiction with SKU, tax code and effective dates.
+
+- **Primary key:** `price_item_id`  ·  **Columns:** 10
+- **References:** `ref.jurisdiction`
+- **Referenced by:** `custody.memorial_item`, `fin.invoice_line`, `fin.quote_line`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -707,6 +1282,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | effective_to | date | yes |  |
 
 ### fin.quote
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Versioned quote for a case with total, tax, mandatory-fee disclosure and acceptance.
+
+- **Primary key:** `quote_id`  ·  **Columns:** 11
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** `fin.invoice`, `fin.quote_line`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -724,6 +1309,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### fin.quote_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Quote line, optional or bundled, with price and tax.
+
+- **Primary key:** `quote_line_id`  ·  **Columns:** 9
+- **References:** `fin.price_item`, `fin.quote`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | quote_line_id | uuid | no | PK |
@@ -737,6 +1332,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | bundle_group | text | yes |  |
 
 ### fin.refund
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Refund against a payment, with approver and Stripe reference.
+
+- **Primary key:** `refund_id`  ·  **Columns:** 8
+- **References:** `fin.payment`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -763,6 +1368,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### hr.availability
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Employee availability or time-off window.
+
+- **Primary key:** `availability_id`  ·  **Columns:** 5
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | availability_id | uuid | no | PK |
@@ -772,6 +1387,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | kind | text | no |  |
 
 ### hr.credential
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Employee license or registration (type, jurisdiction, encrypted identifier, expiry, verification).
+
+- **Primary key:** `credential_id`  ·  **Columns:** 8
+- **References:** `hr.employee`, `ref.jurisdiction`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -785,6 +1410,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | verified_at | timestamp with time zone | yes |  |
 
 ### hr.employee
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Employee record linked to the identity provider; contact details and employment dates.
+
+- **Primary key:** `employee_id`  ·  **Columns:** 10
+- **References:** none outside itself
+- **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.employee_role`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.route`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -801,6 +1436,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### hr.employee_role
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Role granted to an employee with grant and revoke times (drives access control).
+
+- **Primary key:** `employee_id`, `role`, `granted_at`  ·  **Columns:** 5
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | employee_id | uuid | no | PK, FK to hr.employee |
@@ -813,6 +1458,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.cycle_count
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Scheduled inventory cycle count with counter and approver.
+
+- **Primary key:** `cycle_count_id`  ·  **Columns:** 6
+- **References:** `hr.employee`, `inv.stock_location`
+- **Referenced by:** `inv.cycle_count_line`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | cycle_count_id | uuid | no | PK |
@@ -824,6 +1479,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.cycle_count_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Expected, counted and variance quantity per item and lot in a cycle count.
+
+- **Primary key:** `cycle_count_id`, `item_id`  ·  **Columns:** 6
+- **References:** `inv.cycle_count`, `inv.item`, `inv.lot`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | cycle_count_id | uuid | no | PK, FK to inv.cycle_count |
@@ -834,6 +1499,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | variance_qty | numeric | yes |  |
 
 ### inv.daily_readiness
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Evening readiness check for tomorrow's vehicle: route, kits, vehicle, paperwork, sanitation and exceptions.
+
+- **Primary key:** `readiness_id`  ·  **Columns:** 11
+- **References:** `hr.employee`, `sched.vehicle`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -850,6 +1525,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | submitted_at | timestamp with time zone | no |  |
 
 ### inv.item
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Inventory item with SKU, unit cost, lot tracking, reorder point, par level and default supplier.
+
+- **Primary key:** `item_id`  ·  **Columns:** 15
+- **References:** `cs.drug_product`, `party.supplier`
+- **Referenced by:** `custody.memorial_item`, `inv.cycle_count_line`, `inv.kit_line`, `inv.lot`, `inv.po_line`, `inv.stock_balance`, `inv.stock_movement`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -871,6 +1556,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.kit
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Visit kit built for an appointment, with bag size and special-request items.
+
+- **Primary key:** `kit_id`  ·  **Columns:** 7
+- **References:** `hr.employee`, `inv.stock_location`, `sched.appointment`
+- **Referenced by:** `inv.kit_line`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | kit_id | uuid | no | PK |
@@ -883,6 +1578,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.kit_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Item and quantity within a kit.
+
+- **Primary key:** `kit_id`, `item_id`  ·  **Columns:** 3
+- **References:** `inv.item`, `inv.kit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | kit_id | uuid | no | PK, FK to inv.kit |
@@ -890,6 +1595,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | quantity | numeric | no |  |
 
 ### inv.lot
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Lot of an item with lot number, expiry and quarantine flag.
+
+- **Primary key:** `lot_id`  ·  **Columns:** 5
+- **References:** `inv.item`
+- **Referenced by:** `inv.cycle_count_line`, `inv.receipt`, `inv.stock_balance`, `inv.stock_movement`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -901,6 +1616,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.po_line
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Purchase-order line with ordered and received quantity and unit cost.
+
+- **Primary key:** `po_line_id`  ·  **Columns:** 6
+- **References:** `inv.item`, `inv.purchase_order`
+- **Referenced by:** `inv.receipt`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | po_line_id | uuid | no | PK |
@@ -911,6 +1636,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | unit_cost_cents | bigint | no |  |
 
 ### inv.purchase_order
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Purchase order to a supplier with status, approver and expected date.
+
+- **Primary key:** `po_id`  ·  **Columns:** 9
+- **References:** `hr.employee`, `party.supplier`
+- **Referenced by:** `inv.po_line`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -926,6 +1661,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.receipt
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Receipt of goods against a PO line into a lot, linked to a controlled-substance container when applicable.
+
+- **Primary key:** `receipt_id`  ·  **Columns:** 7
+- **References:** `cs.container`, `hr.employee`, `inv.lot`, `inv.po_line`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | receipt_id | uuid | no | PK |
@@ -938,6 +1683,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.stock_balance
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Current quantity per item, location and lot.
+
+- **Primary key:** `item_id`, `stock_location_id`, `lot_id`  ·  **Columns:** 4
+- **References:** `inv.item`, `inv.lot`, `inv.stock_location`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | item_id | uuid | no | PK, FK to inv.item |
@@ -947,6 +1702,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### inv.stock_location
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Stock location (shelf, room or vehicle).
+
+- **Primary key:** `stock_location_id`  ·  **Columns:** 4
+- **References:** `sched.vehicle`
+- **Referenced by:** `inv.cycle_count`, `inv.kit`, `inv.stock_balance`, `inv.stock_movement`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | stock_location_id | uuid | no | PK |
@@ -955,6 +1720,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | vehicle_id | uuid | yes | FK to sched.vehicle |
 
 ### inv.stock_movement
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Ledger of stock movements between locations or to a visit, with type, quantity and mover.
+
+- **Primary key:** `movement_id`  ·  **Columns:** 11
+- **References:** `hr.employee`, `inv.item`, `inv.lot`, `inv.stock_location`, `visit.visit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -985,6 +1760,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### party.address
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Service or billing address with access notes, pet location, safety notes and encrypted access code.
+
+- **Primary key:** `address_id`  ·  **Columns:** 16
+- **References:** `party.client`
+- **Referenced by:** `casework.case_file`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | address_id | uuid | no | PK |
@@ -1006,6 +1791,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### party.client
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Client (pet owner) contact record with channel preferences and consent times; supports anonymization.
+
+- **Primary key:** `client_id`  ·  **Columns:** 15
+- **References:** `ref.jurisdiction`
+- **Referenced by:** `casework.case_file`, `comms.message`, `party.address`, `party.patient`, `platform.privacy_request`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | client_id | uuid | no | PK |
@@ -1026,6 +1821,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### party.clinic_contact
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Named contact at a referring clinic.
+
+- **Primary key:** `clinic_contact_id`  ·  **Columns:** 6
+- **References:** `party.referring_clinic`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | clinic_contact_id | uuid | no | PK |
@@ -1036,6 +1841,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | email | text | yes |  |
 
 ### party.crematory_partner
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Crematory partner with license reference and integration mode.
+
+- **Primary key:** `crematory_id`  ·  **Columns:** 7
+- **References:** none outside itself
+- **Referenced by:** `custody.crematory_transfer`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1048,6 +1863,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | is_active | boolean | no |  |
 
 ### party.patient
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic.
+
+- **Primary key:** `patient_id`  ·  **Columns:** 18
+- **References:** `party.client`, `party.referring_clinic`
+- **Referenced by:** `casework.case_file`, `cs.use_entry`, `custody.custody_tag`, `visit.medical_record`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1072,6 +1897,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### party.referring_clinic
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Referring veterinary clinic with contact and relationship notes.
+
+- **Primary key:** `clinic_id`  ·  **Columns:** 8
+- **References:** none outside itself
+- **Referenced by:** `casework.case_file`, `casework.records_request`, `comms.message`, `comms.survey`, `custody.clinic_notification`, `party.clinic_contact`, `party.patient`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | clinic_id | uuid | no | PK |
@@ -1084,6 +1919,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | is_active | boolean | no |  |
 
 ### party.supplier
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Supplier, including whether it is DEA registered, with accounting vendor id.
+
+- **Primary key:** `supplier_id`  ·  **Columns:** 7
+- **References:** none outside itself
+- **Referenced by:** `cs.container`, `inv.item`, `inv.purchase_order`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1098,6 +1943,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 ## Schema platform
 
 ### platform.audit_log
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only, hash-chained audit trail of actions with before and after data.
+
+- **Primary key:** `audit_id`  ·  **Columns:** 11
+- **References:** none outside itself
+- **Referenced by:** none
+- **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1115,6 +1971,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### platform.device
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Registered phone or tablet or printer with capabilities, versions and remote-wipe time.
+
+- **Primary key:** `device_id`  ·  **Columns:** 9
+- **References:** `hr.employee`
+- **Referenced by:** `cs.temperature_reading`, `cs.use_entry`, `custody.custody_event`, `fin.payment`, `platform.sync_conflict`, `visit.consent_record`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | device_id | uuid | no | PK |
@@ -1128,6 +1994,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | wiped_at | timestamp with time zone | yes |  |
 
 ### platform.document
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Stored document reference (storage key, SHA-256, type) with retention date.
+
+- **Primary key:** `document_id`  ·  **Columns:** 9
+- **References:** `casework.case_file`, `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1143,6 +2019,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### platform.integration_log
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Log of calls to external systems with status and error code; no PHI.
+
+- **Primary key:** `log_id`  ·  **Columns:** 9
+- **References:** none outside itself
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | log_id | bigint | no | PK |
@@ -1157,6 +2043,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### platform.outbox_event
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Transactional outbox event waiting to be published to integrations.
+
+- **Primary key:** `event_id`  ·  **Columns:** 8
+- **References:** none outside itself
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | event_id | uuid | no | PK |
@@ -1169,6 +2065,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | attempts | integer | no |  |
 
 ### platform.privacy_request
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Client privacy request (access, deletion) with due date, outcome and legal hold.
+
+- **Primary key:** `request_id`  ·  **Columns:** 8
+- **References:** `party.client`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1183,6 +2089,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### platform.report_snapshot
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Frozen report output for a period, for reproducible management and compliance reports.
+
+- **Primary key:** `snapshot_id`  ·  **Columns:** 7
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | snapshot_id | uuid | no | PK |
@@ -1195,6 +2111,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### platform.stripe_webhook_event
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Stripe webhook event id, used to process each event once.
+
+- **Primary key:** `stripe_event_id`  ·  **Columns:** 4
+- **References:** none outside itself
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | stripe_event_id | text | no | PK |
@@ -1203,6 +2129,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | processed_at | timestamp with time zone | yes |  |
 
 ### platform.sync_conflict
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Offline sync conflict with both versions kept until a person resolves it.
+
+- **Primary key:** `conflict_id`  ·  **Columns:** 8
+- **References:** `hr.employee`, `platform.device`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1219,6 +2155,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### ref.jurisdiction
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Tree of jurisdictions (country, state, metro, county) via parent id.
+
+- **Primary key:** `jurisdiction_id`  ·  **Columns:** 6
+- **References:** none outside itself
+- **Referenced by:** `casework.case_file`, `fin.price_item`, `hr.credential`, `party.client`, `ref.policy`, `ref.service_region`, `ref.tax_code`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | jurisdiction_id | uuid | no | PK |
@@ -1229,6 +2175,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | is_active | boolean | no |  |
 
 ### ref.policy
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Dated, approved policy rule per jurisdiction (value as JSON with citation).
+
+- **Primary key:** `policy_id`  ·  **Columns:** 10
+- **References:** `hr.employee`, `ref.jurisdiction`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1245,6 +2201,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### ref.service_area_zip
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** ZIP codes within a service region, with county.
+
+- **Primary key:** `service_region_id`, `zip5`  ·  **Columns:** 3
+- **References:** `ref.service_region`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | service_region_id | uuid | no | PK, FK to ref.service_region |
@@ -1252,6 +2218,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | county | text | yes |  |
 
 ### ref.service_region
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Service region with launch date and active flag.
+
+- **Primary key:** `service_region_id`  ·  **Columns:** 5
+- **References:** `ref.jurisdiction`
+- **Referenced by:** `ref.service_area_zip`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1262,6 +2238,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | is_active | boolean | no |  |
 
 ### ref.tax_code
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Tax code and rate in basis points per jurisdiction with effective dates.
+
+- **Primary key:** `tax_code_id`  ·  **Columns:** 8
+- **References:** `ref.jurisdiction`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1278,6 +2264,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### sched.appointment
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Appointment window with status, hold expiry and conditions.
+
+- **Primary key:** `appointment_id`  ·  **Columns:** 9
+- **References:** `casework.case_file`, `sched.team`
+- **Referenced by:** `inv.kit`, `sched.route_stop`, `visit.visit`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | appointment_id | uuid | no | PK |
@@ -1292,6 +2288,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### sched.route
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Daily route for a team with draft and approval and optimizer version.
+
+- **Primary key:** `route_id`  ·  **Columns:** 8
+- **References:** `hr.employee`, `sched.team`
+- **Referenced by:** `custody.crematory_transfer`, `sched.route_stop`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | route_id | uuid | no | PK |
@@ -1304,6 +2310,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | optimizer_version | text | yes |  |
 
 ### sched.route_stop
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Ordered stop on a route with planned and actual times and override reason.
+
+- **Primary key:** `route_stop_id`  ·  **Columns:** 9
+- **References:** `sched.appointment`, `sched.route`
+- **Referenced by:** `custody.return_appointment`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1319,6 +2335,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### sched.team
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Daily team: Guide, veterinarian and vehicle for a service date.
+
+- **Primary key:** `team_id`  ·  **Columns:** 5
+- **References:** `hr.employee`, `sched.vehicle`
+- **Referenced by:** `comms.survey`, `sched.appointment`, `sched.route`, `visit.visit`
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | team_id | uuid | no | PK |
@@ -1328,6 +2354,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | vehicle_id | uuid | yes | FK to sched.vehicle |
 
 ### sched.vehicle
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags.
+
+- **Primary key:** `vehicle_id`  ·  **Columns:** 6
+- **References:** none outside itself
+- **Referenced by:** `cs.field_transfer`, `cs.storage_area`, `custody.storage_location`, `inv.daily_readiness`, `inv.stock_location`, `sched.team`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1341,6 +2377,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 ## Schema visit
 
 ### visit.consent_record
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Signed consent with template version, signer, authority check, signature image and witness.
+
+- **Primary key:** `consent_id`  ·  **Columns:** 11
+- **References:** `hr.employee`, `platform.device`, `visit.visit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1358,6 +2404,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### visit.escalation
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Escalation raised during a visit to the Medical Director, with guidance and resolution.
+
+- **Primary key:** `escalation_id`  ·  **Columns:** 8
+- **References:** `hr.employee`, `visit.visit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | escalation_id | uuid | no | PK |
@@ -1371,6 +2427,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### visit.guide_note
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Guide's note on memorial activities, family notes and pauses completed.
+
+- **Primary key:** `guide_note_id`  ·  **Columns:** 7
+- **References:** `hr.employee`, `visit.visit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | guide_note_id | uuid | no | PK |
@@ -1382,6 +2448,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | created_at | timestamp with time zone | no |  |
 
 ### visit.incident_report
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Incident report for a visit or case, with escalation and closure.
+
+- **Primary key:** `incident_id`  ·  **Columns:** 9
+- **References:** `casework.case_file`, `hr.employee`, `visit.visit`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1396,6 +2472,17 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | closed_at | timestamp with time zone | yes |  |
 
 ### visit.medical_record
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Clinical record for the visit; locks when signed (changes then use addenda).
+
+- **Primary key:** `medical_record_id`  ·  **Columns:** 16
+- **References:** `hr.employee`, `party.patient`, `visit.visit`
+- **Referenced by:** `visit.medical_record_addendum`, `visit.medication_administration`, `visit.records_release`
+- **Integrity:** Locked once signed (trigger `trg_med_record_lock`); later changes are addenda.
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1418,6 +2505,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### visit.medical_record_addendum
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Append-only addendum to a signed medical record.
+
+- **Primary key:** `addendum_id`  ·  **Columns:** 5
+- **References:** `hr.employee`, `visit.medical_record`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | addendum_id | uuid | no | PK |
@@ -1427,6 +2524,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | created_at | timestamp with time zone | no |  |
 
 ### visit.medication_administration
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Medication given during the visit, linked to the controlled-substance use entry.
+
+- **Primary key:** `administration_id`  ·  **Columns:** 9
+- **References:** `cs.use_entry`, `hr.employee`, `visit.medical_record`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1442,6 +2549,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 ### visit.records_release
 
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Request to release the medical record, with due date and release time.
+
+- **Primary key:** `release_id`  ·  **Columns:** 6
+- **References:** `visit.medical_record`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+
+
 | Column | Type | Null | Key |
 |---|---|---|---|
 | release_id | uuid | no | PK |
@@ -1452,6 +2569,16 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | released_at | timestamp with time zone | yes |  |
 
 ### visit.visit
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** In-home visit with arrival and departure, participants, offline capture and sync time.
+
+- **Primary key:** `visit_id`  ·  **Columns:** 13
+- **References:** `casework.case_file`, `sched.appointment`, `sched.team`
+- **Referenced by:** `cs.use_entry`, `inv.stock_movement`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`
+<!-- TABLE-ENTRY:END -->
+
+
 
 | Column | Type | Null | Key |
 |---|---|---|---|
