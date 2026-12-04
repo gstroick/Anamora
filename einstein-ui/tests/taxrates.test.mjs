@@ -1,5 +1,6 @@
+// Run: node tests/taxrates.test.mjs  (prints ok or FAIL per case)
 import {jurisdictionRate as j, guessJurisdiction as g} from '../src/taxrates.js';
 const exp={'minneapolis':9025,'stpaul':9875,'edina':9025,'bloomington':9025,'goldenvalley':9775,'richfield':9025,'rogers':8775,'roseville':8875,'plymouth':8525,'eagan':8125,'westStPaul':8625,'shakopee':8375,'woodbury':8875,'chanhassen_c':8875,'andover':8125,'monticello':7875,'stlouispark':8525};
 const T=[['minneapolis','hennepin','Minneapolis'],['stpaul','ramsey','St. Paul'],['edina','hennepin','Edina'],['bloomington','hennepin','Bloomington'],['goldenvalley','hennepin','Golden Valley'],['richfield','hennepin','Richfield'],['rogers','hennepin','Rogers*'],['roseville','ramsey','Roseville'],['plymouth','hennepin','Plymouth'],['eagan','dakota','Eagan'],['westStPaul','dakota','West St. Paul'],['shakopee','scott','Shakopee'],['woodbury','washington','Woodbury'],['chanhassen_c','carver','Chanhassen'],['andover','anoka','Andover'],['monticello','wright','Monticello'],['stlouispark','hennepin','St. Louis Park']];
-for(const [k,c,n] of T) console.log(k, j(c,n).total===exp[k]?'ok':'FAIL '+j(c,n).total);
+for(const [k,c,n] of T) {const okk=j(c,n).total===exp[k]; console.log(k, okk?'ok':'FAIL '+j(c,n).total); if(!okk) process.exitCode=1;}
 console.log(g('88 Summit Ave, St. Paul'),g('905 W 50th St, Minneapolis'),g('12 Main, Saint Paul Park MN'),g('1 x, Nowhere'));

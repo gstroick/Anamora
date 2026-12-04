@@ -54,6 +54,11 @@ async function enter(k) {
   role = k; route = { screen: ROLES[k].start, params: {} }; shell(); render();
 }
 
+// ---------- theme and offline ----------
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+function toggleTheme() { const d = !isDark(); document.documentElement.dataset.theme = d ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]')?.setAttribute('content', d ? '#211b27' : '#7b2fbf'); document.getElementById('themebtn')?.setAttribute('aria-pressed', String(d)); }
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
 // ---------- shell ----------
 function allNav() { return [...ROLES[role].nav, SECURITY]; }
 function go(screen, params = {}) { route = { screen, params }; render(); window.scrollTo({ top: 0 }); }
@@ -64,6 +69,7 @@ function shell() {
     h('a', { class: 'skip', href: '#view' }, 'Skip to content'),
     h('header', { class: 'top' }, h('img', { src: 'assets/anamora-logo-horizontal-purple-gray.png', alt: 'Anamora', width: 154, height: 48, class: 'logo' }), h('div', { class: 'grow' }),
       h('button', { class: 'pill', id: 'secpill', onClick: () => go('security'), 'aria-label': 'Open security details' }, icon('lock', 16), h('span', {}, 'Quantum-safe')),
+      h('button', { class: 'who themebtn', id: 'themebtn', 'aria-label': 'Toggle dark mode', 'aria-pressed': String(isDark()), onClick: toggleTheme }, icon('moon', 18)),
       h('button', { class: 'who', onClick: signIn, 'aria-label': 'Switch role' }, h('span', {}, r.who), icon('swap', 16))),
     h('div', { class: 'body' }, h('nav', { class: 'side', 'aria-label': 'Main' }, h('p', { class: 'role-label' }, r.label), allNav().map((n) => navBtn(n, 'navbtn'))),
       h('main', { id: 'view', tabIndex: -1 })),
