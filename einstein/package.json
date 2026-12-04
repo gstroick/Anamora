@@ -1,0 +1,21 @@
+{
+  "name": "einstein",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node db/validate.mjs && node db/run_tests.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  },
+  "private": true,
+  "type": "module"
+}

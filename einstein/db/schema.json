@@ -1,0 +1,9919 @@
+{
+ "cols": [
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "case_number",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "service_address_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "referring_clinic_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "inquiry_source",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "contact_channel",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "state",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "owner_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "next_action",
+   "d": "text",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "next_action_due",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "urgency",
+   "d": "text",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "service_requested",
+   "d": "text",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "requested_timeframe",
+   "d": "text",
+   "n": "YES",
+   "o": 16
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "authorizer_name",
+   "d": "text",
+   "n": "YES",
+   "o": 17
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "authorizer_relationship",
+   "d": "text",
+   "n": "YES",
+   "o": 18
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_clinical_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 19
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_safety_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 20
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_records_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 21
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_consent_pathway_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 22
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_payment_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 23
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_aftercare_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 24
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "flag_operations_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 25
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "ready_for_service_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 26
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "ready_for_service_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 27
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "last_family_contact_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 28
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "closed_reason",
+   "d": "text",
+   "n": "YES",
+   "o": 29
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 30
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "updated_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 31
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "history_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "from_state",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "to_state",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "changed_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "changed_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "reason",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "task_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "title",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "owner_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "due_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "blocks_ready_for_service",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "completed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "contact_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "channel",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "direction",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "attempted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "connected",
+   "d": "boolean",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "summary",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "data_point_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "point_code",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "category",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "value_text",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "source",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "reported_on",
+   "d": "date",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "owner_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "blocks_progress",
+   "d": "boolean",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "request_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "authorization_obtained_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "requested_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "followup_owner_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "summary",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "item_no",
+   "d": "smallint",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "satisfied",
+   "d": "boolean",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "verified_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "verified_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "note",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "review_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "review_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "reported_facts",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "reviewer_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "disposition",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "conditions",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "due_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "decided_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "casework",
+   "t": "v_case_pipeline",
+   "c": "state",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "v_case_pipeline",
+   "c": "cases",
+   "d": "bigint",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "v_case_pipeline",
+   "c": "oldest_due",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "vet_review_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "question",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "urgency",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "reviewer_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "disposition",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "decided_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "complaint_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "source",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "category",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "description",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "owner_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "survey_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "resolution",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "closed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "hold_surveys",
+   "d": "boolean",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "message_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "channel",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "template_code",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "body_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "provider_message_id",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "sent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "delivered_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "status",
+   "d": "text",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "survey_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "template_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "token_hash",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "scheduled_for",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "sent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "reminder_sent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "completed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "suppressed_reason",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "question_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "template_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "position",
+   "d": "smallint",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "prompt",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "topic",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "survey_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "question_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "score",
+   "d": "smallint",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "answer_text",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "template_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "version",
+   "d": "integer",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "send_delay_days",
+   "d": "integer",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "comms",
+   "t": "v_survey_coverage",
+   "c": "month",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "comms",
+   "t": "v_survey_coverage",
+   "c": "completed_cases",
+   "d": "bigint",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "comms",
+   "t": "v_survey_coverage",
+   "c": "surveys_created",
+   "d": "bigint",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "comms",
+   "t": "v_survey_coverage",
+   "c": "surveys_sent",
+   "d": "bigint",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "comms",
+   "t": "v_survey_coverage",
+   "c": "surveys_completed",
+   "d": "bigint",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "drug_product_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "container_code",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "lot_number",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "expiry_date",
+   "d": "date",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "initial_volume",
+   "d": "numeric",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "current_balance",
+   "d": "numeric",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "supplier_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "supplier_invoice_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "dea_form_222_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 12
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "received_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 13
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "registrant_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 14
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "current_holder_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "destruction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "method",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "destroyed_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "performed_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "witness_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "dea_form_41_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "discrepancy_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "reconciliation_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "opened_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "facts",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "escalated_to",
+   "d": "ARRAY",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "resolution",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "resolved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "resolved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "drug_product_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "active_ingredient",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "schedule",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "concentration",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "unit",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "ndc",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "storage_min_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "storage_max_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "protect_from_light",
+   "d": "boolean",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "transfer_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "business_date",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "veterinarian_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "prepared_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "starting_balance",
+   "d": "numeric",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "accepted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "attestation_hash",
+   "d": "text",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "returned_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "returned_balance",
+   "d": "numeric",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "count_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "count_type",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "counted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "counted_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "witness_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "open_or_close_of_business",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "count_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "counted_quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "book_quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "loss_report_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "discovered_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "loss_type",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "quantity_lost",
+   "d": "numeric",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "circumstances",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "police_report_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "dea_notified_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "dea_form_106_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "board_of_pharmacy_notified_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "filed_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciliation_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "transfer_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "expected_balance",
+   "d": "numeric",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "physical_balance",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "variance",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "measurement_method",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciled_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciled_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "storage_area_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "approved_min_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "approved_max_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "excursion_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "storage_area_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "started_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "ended_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "peak_temp_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "cause",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "affected_container_ids",
+   "d": "ARRAY",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "disposition",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "approved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "reading_id",
+   "d": "bigint",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "storage_area_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "read_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "temp_c",
+   "d": "numeric",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "humidity_pct",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "use_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "transfer_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "container_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "use_type",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "volume",
+   "d": "numeric",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "route",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "indication",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "balance_after",
+   "d": "numeric",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "recorded_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "recorded_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 12
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "witness_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "business_date",
+   "d": "date",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "container_code",
+   "d": "text",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "starting_balance",
+   "d": "numeric",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "used_or_wasted",
+   "d": "numeric",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "expected_return",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "returned_balance",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "v_daily_reconciliation",
+   "c": "variance",
+   "d": "numeric",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "reading_id",
+   "d": "bigint",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "storage_area_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "name",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "read_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "temp_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "approved_min_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "cs",
+   "t": "v_temperature_out_of_range",
+   "c": "approved_max_c",
+   "d": "numeric",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "aftercare_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "state",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "disposition_plan",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "owner_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "handoff_accepted_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "handoff_accepted_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "hold",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "hold_reason",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "completed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "aftercare_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "gate_no",
+   "d": "smallint",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "passed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "passed_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "conditional",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "evidence_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "history_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "aftercare_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "from_state",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "to_state",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "changed_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "changed_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "reason",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "notification_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "sent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "channel",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "transfer_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "crematory_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "route_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "handed_off_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "handed_off_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "receipt_reference",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "package_condition",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "transfer_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "tag_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "accepted_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "disposition_completed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "crematory_record_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "event_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "tag_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "event_type",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "actor_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "verifier_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "occurred_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "from_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "to_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "latitude",
+   "d": "numeric",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "longitude",
+   "d": "numeric",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "method",
+   "d": "text",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "note",
+   "d": "text",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "tag_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "tag_code",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "business_date",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "printed_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "printed_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "cremation_type",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "special_instructions",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "voided_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "memorial_item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "aftercare_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "item_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "inventory_item_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "state",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "engraving_text",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "price_item_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "qc_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "qc_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "release_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "return_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "recipient_name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "recipient_identity_verified",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "signature_image_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "released_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "released_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "tag_match_verified",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "return_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "aftercare_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "method",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "window_start",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "window_end",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "route_stop_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "status",
+   "d": "text",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "location_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "storage_area_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "custody",
+   "t": "v_open_custody",
+   "c": "tag_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "custody",
+   "t": "v_open_custody",
+   "c": "tag_code",
+   "d": "text",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "custody",
+   "t": "v_open_custody",
+   "c": "event_type",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "custody",
+   "t": "v_open_custody",
+   "c": "occurred_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "custody",
+   "t": "v_open_custody",
+   "c": "actor_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "sync_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "entity_type",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "entity_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "external_id",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "status",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "attempts",
+   "d": "integer",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "last_error",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "last_attempt_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "invoice_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "quote_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "invoice_number",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "issued_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "subtotal_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "tax_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "adjustments_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "amount_due_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "accounting_sync_id",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "invoice_line_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "invoice_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "price_item_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "description",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "quantity",
+   "d": "integer",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "unit_price_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "tax_code",
+   "d": "text",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "tax_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "payment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "invoice_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "amount_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "method_category",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "stripe_payment_intent_id",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "stripe_charge_id",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "collected_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "collected_on_device",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "paid_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "idempotency_key",
+   "d": "text",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 12
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "exception_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "amount_cents",
+   "d": "bigint",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "approver_authority",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "reason",
+   "d": "text",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "approved_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "price_item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "sku",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "description",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "is_mandatory",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "unit_price_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "tax_code",
+   "d": "text",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "accounting_item_id",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "effective_from",
+   "d": "date",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "effective_to",
+   "d": "date",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "quote_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "version",
+   "d": "integer",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "total_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "tax_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "variability_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "mandatory_fees_included",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "quoted_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "quoted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "accepted_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "accepted_by_name",
+   "d": "text",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "quote_line_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "quote_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "price_item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "quantity",
+   "d": "integer",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "unit_price_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "tax_code",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "tax_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "is_optional",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "bundle_group",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "refund_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "payment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "amount_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "reason",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "stripe_refund_id",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "refunded_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "accounting_sync_id",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "fin",
+   "t": "v_payment_position",
+   "c": "invoice_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "fin",
+   "t": "v_payment_position",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "fin",
+   "t": "v_payment_position",
+   "c": "amount_due_cents",
+   "d": "bigint",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "fin",
+   "t": "v_payment_position",
+   "c": "received_cents",
+   "d": "numeric",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "fin",
+   "t": "v_payment_position",
+   "c": "refunded_cents",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "availability_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "starts_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "ends_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "credential_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "credential_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "identifier_enc",
+   "d": "bytea",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "issued_on",
+   "d": "date",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "expires_on",
+   "d": "date",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "verified_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "hr_external_id",
+   "d": "text",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "idp_subject",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "first_name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "last_name",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "email",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "mobile_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "hired_on",
+   "d": "date",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "terminated_on",
+   "d": "date",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "role",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "revoked_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "cycle_count_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "scheduled_for",
+   "d": "date",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "stock_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "counted_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "completed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "cycle_count_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "lot_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "expected_qty",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "counted_qty",
+   "d": "numeric",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "variance_qty",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "readiness_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "service_date",
+   "d": "date",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "route_ready",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "kits_ready",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "vehicle_ready",
+   "d": "boolean",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "paperwork_ready",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "exceptions",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "sanitation_done",
+   "d": "boolean",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "submitted_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "submitted_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "sku",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "category",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "unit",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "unit_cost_cents",
+   "d": "bigint",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "tracks_lot",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "storage_requirement",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "reorder_point",
+   "d": "numeric",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "par_level",
+   "d": "numeric",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "safety_stock",
+   "d": "numeric",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "default_supplier_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "accounting_item_id",
+   "d": "text",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "drug_product_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 15
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "kit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "appointment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "built_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "built_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "euthabag_size",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "special_request_items",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "stock_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "kit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "lot_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "lot_number",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "expiry_date",
+   "d": "date",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "quarantined",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "po_line_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "po_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "quantity_ordered",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "quantity_received",
+   "d": "numeric",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "unit_cost_cents",
+   "d": "bigint",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "po_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "po_number",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "supplier_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "status",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "created_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "ordered_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "expected_at",
+   "d": "date",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "accounting_sync_id",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "receipt_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "po_line_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "lot_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "received_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "cs_container_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "stock_location_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "lot_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "stock_location_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "movement_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "lot_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "movement_type",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "from_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "to_location_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "quantity",
+   "d": "numeric",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "reference",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "moved_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "moved_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "item_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 1
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "sku",
+   "d": "text",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "name",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "reorder_point",
+   "d": "numeric",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "safety_stock",
+   "d": "numeric",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "inv",
+   "t": "v_reorder_candidates",
+   "c": "on_hand",
+   "d": "numeric",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "address_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "purpose",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "line1",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "line2_apt_suite",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "city",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "state_code",
+   "d": "character",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "zip5",
+   "d": "character",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "county",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "latitude",
+   "d": "numeric",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "longitude",
+   "d": "numeric",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "residence_type",
+   "d": "text",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "access_obstacles",
+   "d": "text",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "access_code_enc",
+   "d": "bytea",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "pet_location_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "safety_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 16
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "first_name",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "last_name",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "display_name",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "email",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "preferred_channel",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "language_code",
+   "d": "text",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "accommodations",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "sms_consent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "email_consent_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "do_not_survey",
+   "d": "boolean",
+   "n": "NO",
+   "o": 13
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 14
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "anonymized_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "clinic_contact_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "role_title",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "email",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "crematory_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "license_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "contact_email",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "contact_phone",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "integration_mode",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "species",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "sex",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "is_neutered",
+   "d": "boolean",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "breed",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "birth_date",
+   "d": "date",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "age_years_est",
+   "d": "numeric",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "weight_kg",
+   "d": "numeric",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "weight_source",
+   "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "weight_reported_at",
+   "d": "date",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "coat_description",
+   "d": "text",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "behavior_history",
+   "d": "text",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "mobility_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "microchip_no",
+   "d": "text",
+   "n": "YES",
+   "o": 16
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "regular_clinic_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 17
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 18
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "email",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "address_text",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "fax_or_portal",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "relationship_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "supplier_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "dea_registered",
+   "d": "boolean",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "contact_email",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "contact_phone",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "accounting_vendor_id",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "lead_time_days",
+   "d": "integer",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "audit_id",
+   "d": "bigint",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "occurred_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "actor_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "actor_ip",
+   "d": "inet",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "action",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "entity_type",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "entity_id",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "before_data",
+   "d": "jsonb",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "after_data",
+   "d": "jsonb",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "prev_hash",
+   "d": "bytea",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "row_hash",
+   "d": "bytea",
+   "n": "NO",
+   "o": 11
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "device_class",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "capabilities",
+   "d": "ARRAY",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "os_version",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "app_version",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "registered_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "last_seen_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "wiped_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "document_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "storage_key",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "sha256",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "content_type",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "created_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "retention_until",
+   "d": "date",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "log_id",
+   "d": "bigint",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "adapter",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "direction",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "external_ref",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "status",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "http_status",
+   "d": "integer",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "error_code",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "request_hash",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "occurred_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "event_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "aggregate_type",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "aggregate_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "event_type",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "payload",
+   "d": "jsonb",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "published_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "attempts",
+   "d": "integer",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "request_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "request_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "due_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "responded_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "outcome",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "legal_hold_reason",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "snapshot_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "report_code",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "period_start",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "period_end",
+   "d": "date",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "generated_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "generated_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "payload",
+   "d": "jsonb",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "stripe_event_id",
+   "d": "text",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "event_type",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "received_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "processed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "conflict_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "entity_type",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "entity_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "client_payload",
+   "d": "jsonb",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "server_payload",
+   "d": "jsonb",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "resolved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "resolved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "parent_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "level",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "code",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "policy_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "policy_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "policy_key",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "value",
+   "d": "jsonb",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "effective_from",
+   "d": "date",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "effective_to",
+   "d": "date",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "approved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "source_citation",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "service_region_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "zip5",
+   "d": "character",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "county",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "service_region_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "launch_date",
+   "d": "date",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "tax_code_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "code",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "jurisdiction_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "rate_bps",
+   "d": "integer",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "is_taxable",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "effective_from",
+   "d": "date",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "effective_to",
+   "d": "date",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "description",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "appointment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "window_start",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "window_end",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "hold_expires_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "conditions",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "route_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "team_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "route_date",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "draft_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "approved_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "approved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "optimizer_version",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "route_stop_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "route_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "stop_order",
+   "d": "smallint",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "appointment_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "destination_text",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "planned_arrival",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "actual_arrival",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "actual_departure",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "override_reason",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "team_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "service_date",
+   "d": "date",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "guide_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "veterinarian_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "vehicle_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "unit_code",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "plate_enc",
+   "d": "bytea",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "has_locked_cs_storage",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "has_temp_logger",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "consent_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "consent_type",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "template_version",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "signer_name",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "signer_relationship",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "signer_authority_confirmed",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "signature_image_ref",
+   "d": "text",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "signed_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "device_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "witnessed_by",
+   "d": "uuid",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "escalation_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "category",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "raised_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "medical_director_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "raised_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "guidance",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "resolved_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "guide_note_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "author_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "memorial_activities",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "family_notes",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "pauses_completed",
+   "d": "smallint",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "incident_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "category",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "description",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "reported_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "occurred_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "escalated_to",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "closed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "medical_record_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "veterinarian_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "history_brief",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "exam_findings",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "tentative_diagnosis",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "treatment_plan",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "indication_for_euthanasia",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "sedation_summary",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "euthanasia_route",
+   "d": "text",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "complications",
+   "d": "text",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "time_of_death",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "death_confirmation_method",
+   "d": "text",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "signed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 15
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "retention_until",
+   "d": "date",
+   "n": "YES",
+   "o": 16
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "addendum_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "medical_record_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "author_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "body",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "administration_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "medical_record_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "drug_name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "dose_amount",
+   "d": "numeric",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "dose_unit",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "route",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "administered_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "administered_by",
+   "d": "uuid",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "cs_use_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "release_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "medical_record_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "requested_by_name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "requested_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "due_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "released_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "visit_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "case_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "appointment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "team_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "arrived_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "arrival_lat",
+   "d": "numeric",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "arrival_lon",
+   "d": "numeric",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "departed_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "family_participants",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "special_items_with_pet",
+   "d": "text",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "captured_offline",
+   "d": "boolean",
+   "n": "NO",
+   "o": 12
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "synced_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 13
+  }
+ ],
+ "fks": [
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "parent_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "service_region_id",
+   "rs": "ref",
+   "rt": "service_region",
+   "rc": "service_region_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "regular_clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "service_address_id",
+   "rs": "party",
+   "rt": "address",
+   "rc": "address_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "referring_clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "ready_for_service_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "changed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "reviewer_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "reviewer_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "followup_owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "verified_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "guide_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "veterinarian_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "draft_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "route_id",
+   "rs": "sched",
+   "rt": "route",
+   "rc": "route_id"
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "appointment_id",
+   "rs": "sched",
+   "rt": "appointment",
+   "rc": "appointment_id"
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "jurisdiction_id",
+   "rs": "ref",
+   "rt": "jurisdiction",
+   "rc": "jurisdiction_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "quoted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "quote_id",
+   "rs": "fin",
+   "rt": "quote",
+   "rc": "quote_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "price_item_id",
+   "rs": "fin",
+   "rt": "price_item",
+   "rc": "price_item_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "quote_id",
+   "rs": "fin",
+   "rt": "quote",
+   "rc": "quote_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "invoice_id",
+   "rs": "fin",
+   "rt": "invoice",
+   "rc": "invoice_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "price_item_id",
+   "rs": "fin",
+   "rt": "price_item",
+   "rc": "price_item_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "invoice_id",
+   "rs": "fin",
+   "rt": "invoice",
+   "rc": "invoice_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "collected_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "payment_id",
+   "rs": "fin",
+   "rt": "payment",
+   "rc": "payment_id"
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "collected_on_device",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "appointment_id",
+   "rs": "sched",
+   "rt": "appointment",
+   "rc": "appointment_id"
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "witnessed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "veterinarian_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "medical_record_id",
+   "rs": "visit",
+   "rt": "medical_record",
+   "rc": "medical_record_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "author_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "medical_record_id",
+   "rs": "visit",
+   "rt": "medical_record",
+   "rc": "medical_record_id"
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "administered_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "medical_record_id",
+   "rs": "visit",
+   "rt": "medical_record",
+   "rc": "medical_record_id"
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "raised_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "medical_director_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "reported_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "author_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "drug_product_id",
+   "rs": "cs",
+   "rt": "drug_product",
+   "rc": "drug_product_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "supplier_id",
+   "rs": "party",
+   "rt": "supplier",
+   "rc": "supplier_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "received_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "registrant_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "current_holder_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "veterinarian_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "prepared_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "transfer_id",
+   "rs": "cs",
+   "rt": "field_transfer",
+   "rc": "transfer_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "recorded_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "witness_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "cs_use_id",
+   "rs": "cs",
+   "rt": "use_entry",
+   "rc": "use_id"
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "transfer_id",
+   "rs": "cs",
+   "rt": "field_transfer",
+   "rc": "transfer_id"
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciled_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "reconciliation_id",
+   "rs": "cs",
+   "rt": "reconciliation",
+   "rc": "reconciliation_id"
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "resolved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "filed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "performed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "witness_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "counted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "witness_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "count_id",
+   "rs": "cs",
+   "rt": "inventory_count",
+   "rc": "count_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "storage_area_id",
+   "rs": "cs",
+   "rt": "storage_area",
+   "rc": "storage_area_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "storage_area_id",
+   "rs": "cs",
+   "rt": "storage_area",
+   "rc": "storage_area_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "printed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "storage_area_id",
+   "rs": "cs",
+   "rt": "storage_area",
+   "rc": "storage_area_id"
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "tag_id",
+   "rs": "custody",
+   "rt": "custody_tag",
+   "rc": "tag_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "actor_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "verifier_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "from_location_id",
+   "rs": "custody",
+   "rt": "storage_location",
+   "rc": "location_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "to_location_id",
+   "rs": "custody",
+   "rt": "storage_location",
+   "rc": "location_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "crematory_id",
+   "rs": "party",
+   "rt": "crematory_partner",
+   "rc": "crematory_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "route_id",
+   "rs": "sched",
+   "rt": "route",
+   "rc": "route_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "handed_off_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "transfer_id",
+   "rs": "custody",
+   "rt": "crematory_transfer",
+   "rc": "transfer_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "tag_id",
+   "rs": "custody",
+   "rt": "custody_tag",
+   "rc": "tag_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "handoff_accepted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "changed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "passed_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "price_item_id",
+   "rs": "fin",
+   "rt": "price_item",
+   "rc": "price_item_id"
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "qc_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "route_stop_id",
+   "rs": "sched",
+   "rt": "route_stop",
+   "rc": "route_stop_id"
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "return_id",
+   "rs": "custody",
+   "rt": "return_appointment",
+   "rc": "return_id"
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "released_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "from_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "default_supplier_id",
+   "rs": "party",
+   "rt": "supplier",
+   "rc": "supplier_id"
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "drug_product_id",
+   "rs": "cs",
+   "rt": "drug_product",
+   "rc": "drug_product_id"
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "inventory_item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "stock_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "to_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "moved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "supplier_id",
+   "rs": "party",
+   "rt": "supplier",
+   "rc": "supplier_id"
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "created_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "po_id",
+   "rs": "inv",
+   "rt": "purchase_order",
+   "rc": "po_id"
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "po_line_id",
+   "rs": "inv",
+   "rt": "po_line",
+   "rc": "po_line_id"
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "received_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "cs_container_id",
+   "rs": "cs",
+   "rt": "container",
+   "rc": "container_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "stock_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "counted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "approved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "cycle_count_id",
+   "rs": "inv",
+   "rt": "cycle_count",
+   "rc": "cycle_count_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "appointment_id",
+   "rs": "sched",
+   "rt": "appointment",
+   "rc": "appointment_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "built_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "stock_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "kit_id",
+   "rs": "inv",
+   "rt": "kit",
+   "rc": "kit_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "vehicle_id",
+   "rs": "sched",
+   "rt": "vehicle",
+   "rc": "vehicle_id"
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "submitted_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "template_id",
+   "rs": "comms",
+   "rt": "survey_template",
+   "rc": "template_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "template_id",
+   "rs": "comms",
+   "rt": "survey_template",
+   "rc": "template_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "survey_id",
+   "rs": "comms",
+   "rt": "survey",
+   "rc": "survey_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "question_id",
+   "rs": "comms",
+   "rt": "survey_question",
+   "rc": "question_id"
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "owner_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "survey_id",
+   "rs": "comms",
+   "rt": "survey",
+   "rc": "survey_id"
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "created_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "resolved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "generated_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  }
+ ],
+ "pks": [
+  {
+   "s": "pg_catalog",
+   "t": "pg_proc",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_type",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_attribute",
+   "c": "attrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_attribute",
+   "c": "attnum"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_class",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_attrdef",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_constraint",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_inherits",
+   "c": "inhrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_inherits",
+   "c": "inhseqno"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_index",
+   "c": "indexrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_operator",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_opfamily",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_opclass",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_am",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_amop",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_amproc",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_language",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_largeobject_metadata",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_largeobject",
+   "c": "loid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_largeobject",
+   "c": "pageno"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_aggregate",
+   "c": "aggfnoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic",
+   "c": "starelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic",
+   "c": "staattnum"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic",
+   "c": "stainherit"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic_ext",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic_ext_data",
+   "c": "stxoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_statistic_ext_data",
+   "c": "stxdinherit"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_rewrite",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_trigger",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_event_trigger",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_description",
+   "c": "objoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_description",
+   "c": "classoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_description",
+   "c": "objsubid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_cast",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_enum",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_namespace",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_conversion",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_database",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_db_role_setting",
+   "c": "setdatabase"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_db_role_setting",
+   "c": "setrole"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_tablespace",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_authid",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_auth_members",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_shdescription",
+   "c": "objoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_shdescription",
+   "c": "classoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_config",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_config_map",
+   "c": "mapcfg"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_config_map",
+   "c": "maptokentype"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_config_map",
+   "c": "mapseqno"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_dict",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_parser",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_ts_template",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_extension",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_foreign_data_wrapper",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_foreign_server",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_user_mapping",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_foreign_table",
+   "c": "ftrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_policy",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_replication_origin",
+   "c": "roident"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_default_acl",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_init_privs",
+   "c": "objoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_init_privs",
+   "c": "classoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_init_privs",
+   "c": "objsubid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_seclabel",
+   "c": "objoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_seclabel",
+   "c": "classoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_seclabel",
+   "c": "objsubid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_seclabel",
+   "c": "provider"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_shseclabel",
+   "c": "objoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_shseclabel",
+   "c": "classoid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_shseclabel",
+   "c": "provider"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_collation",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_parameter_acl",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_partitioned_table",
+   "c": "partrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_range",
+   "c": "rngtypid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_transform",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_sequence",
+   "c": "seqrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_publication",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_publication_namespace",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_publication_rel",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_subscription",
+   "c": "oid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_subscription_rel",
+   "c": "srrelid"
+  },
+  {
+   "s": "pg_catalog",
+   "t": "pg_subscription_rel",
+   "c": "srsubid"
+  },
+  {
+   "s": "ref",
+   "t": "jurisdiction",
+   "c": "jurisdiction_id"
+  },
+  {
+   "s": "ref",
+   "t": "service_region",
+   "c": "service_region_id"
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "service_region_id"
+  },
+  {
+   "s": "ref",
+   "t": "service_area_zip",
+   "c": "zip5"
+  },
+  {
+   "s": "ref",
+   "t": "policy",
+   "c": "policy_id"
+  },
+  {
+   "s": "ref",
+   "t": "tax_code",
+   "c": "tax_code_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "role"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_at"
+  },
+  {
+   "s": "hr",
+   "t": "credential",
+   "c": "credential_id"
+  },
+  {
+   "s": "hr",
+   "t": "availability",
+   "c": "availability_id"
+  },
+  {
+   "s": "party",
+   "t": "client",
+   "c": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "address_id"
+  },
+  {
+   "s": "party",
+   "t": "referring_clinic",
+   "c": "clinic_id"
+  },
+  {
+   "s": "party",
+   "t": "clinic_contact",
+   "c": "clinic_contact_id"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "patient_id"
+  },
+  {
+   "s": "party",
+   "t": "crematory_partner",
+   "c": "crematory_id"
+  },
+  {
+   "s": "party",
+   "t": "supplier",
+   "c": "supplier_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "history_id"
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "data_point_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_task",
+   "c": "task_id"
+  },
+  {
+   "s": "casework",
+   "t": "contact_log",
+   "c": "contact_id"
+  },
+  {
+   "s": "casework",
+   "t": "safety_review",
+   "c": "review_id"
+  },
+  {
+   "s": "casework",
+   "t": "vet_review",
+   "c": "vet_review_id"
+  },
+  {
+   "s": "casework",
+   "t": "records_request",
+   "c": "request_id"
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "case_id"
+  },
+  {
+   "s": "casework",
+   "t": "rfs_checklist",
+   "c": "item_no"
+  },
+  {
+   "s": "sched",
+   "t": "vehicle",
+   "c": "vehicle_id"
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "appointment_id"
+  },
+  {
+   "s": "sched",
+   "t": "route",
+   "c": "route_id"
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "route_stop_id"
+  },
+  {
+   "s": "fin",
+   "t": "price_item",
+   "c": "price_item_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote",
+   "c": "quote_id"
+  },
+  {
+   "s": "fin",
+   "t": "quote_line",
+   "c": "quote_line_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice",
+   "c": "invoice_id"
+  },
+  {
+   "s": "fin",
+   "t": "invoice_line",
+   "c": "invoice_line_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "payment_id"
+  },
+  {
+   "s": "fin",
+   "t": "refund",
+   "c": "refund_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment_exception",
+   "c": "exception_id"
+  },
+  {
+   "s": "fin",
+   "t": "accounting_sync",
+   "c": "sync_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "consent_id"
+  },
+  {
+   "s": "platform",
+   "t": "device",
+   "c": "device_id"
+  },
+  {
+   "s": "visit",
+   "t": "visit",
+   "c": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record",
+   "c": "medical_record_id"
+  },
+  {
+   "s": "visit",
+   "t": "medical_record_addendum",
+   "c": "addendum_id"
+  },
+  {
+   "s": "visit",
+   "t": "medication_administration",
+   "c": "administration_id"
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "release_id"
+  },
+  {
+   "s": "visit",
+   "t": "escalation",
+   "c": "escalation_id"
+  },
+  {
+   "s": "visit",
+   "t": "incident_report",
+   "c": "incident_id"
+  },
+  {
+   "s": "visit",
+   "t": "guide_note",
+   "c": "guide_note_id"
+  },
+  {
+   "s": "cs",
+   "t": "drug_product",
+   "c": "drug_product_id"
+  },
+  {
+   "s": "cs",
+   "t": "container",
+   "c": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "field_transfer",
+   "c": "transfer_id"
+  },
+  {
+   "s": "cs",
+   "t": "use_entry",
+   "c": "use_id"
+  },
+  {
+   "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciliation_id"
+  },
+  {
+   "s": "cs",
+   "t": "discrepancy",
+   "c": "discrepancy_id"
+  },
+  {
+   "s": "cs",
+   "t": "loss_report",
+   "c": "loss_report_id"
+  },
+  {
+   "s": "cs",
+   "t": "destruction",
+   "c": "destruction_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count",
+   "c": "count_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "count_id"
+  },
+  {
+   "s": "cs",
+   "t": "inventory_count_line",
+   "c": "container_id"
+  },
+  {
+   "s": "cs",
+   "t": "storage_area",
+   "c": "storage_area_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "reading_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_excursion",
+   "c": "excursion_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_tag",
+   "c": "tag_id"
+  },
+  {
+   "s": "custody",
+   "t": "storage_location",
+   "c": "location_id"
+  },
+  {
+   "s": "custody",
+   "t": "custody_event",
+   "c": "event_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer",
+   "c": "transfer_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "transfer_id"
+  },
+  {
+   "s": "custody",
+   "t": "crematory_transfer_item",
+   "c": "tag_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_state_history",
+   "c": "history_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "aftercare_gate",
+   "c": "gate_no"
+  },
+  {
+   "s": "custody",
+   "t": "memorial_item",
+   "c": "memorial_item_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "return_id"
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "release_id"
+  },
+  {
+   "s": "custody",
+   "t": "clinic_notification",
+   "c": "notification_id"
+  },
+  {
+   "s": "inv",
+   "t": "item",
+   "c": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_location",
+   "c": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "lot",
+   "c": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "stock_location_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "movement_id"
+  },
+  {
+   "s": "inv",
+   "t": "purchase_order",
+   "c": "po_id"
+  },
+  {
+   "s": "inv",
+   "t": "po_line",
+   "c": "po_line_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "kit_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "receipt",
+   "c": "receipt_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count",
+   "c": "cycle_count_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "cycle_count_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit",
+   "c": "kit_id"
+  },
+  {
+   "s": "inv",
+   "t": "daily_readiness",
+   "c": "readiness_id"
+  },
+  {
+   "s": "comms",
+   "t": "message",
+   "c": "message_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_template",
+   "c": "template_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_question",
+   "c": "question_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey",
+   "c": "survey_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "survey_id"
+  },
+  {
+   "s": "comms",
+   "t": "survey_response",
+   "c": "question_id"
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "stripe_event_id"
+  },
+  {
+   "s": "comms",
+   "t": "complaint",
+   "c": "complaint_id"
+  },
+  {
+   "s": "platform",
+   "t": "audit_log",
+   "c": "audit_id"
+  },
+  {
+   "s": "platform",
+   "t": "outbox_event",
+   "c": "event_id"
+  },
+  {
+   "s": "platform",
+   "t": "integration_log",
+   "c": "log_id"
+  },
+  {
+   "s": "platform",
+   "t": "document",
+   "c": "document_id"
+  },
+  {
+   "s": "platform",
+   "t": "privacy_request",
+   "c": "request_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "conflict_id"
+  },
+  {
+   "s": "platform",
+   "t": "report_snapshot",
+   "c": "snapshot_id"
+  }
+ ]
+}

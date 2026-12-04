@@ -1,0 +1,8 @@
+[project]
+name = "einstein"
+version = "0.1.0"
+description = "Anamora Einstein core domain"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

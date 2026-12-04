@@ -1,0 +1,1284 @@
+```mermaid
+erDiagram
+  casework_case_file {
+    uuid case_id PK
+    text case_number
+    uuid jurisdiction_id FK
+    uuid client_id FK
+    uuid patient_id FK
+    uuid service_address_id FK
+    uuid referring_clinic_id FK
+    text inquiry_source
+    enum contact_channel
+    enum state
+    uuid owner_id FK
+    text next_action
+    timestamptz next_action_due
+    text urgency
+    text service_requested
+    text requested_timeframe
+    text authorizer_name
+    text authorizer_relationship
+    boolean flag_clinical_ok
+    boolean flag_safety_ok
+    boolean flag_records_ok
+    boolean flag_consent_pathway_ok
+    boolean flag_payment_ok
+    boolean flag_aftercare_ok
+    boolean flag_operations_ok
+    uuid ready_for_service_by FK
+    timestamptz ready_for_service_at
+    timestamptz last_family_contact_at
+    text closed_reason
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  casework_case_state_history {
+    uuid history_id PK
+    uuid case_id FK
+    enum from_state
+    enum to_state
+    uuid changed_by FK
+    timestamptz changed_at
+    text reason
+  }
+  casework_case_task {
+    uuid task_id PK
+    uuid case_id FK
+    text title
+    uuid owner_id FK
+    timestamptz due_at
+    enum status
+    boolean blocks_ready_for_service
+    timestamptz completed_at
+  }
+  casework_contact_log {
+    uuid contact_id PK
+    uuid case_id FK
+    enum channel
+    text direction
+    timestamptz attempted_at
+    boolean connected
+    text summary
+    uuid employee_id FK
+  }
+  casework_intake_data_point {
+    uuid data_point_id PK
+    uuid case_id FK
+    text point_code
+    text category
+    text value_text
+    enum status
+    enum source
+    date reported_on
+    uuid owner_id FK
+    boolean blocks_progress
+  }
+  casework_records_request {
+    uuid request_id PK
+    uuid case_id FK
+    uuid clinic_id FK
+    timestamptz authorization_obtained_at
+    timestamptz requested_at
+    timestamptz received_at
+    uuid followup_owner_id FK
+    text summary
+  }
+  casework_rfs_checklist {
+    uuid case_id PK
+    smallint item_no PK
+    boolean satisfied
+    uuid verified_by FK
+    timestamptz verified_at
+    text note
+  }
+  casework_safety_review {
+    uuid review_id PK
+    uuid case_id FK
+    text review_type
+    text reported_facts
+    uuid reviewer_id FK
+    text disposition
+    text conditions
+    timestamptz due_at
+    timestamptz decided_at
+  }
+  casework_vet_review {
+    uuid vet_review_id PK
+    uuid case_id FK
+    text question
+    text urgency
+    uuid reviewer_id FK
+    text disposition
+    timestamptz decided_at
+  }
+  comms_complaint {
+    uuid complaint_id PK
+    uuid case_id FK
+    text source
+    text category
+    text description
+    timestamptz received_at
+    uuid owner_id FK
+    uuid survey_id FK
+    text resolution
+    timestamptz closed_at
+    boolean hold_surveys
+  }
+  comms_message {
+    uuid message_id PK
+    uuid case_id FK
+    uuid client_id FK
+    uuid clinic_id FK
+    enum channel
+    text template_code
+    text body_ref
+    text provider_message_id
+    timestamptz sent_at
+    timestamptz delivered_at
+    text status
+  }
+  comms_survey {
+    uuid survey_id PK
+    uuid case_id FK
+    uuid template_id FK
+    text token_hash
+    timestamptz scheduled_for
+    timestamptz sent_at
+    timestamptz reminder_sent_at
+    timestamptz completed_at
+    text suppressed_reason
+    uuid team_id FK
+    uuid clinic_id FK
+  }
+  comms_survey_question {
+    uuid question_id PK
+    uuid template_id FK
+    smallint position
+    text prompt
+    text kind
+    text topic
+  }
+  comms_survey_response {
+    uuid survey_id PK
+    uuid question_id PK
+    smallint score
+    text answer_text
+  }
+  comms_survey_template {
+    uuid template_id PK
+    text name
+    integer version
+    integer send_delay_days
+    boolean is_active
+  }
+  cs_container {
+    uuid container_id PK
+    uuid drug_product_id FK
+    text container_code
+    text lot_number
+    date expiry_date
+    numeric initial_volume
+    numeric current_balance
+    enum status
+    uuid supplier_id FK
+    text supplier_invoice_ref
+    text dea_form_222_ref
+    timestamptz received_at
+    uuid received_by FK
+    uuid registrant_id FK
+    uuid current_holder_id FK
+  }
+  cs_destruction {
+    uuid destruction_id PK
+    uuid container_id FK
+    numeric quantity
+    text method
+    timestamptz destroyed_at
+    uuid performed_by FK
+    uuid witness_id FK
+    text dea_form_41_ref
+  }
+  cs_discrepancy {
+    uuid discrepancy_id PK
+    uuid reconciliation_id FK
+    uuid container_id FK
+    timestamptz opened_at
+    text facts
+    array escalated_to
+    text resolution
+    uuid resolved_by FK
+    timestamptz resolved_at
+  }
+  cs_drug_product {
+    uuid drug_product_id PK
+    text name
+    text active_ingredient
+    enum schedule
+    text concentration
+    text unit
+    text ndc
+    numeric storage_min_c
+    numeric storage_max_c
+    boolean protect_from_light
+  }
+  cs_field_transfer {
+    uuid transfer_id PK
+    uuid container_id FK
+    date business_date
+    uuid veterinarian_id FK
+    uuid prepared_by FK
+    numeric starting_balance
+    timestamptz accepted_at
+    text attestation_hash
+    uuid vehicle_id FK
+    timestamptz returned_at
+    numeric returned_balance
+  }
+  cs_inventory_count {
+    uuid count_id PK
+    text count_type
+    timestamptz counted_at
+    uuid counted_by FK
+    uuid witness_id FK
+    text open_or_close_of_business
+  }
+  cs_inventory_count_line {
+    uuid count_id PK
+    uuid container_id PK
+    numeric counted_quantity
+    numeric book_quantity
+  }
+  cs_loss_report {
+    uuid loss_report_id PK
+    uuid container_id FK
+    timestamptz discovered_at
+    text loss_type
+    numeric quantity_lost
+    text circumstances
+    text police_report_ref
+    timestamptz dea_notified_at
+    text dea_form_106_ref
+    timestamptz board_of_pharmacy_notified_at
+    uuid filed_by FK
+  }
+  cs_reconciliation {
+    uuid reconciliation_id PK
+    uuid transfer_id FK
+    numeric expected_balance
+    numeric physical_balance
+    numeric variance
+    text measurement_method
+    uuid reconciled_by FK
+    timestamptz reconciled_at
+  }
+  cs_storage_area {
+    uuid storage_area_id PK
+    text kind
+    uuid vehicle_id FK
+    text name
+    numeric approved_min_c
+    numeric approved_max_c
+    uuid approved_by FK
+  }
+  cs_temperature_excursion {
+    uuid excursion_id PK
+    uuid storage_area_id FK
+    timestamptz started_at
+    timestamptz ended_at
+    numeric peak_temp_c
+    text cause
+    array affected_container_ids
+    text disposition
+    uuid approved_by FK
+    timestamptz approved_at
+  }
+  cs_temperature_reading {
+    bigint reading_id PK
+    uuid storage_area_id FK
+    uuid device_id FK
+    timestamptz read_at
+    numeric temp_c
+    numeric humidity_pct
+  }
+  cs_use_entry {
+    uuid use_id PK
+    uuid transfer_id FK
+    uuid container_id FK
+    uuid visit_id FK
+    uuid patient_id FK
+    enum use_type
+    numeric volume
+    text route
+    text indication
+    numeric balance_after
+    timestamptz recorded_at
+    uuid recorded_by FK
+    uuid witness_id FK
+    uuid device_id FK
+  }
+  custody_aftercare_case {
+    uuid aftercare_id PK
+    uuid case_id FK
+    enum state
+    text disposition_plan
+    uuid owner_id FK
+    uuid handoff_accepted_by FK
+    timestamptz handoff_accepted_at
+    enum hold
+    text hold_reason
+    timestamptz completed_at
+    timestamptz created_at
+  }
+  custody_aftercare_gate {
+    uuid aftercare_id PK
+    smallint gate_no PK
+    timestamptz passed_at
+    uuid passed_by FK
+    boolean conditional
+    text evidence_ref
+  }
+  custody_aftercare_state_history {
+    uuid history_id PK
+    uuid aftercare_id FK
+    enum from_state
+    enum to_state
+    uuid changed_by FK
+    timestamptz changed_at
+    text reason
+  }
+  custody_clinic_notification {
+    uuid notification_id PK
+    uuid case_id FK
+    uuid clinic_id FK
+    text kind
+    timestamptz sent_at
+    enum channel
+  }
+  custody_crematory_transfer {
+    uuid transfer_id PK
+    uuid crematory_id FK
+    uuid route_id FK
+    timestamptz handed_off_at
+    uuid handed_off_by FK
+    text receipt_reference
+    text package_condition
+  }
+  custody_crematory_transfer_item {
+    uuid transfer_id PK
+    uuid tag_id PK
+    timestamptz accepted_at
+    timestamptz disposition_completed_at
+    text crematory_record_ref
+  }
+  custody_custody_event {
+    uuid event_id PK
+    uuid tag_id FK
+    enum event_type
+    uuid actor_id FK
+    uuid verifier_id FK
+    timestamptz occurred_at
+    uuid from_location_id FK
+    uuid to_location_id FK
+    numeric latitude
+    numeric longitude
+    text method
+    uuid device_id FK
+    text note
+  }
+  custody_custody_tag {
+    uuid tag_id PK
+    text tag_code
+    date business_date
+    uuid case_id FK
+    uuid patient_id FK
+    uuid printed_by FK
+    timestamptz printed_at
+    text cremation_type
+    text special_instructions
+    timestamptz voided_at
+  }
+  custody_memorial_item {
+    uuid memorial_item_id PK
+    uuid aftercare_id FK
+    text item_type
+    uuid inventory_item_id FK
+    text state
+    text engraving_text
+    uuid price_item_id FK
+    uuid qc_by FK
+    timestamptz qc_at
+  }
+  custody_release_record {
+    uuid release_id PK
+    uuid return_id FK
+    text recipient_name
+    boolean recipient_identity_verified
+    text signature_image_ref
+    timestamptz released_at
+    uuid released_by FK
+    boolean tag_match_verified
+  }
+  custody_return_appointment {
+    uuid return_id PK
+    uuid aftercare_id FK
+    text method
+    timestamptz window_start
+    timestamptz window_end
+    uuid assigned_to FK
+    uuid route_stop_id FK
+    text status
+  }
+  custody_storage_location {
+    uuid location_id PK
+    text name
+    text kind
+    uuid storage_area_id FK
+    uuid vehicle_id FK
+  }
+  fin_accounting_sync {
+    uuid sync_id PK
+    text entity_type
+    uuid entity_id
+    text external_id
+    text status
+    integer attempts
+    text last_error
+    timestamptz last_attempt_at
+  }
+  fin_invoice {
+    uuid invoice_id PK
+    uuid case_id FK
+    uuid quote_id FK
+    text invoice_number
+    timestamptz issued_at
+    bigint subtotal_cents
+    bigint tax_cents
+    bigint adjustments_cents
+    bigint amount_due_cents
+    text accounting_sync_id
+  }
+  fin_invoice_line {
+    uuid invoice_line_id PK
+    uuid invoice_id FK
+    uuid price_item_id FK
+    text description
+    integer quantity
+    bigint unit_price_cents
+    text tax_code
+    bigint tax_cents
+  }
+  fin_payment {
+    uuid payment_id PK
+    uuid invoice_id FK
+    bigint amount_cents
+    enum status
+    enum method_category
+    text stripe_payment_intent_id
+    text stripe_charge_id
+    uuid collected_by FK
+    uuid collected_on_device FK
+    timestamptz paid_at
+    text idempotency_key
+    timestamptz created_at
+  }
+  fin_payment_exception {
+    uuid exception_id PK
+    uuid case_id FK
+    text kind
+    bigint amount_cents
+    uuid approved_by FK
+    text approver_authority
+    text reason
+    timestamptz approved_at
+  }
+  fin_price_item {
+    uuid price_item_id PK
+    uuid jurisdiction_id FK
+    text sku
+    text description
+    boolean is_mandatory
+    bigint unit_price_cents
+    text tax_code
+    text accounting_item_id
+    date effective_from
+    date effective_to
+  }
+  fin_quote {
+    uuid quote_id PK
+    uuid case_id FK
+    integer version
+    bigint total_cents
+    bigint tax_cents
+    text variability_notes
+    boolean mandatory_fees_included
+    uuid quoted_by FK
+    timestamptz quoted_at
+    timestamptz accepted_at
+    text accepted_by_name
+  }
+  fin_quote_line {
+    uuid quote_line_id PK
+    uuid quote_id FK
+    uuid price_item_id FK
+    integer quantity
+    bigint unit_price_cents
+    text tax_code
+    bigint tax_cents
+    boolean is_optional
+    text bundle_group
+  }
+  fin_refund {
+    uuid refund_id PK
+    uuid payment_id FK
+    bigint amount_cents
+    text reason
+    uuid approved_by FK
+    text stripe_refund_id
+    timestamptz refunded_at
+    text accounting_sync_id
+  }
+  hr_availability {
+    uuid availability_id PK
+    uuid employee_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    text kind
+  }
+  hr_credential {
+    uuid credential_id PK
+    uuid employee_id FK
+    text credential_type
+    uuid jurisdiction_id FK
+    bytea identifier_enc
+    date issued_on
+    date expires_on
+    timestamptz verified_at
+  }
+  hr_employee {
+    uuid employee_id PK
+    text hr_external_id
+    text idp_subject
+    text first_name
+    text last_name
+    text email
+    text mobile_e164
+    boolean is_active
+    date hired_on
+    date terminated_on
+  }
+  hr_employee_role {
+    uuid employee_id PK
+    enum role PK
+    uuid granted_by FK
+    timestamptz granted_at PK
+    timestamptz revoked_at
+  }
+  inv_cycle_count {
+    uuid cycle_count_id PK
+    date scheduled_for
+    uuid stock_location_id FK
+    uuid counted_by FK
+    uuid approved_by FK
+    timestamptz completed_at
+  }
+  inv_cycle_count_line {
+    uuid cycle_count_id PK
+    uuid item_id PK
+    uuid lot_id FK
+    numeric expected_qty
+    numeric counted_qty
+    numeric variance_qty
+  }
+  inv_daily_readiness {
+    uuid readiness_id PK
+    date service_date
+    uuid vehicle_id FK
+    boolean route_ready
+    boolean kits_ready
+    boolean vehicle_ready
+    boolean paperwork_ready
+    text exceptions
+    boolean sanitation_done
+    uuid submitted_by FK
+    timestamptz submitted_at
+  }
+  inv_item {
+    uuid item_id PK
+    text sku
+    text name
+    text category
+    text unit
+    bigint unit_cost_cents
+    boolean tracks_lot
+    text storage_requirement
+    numeric reorder_point
+    numeric par_level
+    numeric safety_stock
+    uuid default_supplier_id FK
+    text accounting_item_id
+    uuid drug_product_id FK
+    boolean is_active
+  }
+  inv_kit {
+    uuid kit_id PK
+    uuid appointment_id FK
+    uuid built_by FK
+    timestamptz built_at
+    text euthabag_size
+    text special_request_items
+    uuid stock_location_id FK
+  }
+  inv_kit_line {
+    uuid kit_id PK
+    uuid item_id PK
+    numeric quantity
+  }
+  inv_lot {
+    uuid lot_id PK
+    uuid item_id FK
+    text lot_number
+    date expiry_date
+    boolean quarantined
+  }
+  inv_po_line {
+    uuid po_line_id PK
+    uuid po_id FK
+    uuid item_id FK
+    numeric quantity_ordered
+    numeric quantity_received
+    bigint unit_cost_cents
+  }
+  inv_purchase_order {
+    uuid po_id PK
+    text po_number
+    uuid supplier_id FK
+    text status
+    uuid created_by FK
+    uuid approved_by FK
+    timestamptz ordered_at
+    date expected_at
+    text accounting_sync_id
+  }
+  inv_receipt {
+    uuid receipt_id PK
+    uuid po_line_id FK
+    uuid lot_id FK
+    numeric quantity
+    uuid received_by FK
+    timestamptz received_at
+    uuid cs_container_id FK
+  }
+  inv_stock_balance {
+    uuid item_id PK
+    uuid stock_location_id PK
+    uuid lot_id PK
+    numeric quantity
+  }
+  inv_stock_location {
+    uuid stock_location_id PK
+    text name
+    text kind
+    uuid vehicle_id FK
+  }
+  inv_stock_movement {
+    uuid movement_id PK
+    uuid item_id FK
+    uuid lot_id FK
+    enum movement_type
+    uuid from_location_id FK
+    uuid to_location_id FK
+    numeric quantity
+    uuid visit_id FK
+    text reference
+    uuid moved_by FK
+    timestamptz moved_at
+  }
+  party_address {
+    uuid address_id PK
+    uuid client_id FK
+    text purpose
+    text line1
+    text line2_apt_suite
+    text city
+    character state_code
+    character zip5
+    text county
+    numeric latitude
+    numeric longitude
+    text residence_type
+    text access_obstacles
+    bytea access_code_enc
+    text pet_location_notes
+    text safety_notes
+  }
+  party_client {
+    uuid client_id PK
+    uuid jurisdiction_id FK
+    text first_name
+    text last_name
+    text display_name
+    text phone_e164
+    text email
+    enum preferred_channel
+    text language_code
+    text accommodations
+    timestamptz sms_consent_at
+    timestamptz email_consent_at
+    boolean do_not_survey
+    timestamptz created_at
+    timestamptz anonymized_at
+  }
+  party_clinic_contact {
+    uuid clinic_contact_id PK
+    uuid clinic_id FK
+    text name
+    text role_title
+    text phone_e164
+    text email
+  }
+  party_crematory_partner {
+    uuid crematory_id PK
+    text name
+    text license_ref
+    text contact_email
+    text contact_phone
+    text integration_mode
+    boolean is_active
+  }
+  party_patient {
+    uuid patient_id PK
+    uuid client_id FK
+    text name
+    enum species
+    enum sex
+    boolean is_neutered
+    text breed
+    date birth_date
+    numeric age_years_est
+    numeric weight_kg
+    enum weight_source
+    date weight_reported_at
+    text coat_description
+    text behavior_history
+    text mobility_notes
+    text microchip_no
+    uuid regular_clinic_id FK
+    timestamptz created_at
+  }
+  party_referring_clinic {
+    uuid clinic_id PK
+    text name
+    text phone_e164
+    text email
+    text address_text
+    text fax_or_portal
+    text relationship_notes
+    boolean is_active
+  }
+  party_supplier {
+    uuid supplier_id PK
+    text name
+    boolean dea_registered
+    text contact_email
+    text contact_phone
+    text accounting_vendor_id
+    integer lead_time_days
+  }
+  platform_audit_log {
+    bigint audit_id PK
+    timestamptz occurred_at
+    uuid actor_id
+    inet actor_ip
+    text action
+    text entity_type
+    text entity_id
+    jsonb before_data
+    jsonb after_data
+    bytea prev_hash
+    bytea row_hash
+  }
+  platform_device {
+    uuid device_id PK
+    uuid employee_id FK
+    text device_class
+    array capabilities
+    text os_version
+    text app_version
+    timestamptz registered_at
+    timestamptz last_seen_at
+    timestamptz wiped_at
+  }
+  platform_document {
+    uuid document_id PK
+    uuid case_id FK
+    text kind
+    text storage_key
+    text sha256
+    text content_type
+    uuid created_by FK
+    timestamptz created_at
+    date retention_until
+  }
+  platform_integration_log {
+    bigint log_id PK
+    text adapter
+    text direction
+    text external_ref
+    text status
+    integer http_status
+    text error_code
+    text request_hash
+    timestamptz occurred_at
+  }
+  platform_outbox_event {
+    uuid event_id PK
+    text aggregate_type
+    uuid aggregate_id
+    text event_type
+    jsonb payload
+    timestamptz created_at
+    timestamptz published_at
+    integer attempts
+  }
+  platform_privacy_request {
+    uuid request_id PK
+    uuid client_id FK
+    text request_type
+    timestamptz received_at
+    timestamptz due_at
+    timestamptz responded_at
+    text outcome
+    text legal_hold_reason
+  }
+  platform_report_snapshot {
+    uuid snapshot_id PK
+    text report_code
+    date period_start
+    date period_end
+    timestamptz generated_at
+    uuid generated_by FK
+    jsonb payload
+  }
+  platform_stripe_webhook_event {
+    text stripe_event_id PK
+    text event_type
+    timestamptz received_at
+    timestamptz processed_at
+  }
+  platform_sync_conflict {
+    uuid conflict_id PK
+    text entity_type
+    uuid entity_id
+    uuid device_id FK
+    jsonb client_payload
+    jsonb server_payload
+    uuid resolved_by FK
+    timestamptz resolved_at
+  }
+  ref_jurisdiction {
+    uuid jurisdiction_id PK
+    uuid parent_id FK
+    enum level
+    text code
+    text name
+    boolean is_active
+  }
+  ref_policy {
+    uuid policy_id PK
+    uuid jurisdiction_id FK
+    text policy_type
+    text policy_key
+    jsonb value
+    date effective_from
+    date effective_to
+    uuid approved_by FK
+    timestamptz approved_at
+    text source_citation
+  }
+  ref_service_area_zip {
+    uuid service_region_id PK
+    character zip5 PK
+    text county
+  }
+  ref_service_region {
+    uuid service_region_id PK
+    uuid jurisdiction_id FK
+    text name
+    date launch_date
+    boolean is_active
+  }
+  ref_tax_code {
+    uuid tax_code_id PK
+    text code
+    uuid jurisdiction_id FK
+    integer rate_bps
+    boolean is_taxable
+    date effective_from
+    date effective_to
+    text description
+  }
+  sched_appointment {
+    uuid appointment_id PK
+    uuid case_id FK
+    uuid team_id FK
+    timestamptz window_start
+    timestamptz window_end
+    enum status
+    timestamptz hold_expires_at
+    text conditions
+    timestamptz created_at
+  }
+  sched_route {
+    uuid route_id PK
+    uuid team_id FK
+    date route_date
+    text kind
+    uuid draft_by FK
+    uuid approved_by FK
+    timestamptz approved_at
+    text optimizer_version
+  }
+  sched_route_stop {
+    uuid route_stop_id PK
+    uuid route_id FK
+    smallint stop_order
+    uuid appointment_id FK
+    text destination_text
+    timestamptz planned_arrival
+    timestamptz actual_arrival
+    timestamptz actual_departure
+    text override_reason
+  }
+  sched_team {
+    uuid team_id PK
+    date service_date
+    uuid guide_id FK
+    uuid veterinarian_id FK
+    uuid vehicle_id FK
+  }
+  sched_vehicle {
+    uuid vehicle_id PK
+    text unit_code
+    bytea plate_enc
+    boolean has_locked_cs_storage
+    boolean has_temp_logger
+    boolean is_active
+  }
+  visit_consent_record {
+    uuid consent_id PK
+    uuid visit_id FK
+    text consent_type
+    text template_version
+    text signer_name
+    text signer_relationship
+    boolean signer_authority_confirmed
+    text signature_image_ref
+    timestamptz signed_at
+    uuid device_id FK
+    uuid witnessed_by FK
+  }
+  visit_escalation {
+    uuid escalation_id PK
+    uuid visit_id FK
+    text category
+    uuid raised_by FK
+    uuid medical_director_id FK
+    timestamptz raised_at
+    text guidance
+    timestamptz resolved_at
+  }
+  visit_guide_note {
+    uuid guide_note_id PK
+    uuid visit_id FK
+    uuid author_id FK
+    text memorial_activities
+    text family_notes
+    smallint pauses_completed
+    timestamptz created_at
+  }
+  visit_incident_report {
+    uuid incident_id PK
+    uuid visit_id FK
+    uuid case_id FK
+    text category
+    text description
+    uuid reported_by FK
+    timestamptz occurred_at
+    text escalated_to
+    timestamptz closed_at
+  }
+  visit_medical_record {
+    uuid medical_record_id PK
+    uuid visit_id FK
+    uuid patient_id FK
+    uuid veterinarian_id FK
+    text history_brief
+    text exam_findings
+    text tentative_diagnosis
+    text treatment_plan
+    text indication_for_euthanasia
+    text sedation_summary
+    text euthanasia_route
+    text complications
+    timestamptz time_of_death
+    text death_confirmation_method
+    timestamptz signed_at
+    date retention_until
+  }
+  visit_medical_record_addendum {
+    uuid addendum_id PK
+    uuid medical_record_id FK
+    uuid author_id FK
+    text body
+    timestamptz created_at
+  }
+  visit_medication_administration {
+    uuid administration_id PK
+    uuid medical_record_id FK
+    text drug_name
+    numeric dose_amount
+    text dose_unit
+    text route
+    timestamptz administered_at
+    uuid administered_by FK
+    uuid cs_use_id FK
+  }
+  visit_records_release {
+    uuid release_id PK
+    uuid medical_record_id FK
+    text requested_by_name
+    timestamptz requested_at
+    timestamptz due_at
+    timestamptz released_at
+  }
+  visit_visit {
+    uuid visit_id PK
+    uuid case_id FK
+    uuid appointment_id FK
+    uuid team_id FK
+    enum status
+    timestamptz arrived_at
+    numeric arrival_lat
+    numeric arrival_lon
+    timestamptz departed_at
+    text family_participants
+    text special_items_with_pet
+    boolean captured_offline
+    timestamptz synced_at
+  }
+  ref_jurisdiction ||--o{ ref_jurisdiction : "parent_id"
+  ref_jurisdiction ||--o{ ref_service_region : "jurisdiction_id"
+  ref_service_region ||--o{ ref_service_area_zip : "service_region_id"
+  hr_employee ||--o{ hr_employee_role : "employee_id"
+  hr_employee ||--o{ hr_employee_role : "granted_by"
+  party_patient ||--o{ casework_case_file : "patient_id"
+  ref_jurisdiction ||--o{ ref_policy : "jurisdiction_id"
+  ref_jurisdiction ||--o{ ref_tax_code : "jurisdiction_id"
+  hr_employee ||--o{ hr_credential : "employee_id"
+  ref_jurisdiction ||--o{ hr_credential : "jurisdiction_id"
+  hr_employee ||--o{ hr_availability : "employee_id"
+  hr_employee ||--o{ ref_policy : "approved_by"
+  ref_jurisdiction ||--o{ party_client : "jurisdiction_id"
+  party_client ||--o{ party_address : "client_id"
+  party_referring_clinic ||--o{ party_clinic_contact : "clinic_id"
+  party_client ||--o{ party_patient : "client_id"
+  party_referring_clinic ||--o{ party_patient : "regular_clinic_id"
+  ref_jurisdiction ||--o{ casework_case_file : "jurisdiction_id"
+  party_client ||--o{ casework_case_file : "client_id"
+  party_address ||--o{ casework_case_file : "service_address_id"
+  party_referring_clinic ||--o{ casework_case_file : "referring_clinic_id"
+  hr_employee ||--o{ casework_case_file : "owner_id"
+  hr_employee ||--o{ casework_case_file : "ready_for_service_by"
+  casework_case_file ||--o{ casework_case_state_history : "case_id"
+  hr_employee ||--o{ casework_case_state_history : "changed_by"
+  casework_case_file ||--o{ casework_intake_data_point : "case_id"
+  hr_employee ||--o{ casework_intake_data_point : "owner_id"
+  casework_case_file ||--o{ casework_case_task : "case_id"
+  hr_employee ||--o{ casework_case_task : "owner_id"
+  casework_case_file ||--o{ casework_contact_log : "case_id"
+  hr_employee ||--o{ casework_contact_log : "employee_id"
+  casework_case_file ||--o{ casework_safety_review : "case_id"
+  hr_employee ||--o{ casework_safety_review : "reviewer_id"
+  casework_case_file ||--o{ casework_vet_review : "case_id"
+  hr_employee ||--o{ casework_vet_review : "reviewer_id"
+  casework_case_file ||--o{ casework_records_request : "case_id"
+  party_referring_clinic ||--o{ casework_records_request : "clinic_id"
+  hr_employee ||--o{ casework_records_request : "followup_owner_id"
+  casework_case_file ||--o{ casework_rfs_checklist : "case_id"
+  hr_employee ||--o{ casework_rfs_checklist : "verified_by"
+  hr_employee ||--o{ sched_team : "guide_id"
+  hr_employee ||--o{ sched_team : "veterinarian_id"
+  sched_vehicle ||--o{ sched_team : "vehicle_id"
+  casework_case_file ||--o{ sched_appointment : "case_id"
+  sched_team ||--o{ sched_appointment : "team_id"
+  sched_team ||--o{ sched_route : "team_id"
+  hr_employee ||--o{ sched_route : "draft_by"
+  hr_employee ||--o{ sched_route : "approved_by"
+  sched_route ||--o{ sched_route_stop : "route_id"
+  sched_appointment ||--o{ sched_route_stop : "appointment_id"
+  ref_jurisdiction ||--o{ fin_price_item : "jurisdiction_id"
+  casework_case_file ||--o{ fin_quote : "case_id"
+  hr_employee ||--o{ fin_quote : "quoted_by"
+  fin_quote ||--o{ fin_quote_line : "quote_id"
+  fin_price_item ||--o{ fin_quote_line : "price_item_id"
+  casework_case_file ||--o{ fin_invoice : "case_id"
+  fin_quote ||--o{ fin_invoice : "quote_id"
+  fin_invoice ||--o{ fin_invoice_line : "invoice_id"
+  fin_price_item ||--o{ fin_invoice_line : "price_item_id"
+  fin_invoice ||--o{ fin_payment : "invoice_id"
+  hr_employee ||--o{ fin_payment : "collected_by"
+  fin_payment ||--o{ fin_refund : "payment_id"
+  hr_employee ||--o{ fin_refund : "approved_by"
+  casework_case_file ||--o{ fin_payment_exception : "case_id"
+  hr_employee ||--o{ fin_payment_exception : "approved_by"
+  visit_visit ||--o{ visit_consent_record : "visit_id"
+  hr_employee ||--o{ platform_device : "employee_id"
+  platform_device ||--o{ fin_payment : "collected_on_device"
+  casework_case_file ||--o{ visit_visit : "case_id"
+  sched_appointment ||--o{ visit_visit : "appointment_id"
+  sched_team ||--o{ visit_visit : "team_id"
+  platform_device ||--o{ visit_consent_record : "device_id"
+  hr_employee ||--o{ visit_consent_record : "witnessed_by"
+  visit_visit ||--o{ visit_medical_record : "visit_id"
+  party_patient ||--o{ visit_medical_record : "patient_id"
+  hr_employee ||--o{ visit_medical_record : "veterinarian_id"
+  visit_medical_record ||--o{ visit_medical_record_addendum : "medical_record_id"
+  hr_employee ||--o{ visit_medical_record_addendum : "author_id"
+  visit_medical_record ||--o{ visit_medication_administration : "medical_record_id"
+  hr_employee ||--o{ visit_medication_administration : "administered_by"
+  visit_medical_record ||--o{ visit_records_release : "medical_record_id"
+  visit_visit ||--o{ visit_escalation : "visit_id"
+  hr_employee ||--o{ visit_escalation : "raised_by"
+  hr_employee ||--o{ visit_escalation : "medical_director_id"
+  visit_visit ||--o{ visit_incident_report : "visit_id"
+  casework_case_file ||--o{ visit_incident_report : "case_id"
+  hr_employee ||--o{ visit_incident_report : "reported_by"
+  visit_visit ||--o{ visit_guide_note : "visit_id"
+  hr_employee ||--o{ visit_guide_note : "author_id"
+  cs_drug_product ||--o{ cs_container : "drug_product_id"
+  party_supplier ||--o{ cs_container : "supplier_id"
+  hr_employee ||--o{ cs_container : "received_by"
+  hr_employee ||--o{ cs_container : "registrant_id"
+  hr_employee ||--o{ cs_container : "current_holder_id"
+  cs_container ||--o{ cs_field_transfer : "container_id"
+  hr_employee ||--o{ cs_field_transfer : "veterinarian_id"
+  hr_employee ||--o{ cs_field_transfer : "prepared_by"
+  sched_vehicle ||--o{ cs_field_transfer : "vehicle_id"
+  cs_field_transfer ||--o{ cs_use_entry : "transfer_id"
+  cs_container ||--o{ cs_use_entry : "container_id"
+  visit_visit ||--o{ cs_use_entry : "visit_id"
+  party_patient ||--o{ cs_use_entry : "patient_id"
+  hr_employee ||--o{ cs_use_entry : "recorded_by"
+  hr_employee ||--o{ cs_use_entry : "witness_id"
+  platform_device ||--o{ cs_use_entry : "device_id"
+  cs_use_entry ||--o{ visit_medication_administration : "cs_use_id"
+  cs_field_transfer ||--o{ cs_reconciliation : "transfer_id"
+  hr_employee ||--o{ cs_reconciliation : "reconciled_by"
+  cs_reconciliation ||--o{ cs_discrepancy : "reconciliation_id"
+  cs_container ||--o{ cs_discrepancy : "container_id"
+  hr_employee ||--o{ cs_discrepancy : "resolved_by"
+  cs_container ||--o{ cs_loss_report : "container_id"
+  hr_employee ||--o{ cs_loss_report : "filed_by"
+  cs_container ||--o{ cs_destruction : "container_id"
+  hr_employee ||--o{ cs_destruction : "performed_by"
+  hr_employee ||--o{ cs_destruction : "witness_id"
+  hr_employee ||--o{ cs_inventory_count : "counted_by"
+  hr_employee ||--o{ cs_inventory_count : "witness_id"
+  cs_inventory_count ||--o{ cs_inventory_count_line : "count_id"
+  cs_container ||--o{ cs_inventory_count_line : "container_id"
+  sched_vehicle ||--o{ cs_storage_area : "vehicle_id"
+  hr_employee ||--o{ cs_storage_area : "approved_by"
+  cs_storage_area ||--o{ cs_temperature_reading : "storage_area_id"
+  platform_device ||--o{ cs_temperature_reading : "device_id"
+  cs_storage_area ||--o{ cs_temperature_excursion : "storage_area_id"
+  hr_employee ||--o{ cs_temperature_excursion : "approved_by"
+  casework_case_file ||--o{ custody_custody_tag : "case_id"
+  party_patient ||--o{ custody_custody_tag : "patient_id"
+  hr_employee ||--o{ custody_custody_tag : "printed_by"
+  cs_storage_area ||--o{ custody_storage_location : "storage_area_id"
+  sched_vehicle ||--o{ custody_storage_location : "vehicle_id"
+  custody_custody_tag ||--o{ custody_custody_event : "tag_id"
+  hr_employee ||--o{ custody_custody_event : "actor_id"
+  hr_employee ||--o{ custody_custody_event : "verifier_id"
+  custody_storage_location ||--o{ custody_custody_event : "from_location_id"
+  custody_storage_location ||--o{ custody_custody_event : "to_location_id"
+  platform_device ||--o{ custody_custody_event : "device_id"
+  party_crematory_partner ||--o{ custody_crematory_transfer : "crematory_id"
+  sched_route ||--o{ custody_crematory_transfer : "route_id"
+  hr_employee ||--o{ custody_crematory_transfer : "handed_off_by"
+  custody_crematory_transfer ||--o{ custody_crematory_transfer_item : "transfer_id"
+  custody_custody_tag ||--o{ custody_crematory_transfer_item : "tag_id"
+  casework_case_file ||--o{ custody_aftercare_case : "case_id"
+  hr_employee ||--o{ custody_aftercare_case : "owner_id"
+  hr_employee ||--o{ custody_aftercare_case : "handoff_accepted_by"
+  custody_aftercare_case ||--o{ custody_aftercare_state_history : "aftercare_id"
+  hr_employee ||--o{ custody_aftercare_state_history : "changed_by"
+  custody_aftercare_case ||--o{ custody_aftercare_gate : "aftercare_id"
+  hr_employee ||--o{ custody_aftercare_gate : "passed_by"
+  custody_aftercare_case ||--o{ custody_memorial_item : "aftercare_id"
+  fin_price_item ||--o{ custody_memorial_item : "price_item_id"
+  hr_employee ||--o{ custody_memorial_item : "qc_by"
+  custody_aftercare_case ||--o{ custody_return_appointment : "aftercare_id"
+  hr_employee ||--o{ custody_return_appointment : "assigned_to"
+  sched_route_stop ||--o{ custody_return_appointment : "route_stop_id"
+  custody_return_appointment ||--o{ custody_release_record : "return_id"
+  hr_employee ||--o{ custody_release_record : "released_by"
+  inv_lot ||--o{ inv_stock_movement : "lot_id"
+  inv_stock_location ||--o{ inv_stock_movement : "from_location_id"
+  casework_case_file ||--o{ custody_clinic_notification : "case_id"
+  party_referring_clinic ||--o{ custody_clinic_notification : "clinic_id"
+  party_supplier ||--o{ inv_item : "default_supplier_id"
+  cs_drug_product ||--o{ inv_item : "drug_product_id"
+  inv_item ||--o{ custody_memorial_item : "inventory_item_id"
+  sched_vehicle ||--o{ inv_stock_location : "vehicle_id"
+  inv_item ||--o{ inv_lot : "item_id"
+  inv_item ||--o{ inv_stock_balance : "item_id"
+  inv_stock_location ||--o{ inv_stock_balance : "stock_location_id"
+  inv_lot ||--o{ inv_stock_balance : "lot_id"
+  inv_item ||--o{ inv_stock_movement : "item_id"
+  inv_stock_location ||--o{ inv_stock_movement : "to_location_id"
+  visit_visit ||--o{ inv_stock_movement : "visit_id"
+  hr_employee ||--o{ inv_stock_movement : "moved_by"
+  party_supplier ||--o{ inv_purchase_order : "supplier_id"
+  hr_employee ||--o{ inv_purchase_order : "created_by"
+  hr_employee ||--o{ inv_purchase_order : "approved_by"
+  inv_purchase_order ||--o{ inv_po_line : "po_id"
+  inv_item ||--o{ inv_po_line : "item_id"
+  inv_po_line ||--o{ inv_receipt : "po_line_id"
+  inv_lot ||--o{ inv_receipt : "lot_id"
+  hr_employee ||--o{ inv_receipt : "received_by"
+  cs_container ||--o{ inv_receipt : "cs_container_id"
+  inv_stock_location ||--o{ inv_cycle_count : "stock_location_id"
+  hr_employee ||--o{ inv_cycle_count : "counted_by"
+  hr_employee ||--o{ inv_cycle_count : "approved_by"
+  inv_cycle_count ||--o{ inv_cycle_count_line : "cycle_count_id"
+  inv_item ||--o{ inv_cycle_count_line : "item_id"
+  inv_lot ||--o{ inv_cycle_count_line : "lot_id"
+  sched_appointment ||--o{ inv_kit : "appointment_id"
+  hr_employee ||--o{ inv_kit : "built_by"
+  inv_stock_location ||--o{ inv_kit : "stock_location_id"
+  inv_kit ||--o{ inv_kit_line : "kit_id"
+  inv_item ||--o{ inv_kit_line : "item_id"
+  sched_vehicle ||--o{ inv_daily_readiness : "vehicle_id"
+  hr_employee ||--o{ inv_daily_readiness : "submitted_by"
+  casework_case_file ||--o{ comms_message : "case_id"
+  party_client ||--o{ comms_message : "client_id"
+  party_referring_clinic ||--o{ comms_message : "clinic_id"
+  comms_survey_template ||--o{ comms_survey_question : "template_id"
+  casework_case_file ||--o{ comms_survey : "case_id"
+  comms_survey_template ||--o{ comms_survey : "template_id"
+  sched_team ||--o{ comms_survey : "team_id"
+  party_referring_clinic ||--o{ comms_survey : "clinic_id"
+  comms_survey ||--o{ comms_survey_response : "survey_id"
+  comms_survey_question ||--o{ comms_survey_response : "question_id"
+  casework_case_file ||--o{ comms_complaint : "case_id"
+  hr_employee ||--o{ comms_complaint : "owner_id"
+  comms_survey ||--o{ comms_complaint : "survey_id"
+  casework_case_file ||--o{ platform_document : "case_id"
+  hr_employee ||--o{ platform_document : "created_by"
+  party_client ||--o{ platform_privacy_request : "client_id"
+  platform_device ||--o{ platform_sync_conflict : "device_id"
+  hr_employee ||--o{ platform_sync_conflict : "resolved_by"
+  hr_employee ||--o{ platform_report_snapshot : "generated_by"
+```
