@@ -86,6 +86,18 @@ BEGIN
 END $$;
 CREATE TRIGGER trg_case_state BEFORE UPDATE ON casework.case_file FOR EACH ROW EXECUTE FUNCTION casework.log_state_change();
 
+-- Expiration dates are required only for drugs; all other inventory may leave expiry blank (OPS-INV).
+CREATE OR REPLACE FUNCTION inv.check_lot_expiry() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE is_drug boolean;
+BEGIN
+  SELECT (drug_product_id IS NOT NULL OR category = 'controlled_substance') INTO is_drug FROM inv.item WHERE item_id = NEW.item_id;
+  IF is_drug AND NEW.expiry_date IS NULL THEN
+    RAISE EXCEPTION 'Expiration date is required for drug items' USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER trg_lot_expiry BEFORE INSERT OR UPDATE ON inv.lot FOR EACH ROW EXECUTE FUNCTION inv.check_lot_expiry();
+
 -- ---- Reporting views (RPT-*) --------------------------------------
 CREATE VIEW casework.v_case_pipeline AS               -- RPT-2
 SELECT state, count(*) AS cases, min(next_action_due) AS oldest_due

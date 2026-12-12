@@ -26,8 +26,7 @@ CREATE SCHEMA platform;  -- audit, outbox, devices, privacy          (SEC-*)
 -- Enumerated types
 -- ---------------------------------------------------------------------
 CREATE TYPE ref.jurisdiction_level AS ENUM ('country','state','county','city','service_region');
-CREATE TYPE party.species AS ENUM ('dog','cat');                       -- PR: dog or cat only
-CREATE TYPE party.sex AS ENUM ('male','female','unknown');
+CREATE TYPE party.phone_label AS ENUM ('home','mobile','work','other');   -- UI-CC-1d
 CREATE TYPE hr.role_code AS ENUM ('care_coordinator','guide','veterinarian','aftercare','operations',
   'management','medical_director','dea_registrant','compliance_owner','admin');
 -- Intake primary states (IN section 14)
@@ -96,6 +95,32 @@ CREATE TABLE ref.policy (                      -- ARC-9 rules as effective-dated
   UNIQUE (jurisdiction_id, policy_type, policy_key, effective_from),
   CHECK (effective_to IS NULL OR effective_to > effective_from)
 );
+CREATE TABLE ref.species (                     -- list-driven species (initially Canine, Feline)
+  species_code text PRIMARY KEY,
+  label        text NOT NULL UNIQUE,
+  sort_order   int NOT NULL DEFAULT 0,
+  is_active    boolean NOT NULL DEFAULT true
+);
+CREATE TABLE ref.sex (                         -- list-driven sex (initially Female, Male)
+  sex_code     text PRIMARY KEY,
+  label        text NOT NULL UNIQUE,
+  sort_order   int NOT NULL DEFAULT 0,
+  is_active    boolean NOT NULL DEFAULT true
+);
+CREATE TABLE ref.breed (                       -- breed tables supplied by Anamora; every species has an Unknown row
+  breed_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  species_code text NOT NULL REFERENCES ref.species(species_code),
+  name         text NOT NULL,
+  is_unknown   boolean NOT NULL DEFAULT false,
+  is_active    boolean NOT NULL DEFAULT true,
+  UNIQUE (species_code, name)
+);
+CREATE TABLE ref.appointment_type (            -- stored list of services (Euthanasia, Aftercare Delivery)
+  type_code    text PRIMARY KEY,
+  label        text NOT NULL UNIQUE,
+  default_minutes int CHECK (default_minutes IN (15,30,45,60)),
+  is_active    boolean NOT NULL DEFAULT true
+);
 CREATE TABLE ref.tax_code (                    -- PAY-7
   tax_code_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   code            text NOT NULL,               -- 'NONTAX_CREMATION','TAX_URN','NONTAX_VET_SERVICE','TAX_GOODS'
@@ -156,10 +181,9 @@ ALTER TABLE ref.policy ADD CONSTRAINT fk_policy_approver FOREIGN KEY (approved_b
 CREATE TABLE party.client (
   client_id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   jurisdiction_id  uuid REFERENCES ref.jurisdiction(jurisdiction_id),
-  first_name       text,
-  last_name        text,
-  display_name     text NOT NULL,
-  phone_e164       text CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  first_name       text NOT NULL,
+  last_name        text NOT NULL,
+  display_name     text GENERATED ALWAYS AS (first_name || ' ' || last_name) STORED,
   email            text,
   preferred_channel comms.channel,
   language_code    text NOT NULL DEFAULT 'en',
@@ -170,7 +194,7 @@ CREATE TABLE party.client (
   created_at       timestamptz NOT NULL DEFAULT now(),
   anonymized_at    timestamptz                 -- privacy deletion (SEC-9)
 );
-CREATE TABLE party.address (
+CREATE TABLE party.address (                      -- at most one home + one service_location per client
   address_id  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   client_id   uuid NOT NULL REFERENCES party.client(client_id),
   purpose     text NOT NULL CHECK (purpose IN ('home','service_location','billing')),
@@ -210,22 +234,82 @@ CREATE TABLE party.patient (
   patient_id   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   client_id    uuid NOT NULL REFERENCES party.client(client_id),
   name         text NOT NULL,
-  species      party.species NOT NULL,
-  sex          party.sex NOT NULL DEFAULT 'unknown',
+  species_code text NOT NULL REFERENCES ref.species(species_code),
+  sex_code     text NOT NULL REFERENCES ref.sex(sex_code),
   is_neutered  boolean,
-  breed        text,
   birth_date   date,
   age_years_est numeric(4,1),
   weight_kg    numeric(6,2) CHECK (weight_kg > 0),
   weight_source casework.data_source,
+  weight_basis text CHECK (weight_basis IN ('actual','estimated')),   -- stored in kg only
   weight_reported_at date,
   coat_description text,                       -- identity description (OP 9.1)
   behavior_history text,
   mobility_notes   text,
   microchip_no     text,
   regular_clinic_id uuid REFERENCES party.referring_clinic(clinic_id),
+  primary_veterinarian_id uuid,                -- FK added below (party.veterinarian)
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  CHECK (birth_date IS NULL OR age_years_est IS NULL)
+);
+CREATE TABLE party.veterinarian (              -- primary and referring veterinarians (selectable list, add-new allowed)
+  veterinarian_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  clinic_id    uuid REFERENCES party.referring_clinic(clinic_id),
+  first_name   text NOT NULL,
+  last_name    text NOT NULL,
+  credentials  text,
+  phone_e164   text CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  email        text,
+  notes        text,
+  is_active    boolean NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (clinic_id, first_name, last_name)
+);
+CREATE TABLE party.client_phone (              -- many phones per client; one primary
+  client_phone_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  client_id    uuid NOT NULL REFERENCES party.client(client_id),
+  phone_e164   text NOT NULL CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  label        party.phone_label NOT NULL,
+  is_primary   boolean NOT NULL DEFAULT false,
+  UNIQUE (client_id, phone_e164)
+);
+CREATE UNIQUE INDEX ux_client_phone_primary ON party.client_phone(client_id) WHERE is_primary;
+CREATE TABLE party.client_comm_pref (          -- email topics and SMS topics (SMS goes to the primary phone only)
+  client_id    uuid NOT NULL REFERENCES party.client(client_id),
+  channel      text NOT NULL CHECK (channel IN ('email','sms')),
+  topic        text NOT NULL CHECK (topic IN ('appointment_notifications','appointment_reminders','post_visit_surveys','anamora_info')),
+  opted_in     boolean NOT NULL DEFAULT false,
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (client_id, channel, topic),
+  CHECK (NOT (channel = 'sms' AND topic = 'post_visit_surveys'))
+);
+CREATE TABLE party.authorized_representative ( -- optional; a client may have several
+  representative_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  client_id    uuid NOT NULL REFERENCES party.client(client_id),
+  first_name   text NOT NULL,
+  last_name    text NOT NULL,
+  email        text,
+  role         text NOT NULL CHECK (role IN ('co_owner','representative')),
+  sms_ok       boolean NOT NULL DEFAULT false,   -- willing to receive SMS on primary phone
+  notes        text,
   created_at   timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE party.authorized_representative_phone (
+  representative_phone_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  representative_id uuid NOT NULL REFERENCES party.authorized_representative(representative_id),
+  phone_e164   text NOT NULL CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  label        party.phone_label NOT NULL,
+  is_primary   boolean NOT NULL DEFAULT false,
+  UNIQUE (representative_id, phone_e164)
+);
+CREATE UNIQUE INDEX ux_rep_phone_primary ON party.authorized_representative_phone(representative_id) WHERE is_primary;
+CREATE TABLE party.patient_breed (             -- one primary breed, optional second breed for mixes
+  patient_id   uuid NOT NULL REFERENCES party.patient(patient_id),
+  breed_id     uuid NOT NULL REFERENCES ref.breed(breed_id),
+  is_primary   boolean NOT NULL DEFAULT true,
+  PRIMARY KEY (patient_id, breed_id)
+);
+CREATE UNIQUE INDEX ux_patient_breed_primary ON party.patient_breed(patient_id) WHERE is_primary;
 CREATE TABLE party.crematory_partner (
   crematory_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name         text NOT NULL,
@@ -262,9 +346,11 @@ CREATE TABLE casework.case_file (
   owner_id       uuid NOT NULL REFERENCES hr.employee(employee_id),
   next_action    text,
   next_action_due timestamptz,
-  urgency        text CHECK (urgency IN ('planning_ahead','soon','today','urgent')),
+  urgency_start  timestamptz,                  -- urgency window start (date + time)
+  urgency_end    timestamptz,                  -- urgency window end
   service_requested text,
-  requested_timeframe text,
+  referring_veterinarian_id uuid,              -- FK added below (party.veterinarian)
+  preferred_service_team_id uuid,              -- FK added below (sched.service_team)
   authorizer_name text,                        -- person authorized to consent
   authorizer_relationship text,
   flag_clinical_ok boolean NOT NULL DEFAULT false,
@@ -280,6 +366,7 @@ CREATE TABLE casework.case_file (
   closed_reason  text,
   created_at     timestamptz NOT NULL DEFAULT now(),
   updated_at     timestamptz NOT NULL DEFAULT now(),
+  CHECK (urgency_end IS NULL OR urgency_start IS NULL OR urgency_end > urgency_start),
   CHECK (state <> 'ready_for_service' OR (ready_for_service_by IS NOT NULL AND ready_for_service_at IS NOT NULL
          AND flag_clinical_ok AND flag_safety_ok AND flag_payment_ok AND flag_aftercare_ok AND flag_operations_ok AND flag_consent_pathway_ok))
 );
@@ -378,12 +465,19 @@ CREATE TABLE sched.vehicle (
   has_temp_logger boolean NOT NULL DEFAULT false,
   is_active    boolean NOT NULL DEFAULT true
 );
+CREATE TABLE sched.service_team (              -- named Anamora service teams (clients may prefer one)
+  service_team_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name         text NOT NULL UNIQUE,
+  color_hex    text CHECK (color_hex ~ '^#[0-9A-Fa-f]{6}$'),
+  is_active    boolean NOT NULL DEFAULT true
+);
 CREATE TABLE sched.team (
   team_id      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   service_date date NOT NULL,
   guide_id     uuid NOT NULL REFERENCES hr.employee(employee_id),
   veterinarian_id uuid NOT NULL REFERENCES hr.employee(employee_id),
   vehicle_id   uuid REFERENCES sched.vehicle(vehicle_id),
+  service_team_id uuid REFERENCES sched.service_team(service_team_id),
   CHECK (guide_id <> veterinarian_id),
   UNIQUE (service_date, guide_id),
   UNIQUE (service_date, veterinarian_id)
@@ -394,6 +488,10 @@ CREATE TABLE sched.appointment (
   team_id      uuid REFERENCES sched.team(team_id),
   window_start timestamptz NOT NULL,
   window_end   timestamptz NOT NULL CHECK (window_end > window_start),
+  service_team_id uuid REFERENCES sched.service_team(service_team_id),
+  patient_id   uuid REFERENCES party.patient(patient_id),
+  appointment_type text REFERENCES ref.appointment_type(type_code),
+  duration_minutes int CHECK (duration_minutes IN (15,30,45,60)),
   status       sched.appointment_status NOT NULL DEFAULT 'offered',
   hold_expires_at timestamptz,
   conditions   text,
@@ -1220,3 +1318,9 @@ CREATE TABLE platform.report_snapshot (
   generated_by uuid REFERENCES hr.employee(employee_id),
   payload      jsonb NOT NULL
 );
+
+-- Deferred foreign keys (tables created after their referrers)
+ALTER TABLE party.patient ADD CONSTRAINT fk_patient_primary_vet FOREIGN KEY (primary_veterinarian_id) REFERENCES party.veterinarian(veterinarian_id);
+ALTER TABLE casework.case_file ADD CONSTRAINT fk_case_referring_vet FOREIGN KEY (referring_veterinarian_id) REFERENCES party.veterinarian(veterinarian_id);
+ALTER TABLE casework.case_file ADD CONSTRAINT fk_case_pref_team FOREIGN KEY (preferred_service_team_id) REFERENCES sched.service_team(service_team_id);
+CREATE UNIQUE INDEX ux_address_client_purpose ON party.address(client_id, purpose);

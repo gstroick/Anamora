@@ -6,7 +6,7 @@
  "scripts": {
   "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=public/app.js",
   "start": "python3 -m http.server -d public 8080",
-  "test": "node tests/taxrates.test.mjs"
+  "test": "node tests/taxrates.test.mjs && node tests/capture.test.mjs && node tests/store.test.mjs"
  },
  "dependencies": {
   "@noble/hashes": "2.4.0",

@@ -6,6 +6,7 @@ export function h(tag, props = {}, ...kids) {
     if (k === 'class') el.className = v;
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
     else if (k === 'html') el.innerHTML = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
     else if (k in el && k !== 'list' && typeof v !== 'object') { try { el[k] = v; } catch { el.setAttribute(k, v); } }
     else el.setAttribute(k, v === true ? '' : v);
   }
@@ -39,6 +40,8 @@ const ICONS = {
   swap: 'M7 7h13l-3-3M17 17H4l3 3',
   home: 'M4 11l8-7 8 7v9H4z',
   keyboard: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   pen: 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
 };
 export function icon(name, size = 20) {

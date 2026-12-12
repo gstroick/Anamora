@@ -6,7 +6,7 @@ Validated by loading all scripts into an embedded PostgreSQL engine (pglite) and
 
 | File | Purpose |
 |---|---|
-| `db/01_schema.sql` | 12 schemas, 101 tables, 214 foreign keys, enums, constraints, indexes |
+| `db/01_schema.sql` | 12 schemas, 112 tables, 231 foreign keys, enums, constraints, indexes |
 | `db/02_integrity.sql` | Append-only triggers, audit hash chain, controlled-substance validation, reconciliation lock, signed-record lock, state history, due dates, 7 reporting views |
 | `db/04_comments.sql` | Schema and table purpose comments (generated text; owners to refine) |
 | `db/03_seed.sql` | Twin Cities jurisdictions and counties, placeholder tax codes (6.875%), policies, pentobarbital product (Schedule II) |

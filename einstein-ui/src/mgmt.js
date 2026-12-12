@@ -1,7 +1,10 @@
 // Management dashboard and Security panel.
 import { h, money, pretty, hhmm, hex } from './util.js';
 import { chip, btn, card, kv, empty } from './ui.js';
-import { db } from './store.js';
+import { db, actions, toast, inventoryRows, tempRows } from './store.js';
+import * as TB from './tables.js';
+import { field } from './ui.js';
+import { coverage, ROLE_LABEL } from './capture-map.js';
 import { quoteTotals, INTAKE_STATES } from './domain.js';
 import { caseRate } from './taxrates.js';
 import { sec, verifyAll, tamper } from './pqc.js';
@@ -10,7 +13,7 @@ export function dashboard(ctx) {
   const open = db.cases.filter((c) => !['closed', 'completed'].includes(c.state));
   const secured = db.cases.filter((c) => c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled, caseRate(c).total).total, 0);
   const pending = db.cases.filter((c) => !c.flags.payment).reduce((s, c) => s + quoteTotals(c.quote, c.bundled, caseRate(c).total).total, 0);
-  const reorder = db.inventory.filter((i) => i.qty <= i.reorder), hot = db.temps.filter((t) => t.c < t.min || t.c > t.max);
+  const reorder = inventoryRows().filter((i) => i.qty <= i.reorder), hot = tempRows().filter((t) => t.c < t.min || t.c > t.max);
   const open_disc = db.cs.discrepancies.filter((d) => d.open).length, custody = db.aftercare.filter((a) => a.state !== 'aftercare_complete').length, holds = db.aftercare.filter((a) => a.hold).length;
   const by = INTAKE_STATES.map((s) => [s, db.cases.filter((c) => c.state === s).length]).filter(([, n]) => n); const max = Math.max(1, ...by.map(([, n]) => n));
   const kpi = (label, value, kind = '', sub = '') => h('div', { class: 'kpi ' + kind }, h('span', {}, label), h('strong', {}, value), sub ? h('em', {}, sub) : null);
@@ -33,4 +36,15 @@ export function security() {
       h('p', { class: 'hint' }, 'Production plan: hybrid X25519MLKEM768 TLS between devices and servers, keys in a hardware module or device secure enclave, and algorithm agility so parameters can be upgraded. In this prototype the server key pair is created in the page for demonstration.'))),
     card('Signed audit log', h('div', {}, h('div', { class: 'toolbar' }, btn('Verify all', run, 'primary'), btn('Simulate tampering', () => { tamper(); run(); }, 'ghost')), out,
       h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['#', 'Time', 'Action', 'Ref', 'Signature', 'Hash', 'Status'].map((x) => h('th', {}, x)))), list)))));
+}
+
+function download(name, text, type = 'text/plain') { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); }
+export function data(ctx) {
+  const cov = coverage(), names = Object.keys(TB.meta).sort(), counts = TB.counts();
+  const imp = (table, label, hint) => { const ta = h('textarea', { rows: 6, 'aria-label': `${label} list`, placeholder: hint });
+    return card(`Import ${label}`, h('div', {}, h('p', { class: 'hint' }, `Paste one row per line. ${hint}`), ta, h('div', { class: 'actions' }, btn('Import', async () => { const n = await actions.importList(table, ta.value); toast(`${n} row${n === 1 ? '' : 's'} added`); ta.value = ''; }, 'primary')))); };
+  return h('div', { class: 'stack' },
+    h('div', { class: 'toolbar' }, btn('Download SQL (INSERT statements)', () => download('einstein-demo-data.sql', TB.exportSql()), 'primary'), h('span', { class: 'hint' }, 'Loads into the Einstein schema after 01_schema.sql and 02_integrity.sql.')),
+    h('div', { class: 'two' }, imp('ref.breed', 'breeds', 'Format: species, breed name. Example: Canine, Labrador Retriever'), imp('party.veterinarian', 'referral veterinarians', 'Format: first name, last name, clinic, phone, email')),
+    card('All tables', h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Table', 'Rows', 'Captured by'].map((x) => h('th', {}, x)))), h('tbody', {}, names.map((t) => h('tr', {}, h('td', { 'data-l': 'Table' }, t), h('td', { 'data-l': 'Rows' }, String(counts[t] ?? TB.rows(t).length)), h('td', { 'data-l': 'Captured by' }, (cov[t] || []).map((c) => c.role === 'system' ? 'System' : ROLE_LABEL[c.role]).filter((x, i, a) => a.indexOf(x) === i).join(', ')))))))));
 }

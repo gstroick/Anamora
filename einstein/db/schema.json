@@ -107,10 +107,18 @@
   {
    "s": "casework",
    "t": "case_file",
-   "c": "urgency",
-   "d": "text",
+   "c": "urgency_start",
+   "d": "timestamp with time zone",
    "n": "YES",
    "o": 14
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "urgency_end",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 15
   },
   {
    "s": "casework",
@@ -118,15 +126,23 @@
    "c": "service_requested",
    "d": "text",
    "n": "YES",
-   "o": 15
+   "o": 16
   },
   {
    "s": "casework",
    "t": "case_file",
-   "c": "requested_timeframe",
-   "d": "text",
+   "c": "referring_veterinarian_id",
+   "d": "uuid",
    "n": "YES",
-   "o": 16
+   "o": 17
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "preferred_service_team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 18
   },
   {
    "s": "casework",
@@ -134,7 +150,7 @@
    "c": "authorizer_name",
    "d": "text",
    "n": "YES",
-   "o": 17
+   "o": 19
   },
   {
    "s": "casework",
@@ -142,7 +158,7 @@
    "c": "authorizer_relationship",
    "d": "text",
    "n": "YES",
-   "o": 18
+   "o": 20
   },
   {
    "s": "casework",
@@ -150,7 +166,7 @@
    "c": "flag_clinical_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 19
+   "o": 21
   },
   {
    "s": "casework",
@@ -158,7 +174,7 @@
    "c": "flag_safety_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 20
+   "o": 22
   },
   {
    "s": "casework",
@@ -166,7 +182,7 @@
    "c": "flag_records_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 21
+   "o": 23
   },
   {
    "s": "casework",
@@ -174,7 +190,7 @@
    "c": "flag_consent_pathway_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 22
+   "o": 24
   },
   {
    "s": "casework",
@@ -182,7 +198,7 @@
    "c": "flag_payment_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 23
+   "o": 25
   },
   {
    "s": "casework",
@@ -190,7 +206,7 @@
    "c": "flag_aftercare_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 24
+   "o": 26
   },
   {
    "s": "casework",
@@ -198,7 +214,7 @@
    "c": "flag_operations_ok",
    "d": "boolean",
    "n": "NO",
-   "o": 25
+   "o": 27
   },
   {
    "s": "casework",
@@ -206,7 +222,7 @@
    "c": "ready_for_service_by",
    "d": "uuid",
    "n": "YES",
-   "o": 26
+   "o": 28
   },
   {
    "s": "casework",
@@ -214,7 +230,7 @@
    "c": "ready_for_service_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 27
+   "o": 29
   },
   {
    "s": "casework",
@@ -222,7 +238,7 @@
    "c": "last_family_contact_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 28
+   "o": 30
   },
   {
    "s": "casework",
@@ -230,7 +246,7 @@
    "c": "closed_reason",
    "d": "text",
    "n": "YES",
-   "o": 29
+   "o": 31
   },
   {
    "s": "casework",
@@ -238,7 +254,7 @@
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 30
+   "o": 32
   },
   {
    "s": "casework",
@@ -246,7 +262,7 @@
    "c": "updated_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 31
+   "o": 33
   },
   {
    "s": "casework",
@@ -4930,6 +4946,118 @@
   },
   {
    "s": "party",
+   "t": "authorized_representative",
+   "c": "representative_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "first_name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "last_name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "email",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "role",
+   "d": "text",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "sms_ok",
+   "d": "boolean",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "notes",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "representative_phone_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "representative_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "label",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "is_primary",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "party",
    "t": "client",
    "c": "client_id",
    "d": "uuid",
@@ -4949,7 +5077,7 @@
    "t": "client",
    "c": "first_name",
    "d": "text",
-   "n": "YES",
+   "n": "NO",
    "o": 3
   },
   {
@@ -4957,7 +5085,7 @@
    "t": "client",
    "c": "last_name",
    "d": "text",
-   "n": "YES",
+   "n": "NO",
    "o": 4
   },
   {
@@ -4965,16 +5093,8 @@
    "t": "client",
    "c": "display_name",
    "d": "text",
-   "n": "NO",
-   "o": 5
-  },
-  {
-   "s": "party",
-   "t": "client",
-   "c": "phone_e164",
-   "d": "text",
    "n": "YES",
-   "o": 6
+   "o": 5
   },
   {
    "s": "party",
@@ -4982,7 +5102,7 @@
    "c": "email",
    "d": "text",
    "n": "YES",
-   "o": 7
+   "o": 6
   },
   {
    "s": "party",
@@ -4990,7 +5110,7 @@
    "c": "preferred_channel",
    "d": "USER-DEFINED",
    "n": "YES",
-   "o": 8
+   "o": 7
   },
   {
    "s": "party",
@@ -4998,7 +5118,7 @@
    "c": "language_code",
    "d": "text",
    "n": "NO",
-   "o": 9
+   "o": 8
   },
   {
    "s": "party",
@@ -5006,7 +5126,7 @@
    "c": "accommodations",
    "d": "text",
    "n": "YES",
-   "o": 10
+   "o": 9
   },
   {
    "s": "party",
@@ -5014,7 +5134,7 @@
    "c": "sms_consent_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 11
+   "o": 10
   },
   {
    "s": "party",
@@ -5022,7 +5142,7 @@
    "c": "email_consent_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 12
+   "o": 11
   },
   {
    "s": "party",
@@ -5030,7 +5150,7 @@
    "c": "do_not_survey",
    "d": "boolean",
    "n": "NO",
-   "o": 13
+   "o": 12
   },
   {
    "s": "party",
@@ -5038,7 +5158,7 @@
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 14
+   "o": 13
   },
   {
    "s": "party",
@@ -5046,7 +5166,87 @@
    "c": "anonymized_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 15
+   "o": 14
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "channel",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "topic",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "opted_in",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "updated_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "client_phone_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "client_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "label",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "is_primary",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
   },
   {
    "s": "party",
@@ -5179,16 +5379,16 @@
   {
    "s": "party",
    "t": "patient",
-   "c": "species",
-   "d": "USER-DEFINED",
+   "c": "species_code",
+   "d": "text",
    "n": "NO",
    "o": 4
   },
   {
    "s": "party",
    "t": "patient",
-   "c": "sex",
-   "d": "USER-DEFINED",
+   "c": "sex_code",
+   "d": "text",
    "n": "NO",
    "o": 5
   },
@@ -5203,18 +5403,10 @@
   {
    "s": "party",
    "t": "patient",
-   "c": "breed",
-   "d": "text",
-   "n": "YES",
-   "o": 7
-  },
-  {
-   "s": "party",
-   "t": "patient",
    "c": "birth_date",
    "d": "date",
    "n": "YES",
-   "o": 8
+   "o": 7
   },
   {
    "s": "party",
@@ -5222,7 +5414,7 @@
    "c": "age_years_est",
    "d": "numeric",
    "n": "YES",
-   "o": 9
+   "o": 8
   },
   {
    "s": "party",
@@ -5230,13 +5422,21 @@
    "c": "weight_kg",
    "d": "numeric",
    "n": "YES",
-   "o": 10
+   "o": 9
   },
   {
    "s": "party",
    "t": "patient",
    "c": "weight_source",
    "d": "USER-DEFINED",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "weight_basis",
+   "d": "text",
    "n": "YES",
    "o": 11
   },
@@ -5291,10 +5491,42 @@
   {
    "s": "party",
    "t": "patient",
+   "c": "primary_veterinarian_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 18
+  },
+  {
+   "s": "party",
+   "t": "patient",
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 18
+   "o": 19
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "patient_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "breed_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "is_primary",
+   "d": "boolean",
+   "n": "NO",
+   "o": 3
   },
   {
    "s": "party",
@@ -5415,6 +5647,86 @@
    "d": "integer",
    "n": "YES",
    "o": 7
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "veterinarian_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "clinic_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 2
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "first_name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "last_name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "credentials",
+   "d": "text",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "email",
+   "d": "text",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "notes",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "created_at",
+   "d": "timestamp with time zone",
+   "n": "NO",
+   "o": 10
   },
   {
    "s": "platform",
@@ -6002,6 +6314,78 @@
   },
   {
    "s": "ref",
+   "t": "appointment_type",
+   "c": "type_code",
+   "d": "text",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "appointment_type",
+   "c": "label",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "appointment_type",
+   "c": "default_minutes",
+   "d": "integer",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "appointment_type",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "breed_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "species_code",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "is_unknown",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "ref",
    "t": "jurisdiction",
    "c": "jurisdiction_id",
    "d": "uuid",
@@ -6194,6 +6578,70 @@
   },
   {
    "s": "ref",
+   "t": "sex",
+   "c": "sex_code",
+   "d": "text",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "sex",
+   "c": "label",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "sex",
+   "c": "sort_order",
+   "d": "integer",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "sex",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
+   "t": "species",
+   "c": "species_code",
+   "d": "text",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "ref",
+   "t": "species",
+   "c": "label",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "ref",
+   "t": "species",
+   "c": "sort_order",
+   "d": "integer",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "ref",
+   "t": "species",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "ref",
    "t": "tax_code",
    "c": "tax_code_id",
    "d": "uuid",
@@ -6299,23 +6747,23 @@
   {
    "s": "sched",
    "t": "appointment",
-   "c": "status",
-   "d": "USER-DEFINED",
-   "n": "NO",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "YES",
    "o": 6
   },
   {
    "s": "sched",
    "t": "appointment",
-   "c": "hold_expires_at",
-   "d": "timestamp with time zone",
+   "c": "patient_id",
+   "d": "uuid",
    "n": "YES",
    "o": 7
   },
   {
    "s": "sched",
    "t": "appointment",
-   "c": "conditions",
+   "c": "appointment_type",
    "d": "text",
    "n": "YES",
    "o": 8
@@ -6323,10 +6771,42 @@
   {
    "s": "sched",
    "t": "appointment",
+   "c": "duration_minutes",
+   "d": "integer",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "status",
+   "d": "USER-DEFINED",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "hold_expires_at",
+   "d": "timestamp with time zone",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "conditions",
+   "d": "text",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 9
+   "o": 13
   },
   {
    "s": "sched",
@@ -6466,6 +6946,38 @@
   },
   {
    "s": "sched",
+   "t": "service_team",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "color_hex",
+   "d": "text",
+   "n": "YES",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
    "t": "team",
    "c": "team_id",
    "d": "uuid",
@@ -6503,6 +7015,14 @@
    "d": "uuid",
    "n": "YES",
    "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
   },
   {
    "s": "sched",
@@ -7252,27 +7772,11 @@
   },
   {
    "s": "hr",
-   "t": "employee_role",
+   "t": "credential",
    "c": "employee_id",
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
-  },
-  {
-   "s": "hr",
-   "t": "employee_role",
-   "c": "granted_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
-   "s": "casework",
-   "t": "case_file",
-   "c": "patient_id",
-   "rs": "party",
-   "rt": "patient",
-   "rc": "patient_id"
   },
   {
    "s": "ref",
@@ -7284,6 +7788,14 @@
   },
   {
    "s": "ref",
+   "t": "breed",
+   "c": "species_code",
+   "rs": "ref",
+   "rt": "species",
+   "rc": "species_code"
+  },
+  {
+   "s": "ref",
    "t": "tax_code",
    "c": "jurisdiction_id",
    "rs": "ref",
@@ -7292,8 +7804,16 @@
   },
   {
    "s": "hr",
-   "t": "credential",
+   "t": "employee_role",
    "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_by",
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
@@ -7357,10 +7877,82 @@
   {
    "s": "party",
    "t": "patient",
+   "c": "species_code",
+   "rs": "ref",
+   "rt": "species",
+   "rc": "species_code"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "sex_code",
+   "rs": "ref",
+   "rt": "sex",
+   "rc": "sex_code"
+  },
+  {
+   "s": "party",
+   "t": "patient",
    "c": "regular_clinic_id",
    "rs": "party",
    "rt": "referring_clinic",
    "rc": "clinic_id"
+  },
+  {
+   "s": "party",
+   "t": "veterinarian",
+   "c": "clinic_id",
+   "rs": "party",
+   "rt": "referring_clinic",
+   "rc": "clinic_id"
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "representative_id",
+   "rs": "party",
+   "rt": "authorized_representative",
+   "rc": "representative_id"
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "breed_id",
+   "rs": "ref",
+   "rt": "breed",
+   "rc": "breed_id"
   },
   {
    "s": "casework",
@@ -7377,6 +7969,14 @@
    "rs": "party",
    "rt": "client",
    "rc": "client_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
   },
   {
    "s": "casework",
@@ -7572,6 +8172,14 @@
   },
   {
    "s": "sched",
+   "t": "team",
+   "c": "service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
+  },
+  {
+   "s": "sched",
    "t": "appointment",
    "c": "case_id",
    "rs": "casework",
@@ -7585,6 +8193,30 @@
    "rs": "sched",
    "rt": "team",
    "rc": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "appointment_type",
+   "rs": "ref",
+   "rt": "appointment_type",
+   "rc": "type_code"
   },
   {
    "s": "sched",
@@ -7747,14 +8379,6 @@
    "rc": "employee_id"
   },
   {
-   "s": "visit",
-   "t": "consent_record",
-   "c": "visit_id",
-   "rs": "visit",
-   "rt": "visit",
-   "rc": "visit_id"
-  },
-  {
    "s": "platform",
    "t": "device",
    "c": "employee_id",
@@ -7793,6 +8417,14 @@
    "rs": "sched",
    "rt": "team",
    "rc": "team_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "visit_id",
+   "rs": "visit",
+   "rt": "visit",
+   "rc": "visit_id"
   },
   {
    "s": "visit",
@@ -7868,14 +8500,6 @@
   },
   {
    "s": "visit",
-   "t": "records_release",
-   "c": "medical_record_id",
-   "rs": "visit",
-   "rt": "medical_record",
-   "rc": "medical_record_id"
-  },
-  {
-   "s": "visit",
    "t": "escalation",
    "c": "visit_id",
    "rs": "visit",
@@ -7937,6 +8561,14 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "medical_record_id",
+   "rs": "visit",
+   "rt": "medical_record",
+   "rc": "medical_record_id"
   },
   {
    "s": "cs",
@@ -8276,6 +8908,14 @@
   },
   {
    "s": "custody",
+   "t": "return_appointment",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
    "t": "custody_event",
    "c": "tag_id",
    "rs": "custody",
@@ -8364,6 +9004,22 @@
   },
   {
    "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "route_stop_id",
+   "rs": "sched",
+   "rt": "route_stop",
+   "rc": "route_stop_id"
+  },
+  {
+   "s": "custody",
    "t": "aftercare_case",
    "c": "case_id",
    "rs": "casework",
@@ -8444,30 +9100,6 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "aftercare_id",
-   "rs": "custody",
-   "rt": "aftercare_case",
-   "rc": "aftercare_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "assigned_to",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "route_stop_id",
-   "rs": "sched",
-   "rt": "route_stop",
-   "rc": "route_stop_id"
-  },
-  {
-   "s": "custody",
    "t": "release_record",
    "c": "return_id",
    "rs": "custody",
@@ -8481,22 +9113,6 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
-  },
-  {
-   "s": "inv",
-   "t": "stock_movement",
-   "c": "lot_id",
-   "rs": "inv",
-   "rt": "lot",
-   "rc": "lot_id"
-  },
-  {
-   "s": "inv",
-   "t": "stock_movement",
-   "c": "from_location_id",
-   "rs": "inv",
-   "rt": "stock_location",
-   "rc": "stock_location_id"
   },
   {
    "s": "custody",
@@ -8585,6 +9201,22 @@
    "rs": "inv",
    "rt": "item",
    "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_movement",
+   "c": "from_location_id",
+   "rs": "inv",
+   "rt": "stock_location",
+   "rc": "stock_location_id"
   },
   {
    "s": "inv",
@@ -8937,6 +9569,30 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "primary_veterinarian_id",
+   "rs": "party",
+   "rt": "veterinarian",
+   "rc": "veterinarian_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "referring_veterinarian_id",
+   "rs": "party",
+   "rt": "veterinarian",
+   "rc": "veterinarian_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "preferred_service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
   }
  ],
  "pks": [
@@ -9371,9 +10027,39 @@
    "c": "zip5"
   },
   {
+   "s": "hr",
+   "t": "credential",
+   "c": "credential_id"
+  },
+  {
+   "s": "party",
+   "t": "address",
+   "c": "address_id"
+  },
+  {
    "s": "ref",
    "t": "policy",
    "c": "policy_id"
+  },
+  {
+   "s": "ref",
+   "t": "species",
+   "c": "species_code"
+  },
+  {
+   "s": "ref",
+   "t": "sex",
+   "c": "sex_code"
+  },
+  {
+   "s": "ref",
+   "t": "breed",
+   "c": "breed_id"
+  },
+  {
+   "s": "ref",
+   "t": "appointment_type",
+   "c": "type_code"
   },
   {
    "s": "ref",
@@ -9402,11 +10088,6 @@
   },
   {
    "s": "hr",
-   "t": "credential",
-   "c": "credential_id"
-  },
-  {
-   "s": "hr",
    "t": "availability",
    "c": "availability_id"
   },
@@ -9414,11 +10095,6 @@
    "s": "party",
    "t": "client",
    "c": "client_id"
-  },
-  {
-   "s": "party",
-   "t": "address",
-   "c": "address_id"
   },
   {
    "s": "party",
@@ -9437,6 +10113,56 @@
   },
   {
    "s": "party",
+   "t": "veterinarian",
+   "c": "veterinarian_id"
+  },
+  {
+   "s": "party",
+   "t": "client_phone",
+   "c": "client_phone_id"
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "client_id"
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "channel"
+  },
+  {
+   "s": "party",
+   "t": "client_comm_pref",
+   "c": "topic"
+  },
+  {
+   "s": "casework",
+   "t": "case_state_history",
+   "c": "history_id"
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "representative_id"
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative_phone",
+   "c": "representative_phone_id"
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "patient_id"
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "breed_id"
+  },
+  {
+   "s": "party",
    "t": "crematory_partner",
    "c": "crematory_id"
   },
@@ -9449,11 +10175,6 @@
    "s": "casework",
    "t": "case_file",
    "c": "case_id"
-  },
-  {
-   "s": "casework",
-   "t": "case_state_history",
-   "c": "history_id"
   },
   {
    "s": "casework",
@@ -9502,6 +10223,11 @@
   },
   {
    "s": "sched",
+   "t": "service_team",
+   "c": "service_team_id"
+  },
+  {
+   "s": "sched",
    "t": "team",
    "c": "team_id"
   },
@@ -9537,6 +10263,11 @@
   },
   {
    "s": "fin",
+   "t": "payment",
+   "c": "payment_id"
+  },
+  {
+   "s": "fin",
    "t": "invoice",
    "c": "invoice_id"
   },
@@ -9544,11 +10275,6 @@
    "s": "fin",
    "t": "invoice_line",
    "c": "invoice_line_id"
-  },
-  {
-   "s": "fin",
-   "t": "payment",
-   "c": "payment_id"
   },
   {
    "s": "fin",
@@ -9566,11 +10292,6 @@
    "c": "sync_id"
   },
   {
-   "s": "visit",
-   "t": "consent_record",
-   "c": "consent_id"
-  },
-  {
    "s": "platform",
    "t": "device",
    "c": "device_id"
@@ -9579,6 +10300,11 @@
    "s": "visit",
    "t": "visit",
    "c": "visit_id"
+  },
+  {
+   "s": "visit",
+   "t": "consent_record",
+   "c": "consent_id"
   },
   {
    "s": "visit",
@@ -9597,11 +10323,6 @@
   },
   {
    "s": "visit",
-   "t": "records_release",
-   "c": "release_id"
-  },
-  {
-   "s": "visit",
    "t": "escalation",
    "c": "escalation_id"
   },
@@ -9614,6 +10335,11 @@
    "s": "visit",
    "t": "guide_note",
    "c": "guide_note_id"
+  },
+  {
+   "s": "visit",
+   "t": "records_release",
+   "c": "release_id"
   },
   {
    "s": "cs",
@@ -9656,6 +10382,11 @@
    "c": "destruction_id"
   },
   {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "return_id"
+  },
+  {
    "s": "cs",
    "t": "inventory_count",
    "c": "count_id"
@@ -9679,6 +10410,11 @@
    "s": "cs",
    "t": "temperature_reading",
    "c": "reading_id"
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "release_id"
   },
   {
    "s": "cs",
@@ -9742,16 +10478,6 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "return_id"
-  },
-  {
-   "s": "custody",
-   "t": "release_record",
-   "c": "release_id"
-  },
-  {
-   "s": "custody",
    "t": "clinic_notification",
    "c": "notification_id"
   },
@@ -9802,16 +10528,6 @@
   },
   {
    "s": "inv",
-   "t": "kit_line",
-   "c": "kit_id"
-  },
-  {
-   "s": "inv",
-   "t": "kit_line",
-   "c": "item_id"
-  },
-  {
-   "s": "inv",
    "t": "receipt",
    "c": "receipt_id"
   },
@@ -9834,6 +10550,16 @@
    "s": "inv",
    "t": "kit",
    "c": "kit_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "kit_id"
+  },
+  {
+   "s": "inv",
+   "t": "kit_line",
+   "c": "item_id"
   },
   {
    "s": "inv",
@@ -9871,11 +10597,6 @@
    "c": "question_id"
   },
   {
-   "s": "platform",
-   "t": "stripe_webhook_event",
-   "c": "stripe_event_id"
-  },
-  {
    "s": "comms",
    "t": "complaint",
    "c": "complaint_id"
@@ -9894,6 +10615,11 @@
    "s": "platform",
    "t": "integration_log",
    "c": "log_id"
+  },
+  {
+   "s": "platform",
+   "t": "stripe_webhook_event",
+   "c": "stripe_event_id"
   },
   {
    "s": "platform",

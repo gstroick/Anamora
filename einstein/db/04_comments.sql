@@ -113,3 +113,16 @@ COMMENT ON TABLE visit.medical_record_addendum IS 'Module visit: medical record 
 COMMENT ON TABLE visit.medication_administration IS 'Module visit: medication administration records. In-home visits, consent and medical records.';
 COMMENT ON TABLE visit.records_release IS 'Module visit: records release records. In-home visits, consent and medical records.';
 COMMENT ON TABLE visit.visit IS 'Module visit: visit records. In-home visits, consent and medical records.';
+
+-- UI capture tables
+COMMENT ON TABLE ref.species IS 'Module ref: list of species a patient may have (initially Canine and Feline).';
+COMMENT ON TABLE ref.sex IS 'Module ref: list of patient sex values (initially Female and Male).';
+COMMENT ON TABLE ref.breed IS 'Module ref: breed list per species; each species has an Unknown entry.';
+COMMENT ON TABLE ref.appointment_type IS 'Module ref: stored list of schedulable services (Euthanasia, Aftercare Delivery).';
+COMMENT ON TABLE party.veterinarian IS 'Module party: primary and referring veterinarians selectable at intake.';
+COMMENT ON TABLE party.client_phone IS 'Module party: client phone numbers with a Home/Mobile/Work/Other label and one primary flag.';
+COMMENT ON TABLE party.client_comm_pref IS 'Module party: client email and SMS topic opt-ins; SMS goes to the primary phone only.';
+COMMENT ON TABLE party.authorized_representative IS 'Module party: co-owners and representatives who may act for the client on a pet.';
+COMMENT ON TABLE party.authorized_representative_phone IS 'Module party: representative phone numbers with label and primary flag.';
+COMMENT ON TABLE party.patient_breed IS 'Module party: patient breed selections (primary plus optional second breed).';
+COMMENT ON TABLE sched.service_team IS 'Module sched: named Anamora service teams used for scheduling and client preference.';

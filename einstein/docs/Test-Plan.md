@@ -12,4 +12,4 @@
 
 Coverage targets: 85% overall; 100% for controlled-substance math, tax, gates and state machines. See Coding Standards section 10.
 
-CI: `ci/einstein-ci.yml` (copy to `.github/workflows/` to activate) runs the forbidden-pattern check, pytest with an 85% coverage floor, and the database tests on every push.
+CI: `.github/workflows/ci.yml` runs the forbidden-pattern check, pytest with an 85% coverage floor, and the database tests on every push.

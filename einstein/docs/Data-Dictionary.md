@@ -1,6 +1,6 @@
 # Einstein Data Dictionary
 
-Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 101 tables and 7 reporting views, listed with the schema as prefix.
+Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 112 tables and 7 reporting views, listed with the schema as prefix.
 
 
 
@@ -8,7 +8,7 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 
 | Table | Purpose | Columns |
 |---|---|---|
-| `casework.case_file` | Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags. | 31 |
+| `casework.case_file` | Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags. | 33 |
 | `casework.case_state_history` | Append-only log of every case state change with actor, time and reason. | 7 |
 | `casework.case_task` | Task on a case, with owner and due time; a task can block Ready for Service. | 8 |
 | `casework.contact_log` | Each call, text or email attempt to or from the family, and whether it connected. | 8 |
@@ -75,12 +75,18 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `inv.stock_location` | Stock location (shelf, room or vehicle). | 4 |
 | `inv.stock_movement` | Ledger of stock movements between locations or to a visit, with type, quantity and mover. | 11 |
 | `party.address` | Service or billing address with access notes, pet location, safety notes and encrypted access code. | 16 |
-| `party.client` | Client (pet owner) contact record with channel preferences and consent times; supports anonymization. | 15 |
+| `party.authorized_representative` | Person other than the client (co-owner or representative) authorized to act for the pet, with email, role and SMS willingness. | 9 |
+| `party.authorized_representative_phone` | Phone number of an authorized representative with its identifier (Home, Mobile, Work, Other) and a primary flag. | 5 |
+| `party.client` | Client (pet owner) contact record with channel preferences and consent times; supports anonymization. | 14 |
+| `party.client_comm_pref` | Client choice, per channel (email or SMS) and message type, of what Anamora may send. | 5 |
+| `party.client_phone` | Client phone number with its identifier (Home, Mobile, Work, Other) and a primary flag; one primary per client. | 5 |
 | `party.clinic_contact` | Named contact at a referring clinic. | 6 |
 | `party.crematory_partner` | Crematory partner with license reference and integration mode. | 7 |
-| `party.patient` | Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic. | 18 |
+| `party.patient` | Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic. | 19 |
+| `party.patient_breed` | Breed of a pet: a primary breed and an optional second breed; Unknown is the default. | 3 |
 | `party.referring_clinic` | Referring veterinary clinic with contact and relationship notes. | 8 |
 | `party.supplier` | Supplier, including whether it is DEA registered, with accounting vendor id. | 7 |
+| `party.veterinarian` | Referral veterinarian directory entry (name, clinic, contact), selectable at intake or added by the care coordinator. | 10 |
 | `platform.audit_log` | Append-only, hash-chained audit trail of actions with before and after data. | 11 |
 | `platform.device` | Registered phone or tablet or printer with capabilities, versions and remote-wipe time. | 9 |
 | `platform.document` | Stored document reference (storage key, SHA-256, type) with retention date. | 9 |
@@ -90,15 +96,20 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `platform.report_snapshot` | Frozen report output for a period, for reproducible management and compliance reports. | 7 |
 | `platform.stripe_webhook_event` | Stripe webhook event id, used to process each event once. | 4 |
 | `platform.sync_conflict` | Offline sync conflict with both versions kept until a person resolves it. | 8 |
+| `ref.appointment_type` | List of schedulable services (Euthanasia, Aftercare Delivery). | 4 |
+| `ref.breed` | Breed list per species, including Unknown; loaded from provided tables. | 5 |
 | `ref.jurisdiction` | Tree of jurisdictions (country, state, metro, county) via parent id. | 6 |
 | `ref.policy` | Dated, approved policy rule per jurisdiction (value as JSON with citation). | 10 |
 | `ref.service_area_zip` | ZIP codes within a service region, with county. | 3 |
 | `ref.service_region` | Service region with launch date and active flag. | 5 |
+| `ref.sex` | List of pet sex values (Female, Male). | 4 |
+| `ref.species` | List of species (Canine, Feline). | 4 |
 | `ref.tax_code` | Tax code and rate in basis points per jurisdiction with effective dates. | 8 |
-| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 9 |
+| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 13 |
 | `sched.route` | Daily route for a team with draft and approval and optimizer version. | 8 |
 | `sched.route_stop` | Ordered stop on a route with planned and actual times and override reason. | 9 |
-| `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 5 |
+| `sched.service_team` | Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule. | 4 |
+| `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 6 |
 | `sched.vehicle` | Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags. | 6 |
 | `visit.consent_record` | Signed consent with template version, signer, authority check, signature image and witness. | 11 |
 | `visit.escalation` | Escalation raised during a visit to the Medical Director, with guidance and resolution. | 8 |
@@ -114,18 +125,17 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema casework
 
+
 ### casework.case_file
 
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags.
 
-- **Primary key:** `case_id`  ·  **Columns:** 31
-- **References:** `hr.employee`, `party.address`, `party.client`, `party.patient`, `party.referring_clinic`, `ref.jurisdiction`
+- **Primary key:** `case_id`  ·  **Columns:** 33
+- **References:** `hr.employee`, `party.address`, `party.client`, `party.patient`, `party.referring_clinic`, `party.veterinarian`, `ref.jurisdiction`, `sched.service_team`
 - **Referenced by:** `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `comms.message`, `comms.survey`, `custody.aftercare_case`, `custody.clinic_notification`, `custody.custody_tag`, `fin.invoice`, `fin.payment_exception`, `fin.quote`, `platform.document`, `sched.appointment`, `visit.incident_report`, `visit.visit`
 - **Integrity:** State changes are written to `casework.case_state_history` by trigger `trg_case_state`.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -142,9 +152,11 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | owner_id | uuid | no | FK to hr.employee |
 | next_action | text | yes |  |
 | next_action_due | timestamp with time zone | yes |  |
-| urgency | text | yes |  |
+| urgency_start | timestamp with time zone | yes |  |
+| urgency_end | timestamp with time zone | yes |  |
 | service_requested | text | yes |  |
-| requested_timeframe | text | yes |  |
+| referring_veterinarian_id | uuid | yes | FK to party.veterinarian |
+| preferred_service_team_id | uuid | yes | FK to sched.service_team |
 | authorizer_name | text | yes |  |
 | authorizer_relationship | text | yes |  |
 | flag_clinical_ok | boolean | no |  |
@@ -172,8 +184,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | history_id | uuid | no | PK |
@@ -193,8 +203,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -217,8 +225,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | contact_id | uuid | no | PK |
@@ -239,8 +245,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -265,8 +269,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | request_id | uuid | no | PK |
@@ -288,8 +290,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | case_id | uuid | no | PK, FK to casework.case_file |
@@ -308,8 +308,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -341,8 +339,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | vet_review_id | uuid | no | PK |
@@ -355,6 +351,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema comms
 
+
 ### comms.complaint
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -364,8 +361,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `comms.survey`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -391,8 +386,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | message_id | uuid | no | PK |
@@ -416,8 +409,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `comms.survey_template`, `party.referring_clinic`, `sched.team`
 - **Referenced by:** `comms.complaint`, `comms.survey_response`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -443,8 +434,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `comms.survey_response`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | question_id | uuid | no | PK |
@@ -464,8 +453,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | survey_id | uuid | no | PK, FK to comms.survey |
@@ -482,8 +469,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** none outside itself
 - **Referenced by:** `comms.survey`, `comms.survey_question`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -505,6 +490,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema cs
 
+
 ### cs.container
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -514,8 +500,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.drug_product`, `hr.employee`, `party.supplier`
 - **Referenced by:** `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count_line`, `cs.loss_report`, `cs.use_entry`, `inv.receipt`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -545,8 +529,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | destruction_id | uuid | no | PK |
@@ -567,8 +549,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.container`, `cs.reconciliation`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -592,8 +572,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.container`, `inv.item`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | drug_product_id | uuid | no | PK |
@@ -616,8 +594,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.container`, `hr.employee`, `sched.vehicle`
 - **Referenced by:** `cs.reconciliation`, `cs.use_entry`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -643,8 +619,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.inventory_count_line`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | count_id | uuid | no | PK |
@@ -664,8 +638,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | count_id | uuid | no | PK, FK to cs.inventory_count |
@@ -682,8 +654,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.container`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -709,8 +679,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.discrepancy`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | reconciliation_id | uuid | no | PK |
@@ -732,8 +700,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.temperature_excursion`, `cs.temperature_reading`, `custody.storage_location`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | storage_area_id | uuid | no | PK |
@@ -753,8 +719,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.storage_area`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -779,8 +743,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | reading_id | bigint | no | PK |
@@ -800,8 +762,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `visit.medication_administration`
 - **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -846,6 +806,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema custody
 
+
 ### custody.aftercare_case
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -855,8 +816,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.memorial_item`, `custody.return_appointment`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -882,8 +841,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | aftercare_id | uuid | no | PK, FK to custody.aftercare_case |
@@ -903,8 +860,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 - **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -926,8 +881,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | notification_id | uuid | no | PK |
@@ -946,8 +899,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `party.crematory_partner`, `sched.route`
 - **Referenced by:** `custody.crematory_transfer_item`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -969,8 +920,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | transfer_id | uuid | no | PK, FK to custody.crematory_transfer |
@@ -989,8 +938,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 - **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1018,8 +965,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `custody.crematory_transfer_item`, `custody.custody_event`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | tag_id | uuid | no | PK |
@@ -1043,8 +988,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | memorial_item_id | uuid | no | PK |
@@ -1067,8 +1010,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | release_id | uuid | no | PK |
@@ -1089,8 +1030,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `custody.aftercare_case`, `hr.employee`, `sched.route_stop`
 - **Referenced by:** `custody.release_record`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1113,8 +1052,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `custody.custody_event`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | location_id | uuid | no | PK |
@@ -1135,6 +1072,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema fin
 
+
 ### fin.accounting_sync
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -1144,8 +1082,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** none outside itself
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1167,8 +1103,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `fin.quote`
 - **Referenced by:** `fin.invoice_line`, `fin.payment`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1193,8 +1127,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | invoice_line_id | uuid | no | PK |
@@ -1215,8 +1147,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `fin.invoice`, `hr.employee`, `platform.device`
 - **Referenced by:** `fin.refund`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1243,8 +1173,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | exception_id | uuid | no | PK |
@@ -1265,8 +1193,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `ref.jurisdiction`
 - **Referenced by:** `custody.memorial_item`, `fin.invoice_line`, `fin.quote_line`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1290,8 +1216,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** `fin.invoice`, `fin.quote_line`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1317,8 +1241,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | quote_line_id | uuid | no | PK |
@@ -1340,8 +1262,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `fin.payment`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1366,6 +1286,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema hr
 
+
 ### hr.availability
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -1375,8 +1296,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1395,8 +1314,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `ref.jurisdiction`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1418,8 +1335,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** none outside itself
 - **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.employee_role`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.route`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1444,8 +1359,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | employee_id | uuid | no | PK, FK to hr.employee |
@@ -1456,6 +1369,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema inv
 
+
 ### inv.cycle_count
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -1465,8 +1379,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `inv.stock_location`
 - **Referenced by:** `inv.cycle_count_line`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1487,8 +1399,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | cycle_count_id | uuid | no | PK, FK to inv.cycle_count |
@@ -1507,8 +1417,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `sched.vehicle`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1533,8 +1441,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.drug_product`, `party.supplier`
 - **Referenced by:** `custody.memorial_item`, `inv.cycle_count_line`, `inv.kit_line`, `inv.lot`, `inv.po_line`, `inv.stock_balance`, `inv.stock_movement`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1564,8 +1470,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `inv.kit_line`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | kit_id | uuid | no | PK |
@@ -1586,8 +1490,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | kit_id | uuid | no | PK, FK to inv.kit |
@@ -1603,8 +1505,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `inv.item`
 - **Referenced by:** `inv.cycle_count_line`, `inv.receipt`, `inv.stock_balance`, `inv.stock_movement`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1624,8 +1524,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `inv.receipt`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | po_line_id | uuid | no | PK |
@@ -1644,8 +1542,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `party.supplier`
 - **Referenced by:** `inv.po_line`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1669,8 +1565,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | receipt_id | uuid | no | PK |
@@ -1691,8 +1585,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | item_id | uuid | no | PK, FK to inv.item |
@@ -1710,8 +1602,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `inv.cycle_count`, `inv.kit`, `inv.stock_balance`, `inv.stock_movement`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | stock_location_id | uuid | no | PK |
@@ -1728,8 +1618,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `inv.item`, `inv.lot`, `inv.stock_location`, `visit.visit`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1758,6 +1646,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema party
 
+
 ### party.address
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -1767,8 +1656,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `party.client`
 - **Referenced by:** `casework.case_file`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1789,26 +1676,63 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | pet_location_notes | text | yes |  |
 | safety_notes | text | yes |  |
 
+### party.authorized_representative
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Person other than the client (co-owner or representative) authorized to act for the pet, with email, role and SMS willingness.
+
+- **Primary key:** `representative_id`  ·  **Columns:** 9
+- **References:** `party.client`
+- **Referenced by:** `party.authorized_representative_phone`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| representative_id | uuid | no | PK |
+| client_id | uuid | no | FK to party.client |
+| first_name | text | no |  |
+| last_name | text | no |  |
+| email | text | yes |  |
+| role | text | no |  |
+| sms_ok | boolean | no |  |
+| notes | text | yes |  |
+| created_at | timestamp with time zone | no |  |
+
+### party.authorized_representative_phone
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Phone number of an authorized representative with its identifier (Home, Mobile, Work, Other) and a primary flag.
+
+- **Primary key:** `representative_phone_id`  ·  **Columns:** 5
+- **References:** `party.authorized_representative`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| representative_phone_id | uuid | no | PK |
+| representative_id | uuid | no | FK to party.authorized_representative |
+| phone_e164 | text | no |  |
+| label | USER-DEFINED | no |  |
+| is_primary | boolean | no |  |
+
 ### party.client
 
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Client (pet owner) contact record with channel preferences and consent times; supports anonymization.
 
-- **Primary key:** `client_id`  ·  **Columns:** 15
+- **Primary key:** `client_id`  ·  **Columns:** 14
 - **References:** `ref.jurisdiction`
-- **Referenced by:** `casework.case_file`, `comms.message`, `party.address`, `party.patient`, `platform.privacy_request`
+- **Referenced by:** `casework.case_file`, `comms.message`, `party.address`, `party.authorized_representative`, `party.client_comm_pref`, `party.client_phone`, `party.patient`, `platform.privacy_request`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
 | client_id | uuid | no | PK |
 | jurisdiction_id | uuid | yes | FK to ref.jurisdiction |
-| first_name | text | yes |  |
-| last_name | text | yes |  |
-| display_name | text | no |  |
-| phone_e164 | text | yes |  |
+| first_name | text | no |  |
+| last_name | text | no |  |
+| display_name | text | yes |  |
 | email | text | yes |  |
 | preferred_channel | USER-DEFINED | yes |  |
 | language_code | text | no |  |
@@ -1819,6 +1743,42 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | created_at | timestamp with time zone | no |  |
 | anonymized_at | timestamp with time zone | yes |  |
 
+### party.client_comm_pref
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Client choice, per channel (email or SMS) and message type, of what Anamora may send.
+
+- **Primary key:** `client_id`, `channel`, `topic`  ·  **Columns:** 5
+- **References:** `party.client`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| client_id | uuid | no | PK, FK to party.client |
+| channel | text | no | PK |
+| topic | text | no | PK |
+| opted_in | boolean | no |  |
+| updated_at | timestamp with time zone | no |  |
+
+### party.client_phone
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Client phone number with its identifier (Home, Mobile, Work, Other) and a primary flag; one primary per client.
+
+- **Primary key:** `client_phone_id`  ·  **Columns:** 5
+- **References:** `party.client`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| client_phone_id | uuid | no | PK |
+| client_id | uuid | no | FK to party.client |
+| phone_e164 | text | no |  |
+| label | USER-DEFINED | no |  |
+| is_primary | boolean | no |  |
+
 ### party.clinic_contact
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -1828,8 +1788,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `party.referring_clinic`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1850,8 +1808,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `custody.crematory_transfer`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | crematory_id | uuid | no | PK |
@@ -1867,33 +1823,48 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic.
 
-- **Primary key:** `patient_id`  ·  **Columns:** 18
-- **References:** `party.client`, `party.referring_clinic`
-- **Referenced by:** `casework.case_file`, `cs.use_entry`, `custody.custody_tag`, `visit.medical_record`
+- **Primary key:** `patient_id`  ·  **Columns:** 19
+- **References:** `party.client`, `party.referring_clinic`, `party.veterinarian`, `ref.sex`, `ref.species`
+- **Referenced by:** `casework.case_file`, `cs.use_entry`, `custody.custody_tag`, `party.patient_breed`, `sched.appointment`, `visit.medical_record`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
 | patient_id | uuid | no | PK |
 | client_id | uuid | no | FK to party.client |
 | name | text | no |  |
-| species | USER-DEFINED | no |  |
-| sex | USER-DEFINED | no |  |
+| species_code | text | no | FK to ref.species |
+| sex_code | text | no | FK to ref.sex |
 | is_neutered | boolean | yes |  |
-| breed | text | yes |  |
 | birth_date | date | yes |  |
 | age_years_est | numeric | yes |  |
 | weight_kg | numeric | yes |  |
 | weight_source | USER-DEFINED | yes |  |
+| weight_basis | text | yes |  |
 | weight_reported_at | date | yes |  |
 | coat_description | text | yes |  |
 | behavior_history | text | yes |  |
 | mobility_notes | text | yes |  |
 | microchip_no | text | yes |  |
 | regular_clinic_id | uuid | yes | FK to party.referring_clinic |
+| primary_veterinarian_id | uuid | yes | FK to party.veterinarian |
 | created_at | timestamp with time zone | no |  |
+
+### party.patient_breed
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Breed of a pet: a primary breed and an optional second breed; Unknown is the default.
+
+- **Primary key:** `patient_id`, `breed_id`  ·  **Columns:** 3
+- **References:** `party.patient`, `ref.breed`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| patient_id | uuid | no | PK, FK to party.patient |
+| breed_id | uuid | no | PK, FK to ref.breed |
+| is_primary | boolean | no |  |
 
 ### party.referring_clinic
 
@@ -1902,10 +1873,8 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 - **Primary key:** `clinic_id`  ·  **Columns:** 8
 - **References:** none outside itself
-- **Referenced by:** `casework.case_file`, `casework.records_request`, `comms.message`, `comms.survey`, `custody.clinic_notification`, `party.clinic_contact`, `party.patient`
+- **Referenced by:** `casework.case_file`, `casework.records_request`, `comms.message`, `comms.survey`, `custody.clinic_notification`, `party.clinic_contact`, `party.patient`, `party.veterinarian`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1928,8 +1897,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.container`, `inv.item`, `inv.purchase_order`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | supplier_id | uuid | no | PK |
@@ -1940,7 +1907,31 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | accounting_vendor_id | text | yes |  |
 | lead_time_days | integer | yes |  |
 
+### party.veterinarian
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Referral veterinarian directory entry (name, clinic, contact), selectable at intake or added by the care coordinator.
+
+- **Primary key:** `veterinarian_id`  ·  **Columns:** 10
+- **References:** `party.referring_clinic`
+- **Referenced by:** `casework.case_file`, `party.patient`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| veterinarian_id | uuid | no | PK |
+| clinic_id | uuid | yes | FK to party.referring_clinic |
+| first_name | text | no |  |
+| last_name | text | no |  |
+| credentials | text | yes |  |
+| phone_e164 | text | yes |  |
+| email | text | yes |  |
+| notes | text | yes |  |
+| is_active | boolean | no |  |
+| created_at | timestamp with time zone | no |  |
+
 ## Schema platform
+
 
 ### platform.audit_log
 
@@ -1952,8 +1943,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 - **Integrity:** append-only; UPDATE and DELETE are rejected by trigger `platform.forbid_mutation`.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -1979,8 +1968,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `cs.temperature_reading`, `cs.use_entry`, `custody.custody_event`, `fin.payment`, `platform.sync_conflict`, `visit.consent_record`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | device_id | uuid | no | PK |
@@ -2002,8 +1989,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2027,8 +2012,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | log_id | bigint | no | PK |
@@ -2051,8 +2034,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | event_id | uuid | no | PK |
@@ -2073,8 +2054,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `party.client`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2097,8 +2076,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | snapshot_id | uuid | no | PK |
@@ -2119,8 +2096,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | stripe_event_id | text | no | PK |
@@ -2138,8 +2113,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | conflict_id | uuid | no | PK |
@@ -2153,6 +2126,42 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema ref
 
+
+### ref.appointment_type
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** List of schedulable services (Euthanasia, Aftercare Delivery).
+
+- **Primary key:** `type_code`  ·  **Columns:** 4
+- **References:** none outside itself
+- **Referenced by:** `sched.appointment`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| type_code | text | no | PK |
+| label | text | no |  |
+| default_minutes | integer | yes |  |
+| is_active | boolean | no |  |
+
+### ref.breed
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Breed list per species, including Unknown; loaded from provided tables.
+
+- **Primary key:** `breed_id`  ·  **Columns:** 5
+- **References:** `ref.species`
+- **Referenced by:** `party.patient_breed`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| breed_id | uuid | no | PK |
+| species_code | text | no | FK to ref.species |
+| name | text | no |  |
+| is_unknown | boolean | no |  |
+| is_active | boolean | no |  |
+
 ### ref.jurisdiction
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -2162,8 +2171,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** none outside itself
 - **Referenced by:** `casework.case_file`, `fin.price_item`, `hr.credential`, `party.client`, `ref.policy`, `ref.service_region`, `ref.tax_code`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2183,8 +2190,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `ref.jurisdiction`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2209,8 +2214,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | service_region_id | uuid | no | PK, FK to ref.service_region |
@@ -2227,14 +2230,46 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `ref.service_area_zip`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | service_region_id | uuid | no | PK |
 | jurisdiction_id | uuid | no | FK to ref.jurisdiction |
 | name | text | no |  |
 | launch_date | date | yes |  |
+| is_active | boolean | no |  |
+
+### ref.sex
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** List of pet sex values (Female, Male).
+
+- **Primary key:** `sex_code`  ·  **Columns:** 4
+- **References:** none outside itself
+- **Referenced by:** `party.patient`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| sex_code | text | no | PK |
+| label | text | no |  |
+| sort_order | integer | no |  |
+| is_active | boolean | no |  |
+
+### ref.species
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** List of species (Canine, Feline).
+
+- **Primary key:** `species_code`  ·  **Columns:** 4
+- **References:** none outside itself
+- **Referenced by:** `party.patient`, `ref.breed`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| species_code | text | no | PK |
+| label | text | no |  |
+| sort_order | integer | no |  |
 | is_active | boolean | no |  |
 
 ### ref.tax_code
@@ -2246,8 +2281,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `ref.jurisdiction`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2262,17 +2295,16 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema sched
 
+
 ### sched.appointment
 
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Appointment window with status, hold expiry and conditions.
 
-- **Primary key:** `appointment_id`  ·  **Columns:** 9
-- **References:** `casework.case_file`, `sched.team`
+- **Primary key:** `appointment_id`  ·  **Columns:** 13
+- **References:** `casework.case_file`, `party.patient`, `ref.appointment_type`, `sched.service_team`, `sched.team`
 - **Referenced by:** `inv.kit`, `sched.route_stop`, `visit.visit`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2281,6 +2313,10 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | team_id | uuid | yes | FK to sched.team |
 | window_start | timestamp with time zone | no |  |
 | window_end | timestamp with time zone | no |  |
+| service_team_id | uuid | yes | FK to sched.service_team |
+| patient_id | uuid | yes | FK to party.patient |
+| appointment_type | text | yes | FK to ref.appointment_type |
+| duration_minutes | integer | yes |  |
 | status | USER-DEFINED | no |  |
 | hold_expires_at | timestamp with time zone | yes |  |
 | conditions | text | yes |  |
@@ -2295,8 +2331,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `sched.team`
 - **Referenced by:** `custody.crematory_transfer`, `sched.route_stop`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2319,8 +2353,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `custody.return_appointment`
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | route_stop_id | uuid | no | PK |
@@ -2333,17 +2365,32 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | actual_departure | timestamp with time zone | yes |  |
 | override_reason | text | yes |  |
 
+### sched.service_team
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule.
+
+- **Primary key:** `service_team_id`  ·  **Columns:** 4
+- **References:** none outside itself
+- **Referenced by:** `casework.case_file`, `sched.appointment`, `sched.team`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| service_team_id | uuid | no | PK |
+| name | text | no |  |
+| color_hex | text | yes |  |
+| is_active | boolean | no |  |
+
 ### sched.team
 
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Daily team: Guide, veterinarian and vehicle for a service date.
 
-- **Primary key:** `team_id`  ·  **Columns:** 5
-- **References:** `hr.employee`, `sched.vehicle`
+- **Primary key:** `team_id`  ·  **Columns:** 6
+- **References:** `hr.employee`, `sched.service_team`, `sched.vehicle`
 - **Referenced by:** `comms.survey`, `sched.appointment`, `sched.route`, `visit.visit`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2352,6 +2399,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | guide_id | uuid | no | FK to hr.employee |
 | veterinarian_id | uuid | no | FK to hr.employee |
 | vehicle_id | uuid | yes | FK to sched.vehicle |
+| service_team_id | uuid | yes | FK to sched.service_team |
 
 ### sched.vehicle
 
@@ -2362,8 +2410,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** none outside itself
 - **Referenced by:** `cs.field_transfer`, `cs.storage_area`, `custody.storage_location`, `inv.daily_readiness`, `inv.stock_location`, `sched.team`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2376,6 +2422,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 ## Schema visit
 
+
 ### visit.consent_record
 
 <!-- TABLE-ENTRY:BEGIN -->
@@ -2385,8 +2432,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `hr.employee`, `platform.device`, `visit.visit`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2412,8 +2457,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | escalation_id | uuid | no | PK |
@@ -2435,8 +2478,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | guide_note_id | uuid | no | PK |
@@ -2456,8 +2497,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `hr.employee`, `visit.visit`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2481,8 +2520,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** `visit.medical_record_addendum`, `visit.medication_administration`, `visit.records_release`
 - **Integrity:** Locked once signed (trigger `trg_med_record_lock`); later changes are addenda.
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2513,8 +2550,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | addendum_id | uuid | no | PK |
@@ -2532,8 +2567,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `cs.use_entry`, `hr.employee`, `visit.medical_record`
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -2557,8 +2590,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **Referenced by:** none
 <!-- TABLE-ENTRY:END -->
 
-
-
 | Column | Type | Null | Key |
 |---|---|---|---|
 | release_id | uuid | no | PK |
@@ -2577,8 +2608,6 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 - **References:** `casework.case_file`, `sched.appointment`, `sched.team`
 - **Referenced by:** `cs.use_entry`, `inv.stock_movement`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`
 <!-- TABLE-ENTRY:END -->
-
-
 
 | Column | Type | Null | Key |
 |---|---|---|---|
