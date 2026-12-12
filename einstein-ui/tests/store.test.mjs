@@ -5,6 +5,7 @@ import { coverage } from '../src/capture-map.js';
 import { simulate, sampleIntake } from './simulate.mjs';
 import { TB, getCase } from '../src/store.js';
 import { caseDetails, petOf, primaryPhone, appointments } from '../src/view.js';
+import { saveIntake } from '../src/intake.js';
 import { validateIntake } from '../src/capture.js';
 let n = 0; const t = async (name, f) => { try { await f(); n++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + e.message); process.exitCode = 1; } };
 
@@ -27,3 +28,13 @@ await t('expiry is required for drugs only', () => { assert.ok(r.drugBad.error);
 await t('imported lists add breeds and veterinarians', () => { assert.ok(TB.rows('ref.breed').some((b) => b.name === 'Simulated Breed' && b.species_code === 'canine')); assert.ok(TB.rows('party.veterinarian').some((v) => v.last_name === 'Import')); });
 await t('sample intake validates', () => assert.deepEqual(validateIntake(sampleIntake()), []));
 console.log(`${n} passed`);
+
+await t('referring clinic list is loaded and a clinic can be chosen without naming a veterinarian', async () => {
+  assert.ok(TB.rows('party.referring_clinic').length > 80);
+  const clinic = TB.rows('party.referring_clinic').find((x) => x.street_address && x.zip_code && !/demo/.test(x.name));
+  const dog = TB.rows('ref.breed').find((b) => b.is_unknown && b.species_code === 'canine');
+  const ids = saveIntake(sampleIntake({ breed1: dog.breed_id, primary_vet: { clinic_id: clinic.clinic_id }, referring_same: true }));
+  const D2 = caseDetails(ids.caseId);
+  assert.equal(D2.case.referring_clinic_id, clinic.clinic_id); assert.equal(D2.case.referring_veterinarian_id, null); assert.equal(D2.primaryVet.name, clinic.name); assert.ok(D2.primaryVet.clinic.includes(clinic.zip_code));
+});
+await t('supplied breed tables are loaded with an Unknown entry per species', () => { const b = TB.rows('ref.breed'); assert.ok(b.filter((x) => x.species_code === 'canine').length > 290); assert.ok(b.filter((x) => x.species_code === 'feline').length > 30); assert.ok(b.some((x) => x.species_code === 'feline' && x.name === 'Maine Coon' && x.adult_weight_max_kg === 11.3)); assert.ok(b.filter((x) => x.is_unknown).length === 2); });

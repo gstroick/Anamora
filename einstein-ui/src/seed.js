@@ -3,9 +3,8 @@ import { ins, one, rows, find, where, T, nowIso } from './tables.js';
 import { saveIntake, bumpCaseNumber } from './intake.js';
 import { addDays, ymd, DURATIONS } from './capture.js';
 import { QUOTE_CATALOG } from './domain.js';
+import REF from './reference-data.js';
 
-const CANINE = ['Labrador Retriever', 'Golden Retriever', 'German Shepherd', 'Beagle', 'Poodle', 'Bulldog', 'Boxer', 'Dachshund', 'Yorkshire Terrier', 'Shih Tzu', 'Chihuahua', 'Border Collie', 'Australian Shepherd', 'Siberian Husky', 'Great Dane', 'Rottweiler', 'Cocker Spaniel', 'Pug', 'Mixed breed'];
-const FELINE = ['Domestic Shorthair', 'Domestic Mediumhair', 'Domestic Longhair', 'Siamese', 'Maine Coon', 'Ragdoll', 'Persian', 'Bengal', 'Russian Blue', 'Sphynx', 'Birman', 'Burmese', 'Abyssinian', 'Mixed breed'];
 const P = (n) => '612555' + String(n).padStart(4, '0');
 const at = (day, hh, mm) => { const d = new Date(day + 'T00:00'); d.setHours(hh, mm, 0, 0); return d.toISOString(); };
 
@@ -16,7 +15,9 @@ export function seedReference() {
   ins('ref.service_region', { jurisdiction_id: tc.jurisdiction_id, name: 'Twin Cities Metro', is_active: true });
   for (const [c, l, s] of [['canine', 'Canine', 1], ['feline', 'Feline', 2]]) ins('ref.species', { species_code: c, label: l, sort_order: s, is_active: true });
   for (const [c, l, s] of [['female', 'Female', 1], ['male', 'Male', 2]]) ins('ref.sex', { sex_code: c, label: l, sort_order: s, is_active: true });
-  for (const [sp, list] of [['canine', CANINE], ['feline', FELINE]]) { ins('ref.breed', { species_code: sp, name: 'Unknown', is_unknown: true, is_active: true }); for (const b of list) ins('ref.breed', { species_code: sp, name: b, is_unknown: false, is_active: true }); }
+  for (const sp of ['canine', 'feline']) ins('ref.breed', { species_code: sp, name: 'Unknown', is_unknown: true, is_active: true });
+  for (const b of REF.breeds) ins('ref.breed', { species_code: b.species_code, name: b.name, is_unknown: false, size_band: b.size_band || null, adult_weight_min_kg: b.min_kg === '' ? null : b.min_kg, adult_weight_max_kg: b.max_kg === '' ? null : b.max_kg, source_note: b.source_note, is_active: true });
+  for (const c of REF.clinics) ins('party.referring_clinic', { name: c.name, street_address: c.street_address || null, suite: c.suite || null, city: c.city || null, state: 'MN', zip_code: c.zip_code || null, phone_e164: c.phone_e164 || null, website: c.website || null, source_note: c.source_note, is_active: true });
   ins('ref.appointment_type', { type_code: 'euthanasia', label: 'Euthanasia', default_minutes: 60, is_active: true });
   ins('ref.appointment_type', { type_code: 'aftercare_delivery', label: 'Aftercare Delivery', default_minutes: 30, is_active: true });
   const tx = { cremation: 'NONTAX_CREMATION', service: 'NONTAX_VET_SERVICE', urn: 'TAX_URN', memorial: 'TAX_GOODS' };
@@ -32,7 +33,7 @@ export function seedPeople() {
   const vehicles = ['Vehicle 1', 'Vehicle 2', 'Vehicle 3'].map((u, i) => ins('sched.vehicle', { unit_code: u, has_locked_cs_storage: true, has_temp_logger: true, is_active: true }));
   const today = ymd(new Date());
   for (let d = -1; d <= 8; d++) teams.forEach((t, i) => ins('sched.team', { service_date: addDays(today, d), guide_id: guides[i].employee_id, veterinarian_id: vets[i].employee_id, vehicle_id: vehicles[i].vehicle_id, service_team_id: t.service_team_id }));
-  const clinics = [['Northside Vet Clinic', '6125550200'], ['Lakes Animal Hospital', '6125550210'], ['Como Park Veterinary', '6515550220'], ['Southdale Animal Clinic', '9525550230'], ['Roseville Pet Care', '6515550240']].map(([n, p]) => ins('party.referring_clinic', { name: n, phone_e164: '+1' + p, is_active: true }));
+  const clinics = [['Northside Vet Clinic', '6125550200'], ['Lakes Animal Hospital', '6125550210'], ['Como Park Veterinary', '6515550220'], ['Southdale Animal Clinic', '9525550230'], ['Roseville Pet Care', '6515550240']].map(([n, p]) => ins('party.referring_clinic', { name: n + ' (demo)', phone_e164: '+1' + p, state: 'MN', is_active: true, source_note: 'Fictional demo clinic' }));
   const vs = [['Helen', 'Ostrander', 0], ['Marcus', 'Bell', 0], ['Priya', 'Nair', 1], ['Tom', 'Lindgren', 2], ['Sofia', 'Alvarez', 3], ['Dean', 'Whitfield', 4], ['Karin', 'Moe', 2]];
   for (const [f, l, c] of vs) ins('party.veterinarian', { clinic_id: clinics[c].clinic_id, first_name: f, last_name: l, credentials: 'DVM', phone_e164: '+1' + (clinics[c].phone_e164.slice(2)), is_active: true });
   ins('party.supplier', { name: 'North Star Vet Supply', dea_registered: true, lead_time_days: 3 }); ins('party.supplier', { name: 'Memorial Goods Co.', dea_registered: false, lead_time_days: 7 });

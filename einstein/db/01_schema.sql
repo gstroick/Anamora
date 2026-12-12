@@ -112,6 +112,10 @@ CREATE TABLE ref.breed (                       -- breed tables supplied by Anamo
   species_code text NOT NULL REFERENCES ref.species(species_code),
   name         text NOT NULL,
   is_unknown   boolean NOT NULL DEFAULT false,
+  size_band    text,                              -- Small, Medium, Large, Extra Large (as supplied)
+  adult_weight_min_kg numeric(5,1) CHECK (adult_weight_min_kg > 0),
+  adult_weight_max_kg numeric(5,1) CHECK (adult_weight_max_kg >= adult_weight_min_kg),
+  source_note  text,                              -- where the row came from
   is_active    boolean NOT NULL DEFAULT true,
   UNIQUE (species_code, name)
 );
@@ -217,11 +221,18 @@ CREATE TABLE party.referring_clinic (
   name         text NOT NULL,
   phone_e164   text,
   email        text,
-  address_text text,
+  street_address text,
+  suite        text,
+  city         text,
+  state        char(2) NOT NULL DEFAULT 'MN',
+  zip_code     text CHECK (zip_code ~ '^[0-9]{5}$'),
+  website      text,
   fax_or_portal text,
   relationship_notes text,
+  source_note  text,                              -- origin of the listing (for example OpenStreetMap node)
   is_active    boolean NOT NULL DEFAULT true
 );
+CREATE INDEX ix_referring_clinic_city ON party.referring_clinic (city, name);
 CREATE TABLE party.clinic_contact (
   clinic_contact_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   clinic_id    uuid NOT NULL REFERENCES party.referring_clinic(clinic_id),

@@ -5,10 +5,10 @@ import { INTAKE_STATES, aftercareGuard, nextIntake, intakeGuard, nextAftercare, 
 import { record, seal } from './pqc.js';
 import * as TB from './tables.js';
 import { seedAll } from './seed.js';
-import { saveIntake, writePatient, nextCaseNumber, resolveVet } from './intake.js';
+import { saveIntake, writePatient, nextCaseNumber, resolveVet, resolveVetClinic } from './intake.js';
 import { me, employeeFor, session } from './session.js';
 import { caseDetails, apptView, addr } from './view.js';
-import { ymd, addDays, addMinutes, conflicts, formatPhone, weightToKg } from './capture.js';
+import { ymd, addDays, addMinutes, conflicts, formatPhone, weightToKg, toE164 } from './capture.js';
 import { quoteTotals, taxLine } from './domain.js';
 import { caseRate } from './taxrates.js';
 
@@ -248,7 +248,8 @@ export const actions = {
   async importList(table, text) {   // pasted CSV for reference lists (breeds, referral veterinarians)
     const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean); let n = 0;
     if (table === 'ref.breed') { for (const l of lines) { const [sp, name] = l.split(',').map((x) => x.trim()); const code = /^f/i.test(sp) ? 'feline' : /^c/i.test(sp) ? 'canine' : null; if (!code || !name || TB.one('ref.breed', (b) => b.species_code === code && b.name.toLowerCase() === name.toLowerCase())) continue; TB.ins('ref.breed', { species_code: code, name, is_unknown: /^unknown$/i.test(name), is_active: true }); n++; } }
-    else if (table === 'party.veterinarian') { for (const l of lines) { const [first, last, clinic, phone, email] = l.split(',').map((x) => x.trim()); if (!first || !last || /^first/i.test(first)) continue; const before = TB.rows('party.veterinarian').length; resolveVet({ first_name: first, last_name: last, clinic_name: clinic, phone, email }); if (TB.rows('party.veterinarian').length > before) n++; } }
+    else if (table === 'party.veterinarian') { for (const l of lines) { const [first, last, clinic, phone, email] = l.split(',').map((x) => x.trim()); if (!first || !last || /^first/i.test(first)) continue; const before = TB.rows('party.veterinarian').length; resolveVetClinic({ first_name: first, last_name: last, clinic_name: clinic, phone, email }); if (TB.rows('party.veterinarian').length > before) n++; } }
+    else if (table === 'party.referring_clinic') { for (const l of lines) { const [name, street, city, state, zip, phone] = l.split(',').map((x) => x.trim()); if (!name || /^clinic/i.test(name)) continue; if (TB.one('party.referring_clinic', (c) => c.name.toLowerCase() === name.toLowerCase() && String(c.street_address || '').toLowerCase() === String(street || '').toLowerCase())) continue; TB.ins('party.referring_clinic', { name, street_address: street || null, city: city || null, state: (state || 'MN').slice(0, 2).toUpperCase(), zip_code: /^\d{5}/.test(zip || '') ? zip.slice(0, 5) : null, phone_e164: toE164(phone) || null, is_active: true, source_note: 'Imported by management' }); n++; } }
     await signed('import_list', table, { n }); notify(); return n;
   },
 };

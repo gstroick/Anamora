@@ -1,0 +1,328 @@
+species_code,name,size_band,min_kg,max_kg,source_note
+canine,Leonberger,Extra Large,40.8,77.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Doberman Pinscher,Large,27.2,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Kuvasz,Extra Large,31.8,52.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Mastiff,Extra Large,54.4,104.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Irish Wolfhound,Extra Large,47.6,54.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Saint Bernard,Extra Large,54.4,81.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Spanish Mastiff,Extra Large,63.5,90.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Akita,Extra Large,31.8,59.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Great Dane,Extra Large,49.9,79.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Shepherd Dog,Large,22.7,40.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pyrenean Mastiff,Extra Large,54.4,86.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Golden Retriever,Large,24.9,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Labrador Retriever,Large,24.9,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Alaskan Malamute,Large,34.0,38.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bernese Mountain Dog,Extra Large,31.8,52.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Anatolian Shepherd Dog,Extra Large,36.3,68.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Caucasian Shepherd Dog,Extra Large,44.9,77.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Central Asian Shepherd Dog,Extra Large,39.9,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Great Pyrenees,Large,38.6,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Scottish Deerhound,Extra Large,34.0,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Weimaraner,Large,24.9,40.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Komondor,Large,36.3,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Neapolitan Mastiff,Extra Large,49.9,68.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Black Russian Terrier,Extra Large,36.3,59.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Broholmer,Extra Large,40.8,68.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Calupoh,Large,31.8,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Tibetan Mastiff,Extra Large,31.8,68.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Rafeiro do Alentejo,Extra Large,34.9,59.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Romanian Mioritic Shepherd Dog,Extra Large,45.4,59.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Newfoundland,Extra Large,45.4,68.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Afghan Hound,Medium,22.7,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Australian Shepherd,Medium,18.1,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bloodhound,Extra Large,36.3,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Estrela Mountain Dog,Extra Large,34.9,59.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Greater Swiss Mountain Dog,Extra Large,38.6,63.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Romanian Carpathian Shepherd,Large,31.8,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Boxer,Large,6.8,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Canadian Eskimo Dog,Large,18.1,39.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Czechoslovakian Vlciak,Medium,20.0,25.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Irish Setter,Large,27.2,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Otterhound,Extra Large,36.3,52.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pointer,Large,20.4,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Portuguese Podengo,Medium,20.0,20.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Tosa,Extra Large,45.4,90.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Siberian Husky,Medium,15.9,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Giant Schnauzer,Large,24.9,43.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Hovawart,Large,29.5,40.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Ibizan Hound,Medium,20.4,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Japanese Akitainu,Large,24.9,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Slovensky Cuvac,Large,30.8,44.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Spinone Italiano,Medium,14.1,22.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Tornjak,Extra Large,28.1,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Airedale Terrier,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Beauceron,Extra Large,31.8,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Black and Tan Coonhound,Extra Large,29.5,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bluetick Coonhound,Large,20.4,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Border Collie,Medium,13.6,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bouvier des Flandres,Extra Large,31.8,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cane Corso,Extra Large,38.6,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Boerboel,Extra Large,68.0,90.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bracco Italiano,Large,24.9,40.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Briard,Large,24.9,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bullmastiff,Extra Large,45.4,59.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Curly-Coated Retriever,Large,27.2,43.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dogo Argentino,Large,36.3,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dogue de Bordeaux,Extra Large,44.9,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,English Foxhound,Large,27.2,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Gordon Setter,Large,20.4,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Greyhound,Large,27.2,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Redbone Coonhound,Large,20.4,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Rhodesian Ridgeback,Large,31.8,38.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Rottweiler,Extra Large,36.3,61.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Slovakian Wirehaired Pointer,Medium,22.7,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Treeing Walker Coonhound,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Leopard Hound,Large,15.9,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Catahoula Leopard Dog,Large,22.7,43.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Chesapeake Bay Retriever,Large,24.9,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Chinook,Large,22.7,40.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Collie,Large,22.7,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,English Setter,Large,20.4,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Longhaired Pointer,Large,24.9,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Wirehaired Pointer,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Irish Red and White Setter,Medium,15.9,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Mountain Cur,Medium,13.6,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Perro de Presa Canario,Extra Large,38.1,49.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pudelpointer,Large,20.4,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Transylvanian Hound,Medium,24.9,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Peruvian Inca Orchid,Small,3.9,3.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American English Coonhound,Medium,20.4,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Belgian Laekenois,Medium,24.9,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Belgian Malinois,Large,18.1,36.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Belgian Sheepdog,Large,20.4,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Belgian Tervuren,Large,20.4,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Berger Picard,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Sloughi,Medium,20.4,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Large Munsterlander,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Saluki,Medium,18.1,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Drentsche Patrijshond,Large,24.9,33.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Shorthaired Pointer,Large,20.4,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pharaoh Hound,Medium,20.4,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Plott,Medium,18.1,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Wirehaired Vizsla,Medium,20.4,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Bulldog,Large,34.0,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Foxhound,Large,27.2,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Staffordshire Terrier,Large,18.1,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bouvier des Ardennes,Large,22.0,35.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Braque Saint-Germain,Medium,18.1,26.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dutch Shepherd,Large,19.1,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Flat-Coated Retriever,Large,27.2,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Barbet,Medium,15.9,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bergamasco Sheepdog,Large,25.9,38.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Blue Picardy Spaniel,Medium,20.4,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Canaan Dog,Medium,15.9,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Clumber Spaniel,Large,24.9,38.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dalmatian,Large,20.4,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,French Spaniel,Medium,22.7,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Irish Water Spaniel,Large,20.4,30.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Old English Sheepdog,Large,27.2,45.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Poodle (All Varities),Small,1.8,2.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Poodle (Standard),Large,18.1,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Thai Ridgeback,Large,15.9,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Treeing Tennessee Brindle,Medium,13.6,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Vizsla,Medium,20.0,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Wirehaired Pointing Griffon,Large,15.9,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Eurasier,Large,18.1,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Hamiltonstovare,Large,18.1,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Karelian Bear Dog,Medium,20.0,22.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Samoyed,Medium,15.9,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Wetterhoun,Large,22.7,34.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Borzoi,Extra Large,27.2,47.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bull Terrier,Large,22.7,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Braque Francais Pyrenean,Medium,18.1,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pont-Audemer Spaniel,Medium,15.0,21.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Porcelaine,Medium,24.9,28.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Portuguese Water Dog,Medium,15.9,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Segugio Italiano,Medium,17.7,28.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Xoloitzcuintli,Medium,4.5,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Yakutian Laika,Medium,18.1,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Portuguese Pointer,Medium,15.9,26.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Small Munsterlander,Medium,18.1,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Appenzeller Sennenhund,Large,21.8,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Barbado da Terceira,Medium,20.9,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Basset Hound,Medium,18.1,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bohemian Shepherd,Medium,16.8,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Braque du Bourbonnais,Medium,15.9,24.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Thai Bangkaew,Medium,15.9,19.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Whippet,Medium,11.3,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bearded Collie,Medium,20.4,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bulldog,Medium,18.1,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Hanoverian Scenthound,Large,35.8,44.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Hokkaido,Large,20.0,29.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Kai Ken,Medium,11.3,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Kishu Ken,Medium,13.6,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Lapponian Herder,Large,31.8,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Portuguese Sheepdog,Medium,17.0,26.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Shikoku,Medium,15.9,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Taiwan Dog,Medium,11.8,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Deutscher Wachtelhund,Medium,18.1,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,English Springer Spaniel,Medium,18.1,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Entlebucher Mountain Dog,Medium,18.1,29.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Finnish Lapphund,Medium,15.0,24.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Harrier,Medium,20.4,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Korean Jindo Dog,Medium,13.6,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norwegian Elkhound,Medium,21.8,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Nova Scotia Duck Tolling Retriever,Medium,15.9,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pyrenean Shepherd,Medium,6.8,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Stabyhoun,Medium,18.1,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Azawakh,Medium,15.0,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bavarian Mountain Scent Hound,Large,16.8,29.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Brittany,Medium,13.6,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Australian Cattle Dog,Medium,15.9,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Australian Kelpie,Medium,15.9,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Australian Stumpy Tail Cattle Dog,Medium,14.5,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Beagle,Small,5.9,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb; minimum and maximum were reversed in the source and have been swapped
+canine,Chinese Shar-Pei,Medium,20.4,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Chow Chow,Large,20.4,31.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Croatian Sheepdog,Medium,13.2,20.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dachshund,Medium,5.0,14.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Finnish Spitz,Medium,9.1,15.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Pinscher,Medium,11.3,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Polish Lowland Sheepdog,Medium,13.6,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Schapendoes,Medium,11.8,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Swedish Lapphund,Medium,13.6,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Working Kelpie,Medium,12.7,27.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Spanish Water Dog,Medium,14.1,22.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Carolina Dog,Medium,13.6,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cirneco dell'Etna,Medium,8.6,12.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,German Spitz,Medium,10.9,11.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Kerry Blue Terrier,Medium,15.0,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Slovensky Kopov,Medium,15.0,20.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Standard Schnauzer,Medium,13.6,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Eskimo Dog,Medium,2.7,15.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Boston Terrier,Small,5.4,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Field Spaniel,Medium,15.9,22.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Irish Terrier,Medium,11.3,12.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Lagotto Romagnolo,Medium,10.9,15.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Soft Coated Wheaten Terrier,Medium,13.6,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Welsh Springer Spaniel,Medium,15.9,24.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Icelandic Sheepdog,Medium,11.3,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Mudi,Medium,8.2,13.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norrbottenspets,Medium,9.1,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norwegian Buhund,Medium,11.8,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pumi,Medium,10.0,13.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Grand Basset Griffon Vendéen,Medium,18.1,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Boykin Spaniel,Medium,11.3,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Keeshond,Medium,15.9,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Kromfohrlander,Medium,9.1,15.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Miniature American Shepherd,Medium,9.1,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Puli,Medium,11.3,15.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Rat Terrier,Small,4.5,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Water Spaniel,Medium,11.3,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Basset Fauve de Bretagne,Medium,10.4,17.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Staffordshire Bull Terrier,Medium,10.9,17.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,French Bulldog,Medium,12.7,12.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,English Cocker Spaniel,Medium,11.8,15.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Manchester Terrier (Standard),Small,5.4,10.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Tibetan Terrier,Medium,8.2,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Alaskan Klee Kai,Small,2.7,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Basenji,Small,10.0,10.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bedlington Terrier,Small,7.7,10.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Sussex Spaniel,Medium,15.9,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Shiba Inu,Small,7.7,10.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,American Hairless Terrier,Medium,5.4,12.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Brazilian Terrier,Small,10.0,10.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Jagdterrier,Small,7.7,10.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Nederlandse Kooikerhondje,Medium,9.1,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Petit Basset Griffon Vendéen,Medium,11.3,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Shetland Sheepdog,Small,6.8,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cocker Spaniel,Medium,9.1,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Lakeland Terrier,Small,7.7,7.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Smooth Fox Terrier,Small,6.8,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Welsh Terrier,Small,9.1,9.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Wire Fox Terrier,Small,6.8,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Glen of Imaal Terrier,Medium,14.5,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Skye Terrier,Medium,15.9,20.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Danish-Swedish Farmdog,Small,6.8,9.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Drever,Medium,15.9,18.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Italian Greyhound,Small,3.2,6.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norwegian Lundehund,Small,5.4,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Parson Russell Terrier,Small,5.9,7.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Poodle (Miniature),Small,4.5,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Teddy Roosevelt Terrier,Small,3.6,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cesky Terrier,Small,6.4,10.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Dandie Dinmont Terrier,Small,8.2,10.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Miniature Bull Terrier,Medium,8.2,12.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pembroke Welsh Corgi,Medium,12.7,13.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pug,Small,6.4,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cardigan Welsh Corgi,Medium,11.3,17.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Japanese Spitz,Small,4.5,11.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Miniature Schnauzer,Small,5.0,9.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Swedish Vallhund,Medium,9.1,15.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Japanese Terrier,Small,4.5,5.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cavalier King Charles Spaniel,Small,5.9,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Chinese Crested,Small,3.6,5.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Löwchen,Small,6.8,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Schipperke,Small,4.5,7.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Cairn Terrier,Small,5.9,6.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Miniature Pinscher,Small,3.6,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Lancashire Heeler,Small,4.1,7.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Affenpinscher,Small,3.2,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bolognese,Small,2.7,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Chihuahua,Small,2.7,2.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Manchester Terrier (Toy),Small,5.4,5.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Portuguese Podengo Pequeno,Small,4.1,5.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Russell Terrier,Small,4.1,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Sealyham Terrier,Small,10.4,10.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Volpino Italiano,Small,3.6,7.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Lhasa Apso,Small,5.4,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Bichon Frise,Small,5.4,8.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Havanese,Small,3.2,5.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Toy Fox Terrier,Small,1.8,4.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Australian Terrier,Small,6.8,9.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Shih Tzu,Small,4.1,7.3,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Biewer Terrier,Small,1.8,3.6,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Border Terrier,Small,5.2,7.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Coton de Tulear,Small,3.6,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Japanese Chin,Small,3.2,5.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Papillon,Small,2.3,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Russian Toy,Small,2.9,2.9,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,West Highland White Terrier,Small,6.8,9.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pekingese,Small,6.4,6.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Scottish Terrier,Small,8.2,10.0,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Tibetan Spaniel,Small,4.1,6.8,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Brussels Griffon,Small,3.6,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,English Toy Spaniel,Small,3.6,6.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norfolk Terrier,Small,5.0,5.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Norwich Terrier,Small,5.4,5.4,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Poodle (Toy),Small,1.8,2.7,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Russian Tsvetnaya Bolonka,Small,2.7,4.1,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Silky Terrier,Small,4.5,4.5,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Maltese,Small,3.2,3.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Yorkshire Terrier,Small,3.2,3.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+canine,Pomeranian,Small,1.4,3.2,AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb
+feline,Singapura,Small,1.8,3.6,Feline-Breeds.docx supplied by Anamora
+feline,Toybob,Small,1.4,3.2,Feline-Breeds.docx supplied by Anamora
+feline,Munchkin,Small,2.3,4.1,Feline-Breeds.docx supplied by Anamora
+feline,Devon Rex,Small,2.3,4.1,Feline-Breeds.docx supplied by Anamora
+feline,Cornish Rex,Small,2.7,4.5,Feline-Breeds.docx supplied by Anamora
+feline,American Curl,Small,2.3,4.5,Feline-Breeds.docx supplied by Anamora
+feline,Japanese Bobtail,Small,2.3,4.5,Feline-Breeds.docx supplied by Anamora
+feline,Korat,Small,2.7,4.5,Feline-Breeds.docx supplied by Anamora
+feline,Siamese,Small,2.7,4.5,Feline-Breeds.docx supplied by Anamora
+feline,Balinese,Small,2.3,4.1,Feline-Breeds.docx supplied by Anamora
+feline,Oriental Shorthair,Medium,2.3,5.4,Feline-Breeds.docx supplied by Anamora
+feline,Bengal,Medium to large,2.7,6.8,Feline-Breeds.docx supplied by Anamora
+feline,British Shorthair,Medium to large,3.6,8.2,Feline-Breeds.docx supplied by Anamora
+feline,American Shorthair,Medium,3.6,6.8,Feline-Breeds.docx supplied by Anamora
+feline,Russian Blue,Medium,3.2,5.4,Feline-Breeds.docx supplied by Anamora
+feline,Burmese,Medium,2.7,5.4,Feline-Breeds.docx supplied by Anamora
+feline,Persian,Medium,3.2,5.4,Feline-Breeds.docx supplied by Anamora
+feline,Scottish Fold,Medium,2.7,5.9,Feline-Breeds.docx supplied by Anamora
+feline,Manx,Medium,3.6,5.4,Feline-Breeds.docx supplied by Anamora
+feline,Birman,Medium to large,3.6,6.4,Feline-Breeds.docx supplied by Anamora
+feline,Maine Coon,Large,4.5,11.3,Feline-Breeds.docx supplied by Anamora
+feline,Savannah,Large,5.4,11.3,Feline-Breeds.docx supplied by Anamora
+feline,Norwegian Forest Cat,Large,3.6,8.2,Feline-Breeds.docx supplied by Anamora
+feline,Ragdoll,Large,4.5,9.1,Feline-Breeds.docx supplied by Anamora
+feline,Siberian,Large,4.5,9.1,Feline-Breeds.docx supplied by Anamora
+feline,Turkish Van,Large,4.1,9.1,Feline-Breeds.docx supplied by Anamora
+feline,Ragamuffin,Large,4.5,9.1,Feline-Breeds.docx supplied by Anamora
+feline,Chausie,Large,5.4,11.3,Feline-Breeds.docx supplied by Anamora
+feline,Pixiebob,Large,3.6,7.7,Feline-Breeds.docx supplied by Anamora
+feline,American Bobtail,"Large, borderline",3.2,7.3,Feline-Breeds.docx supplied by Anamora
+canine,Mixed breed,,,,Added by Anamora Einstein: common mixed or domestic category not in the supplied tables
+feline,Domestic Shorthair,,,,Added by Anamora Einstein: common mixed or domestic category not in the supplied tables
+feline,Domestic Mediumhair,,,,Added by Anamora Einstein: common mixed or domestic category not in the supplied tables
+feline,Domestic Longhair,,,,Added by Anamora Einstein: common mixed or domestic category not in the supplied tables

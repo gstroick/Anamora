@@ -2,7 +2,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import fs from 'fs';
 const db = new PGlite({ extensions: { pgcrypto } });
-for (const f of ['01_schema.sql','02_integrity.sql','03_seed.sql','04_comments.sql']) {
+for (const f of ['01_schema.sql','02_integrity.sql','03_seed.sql','04_comments.sql','05_reference_data.sql']) {
   if (!fs.existsSync(new URL(f, import.meta.url))) continue;
   const sql = fs.readFileSync(new URL(f, import.meta.url),'utf8');
   try { await db.exec(sql); console.log('OK', f); } catch (e) { console.log('FAIL', f, e.message, e.position); process.exit(1); }
