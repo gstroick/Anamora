@@ -154,13 +154,13 @@ export function petSection(p = {}, { team = true } = {}) {
     field({ label: 'Behavior history and mobility notes', name: 'behavior', rows: 2, value: behaviorVal, full: true, hint: 'Aggressive, Biting (last time and severity), or New people anxiety.' }),
     team ? field({ label: 'Preferred Anamora team', name: 'preferred_team', options: teamOpts, value: p.preferred_team || '', mic: false, hint: 'Only if the family has a preference', chars: 18 }) : null));
   const confirmWeight = () => new Promise((resolve) => {
-    const d = { weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex') };
+    const d = { weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex'), species: val(el, 'species') };
     const r = weightRangeCheck(d, TB.rows('ref.breed')); if (!r) return resolve(true);
     let done = false; const fin = (v) => { if (done) return; done = true; m.close(); resolve(v); };
     const wi = el.querySelector('[name=weight]');
-    const body = h('div', {}, h('p', {}, r.message), h('p', { class: 'hint' }, `Expected range for ${r.breedText}: ${r.rangeText}. Estimated weights are allowed outside the range.`),
+    const body = h('div', {}, h('p', {}, r.message), h('p', { class: 'hint' }, `Expected range for ${r.breedText}: ${r.rangeText}. Weights outside the range are allowed.`),
       h('div', { class: 'actions' }, btn('Change weight', () => { fin(false); wi.focus(); wi.select && wi.select(); }, 'primary'), btn('Continue without changing', () => fin(true), 'ghost')));
-    const m = modal('Check the estimated weight', body, { onClose: () => { if (!done) { done = true; resolve(false); } } });
+    const m = modal('Check the weight', body, { onClose: () => { if (!done) { done = true; resolve(false); } } });
   });
   return { el, confirmWeight, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
     age_years: val(el, 'age_years'), behavior: val(el, 'behavior'), mobility: '', preferred_team: val(el, 'preferred_team') || null }) };

@@ -96,19 +96,20 @@ export function validateIntake(d) {
 }
 
 /** Compare an estimated weight with the breed range (lowest minimum and highest maximum across the one or two breeds).
- *  Returns null when there is nothing to warn about, otherwise { message, breedText, rangeText, below, diffKg }.
+ *  Checks actual and estimated weights; breeds without a range (Unknown, Mixed) use the whole species range. Returns null when there is nothing to warn about, otherwise { message, breedText, rangeText, below, diffKg }.
  *  The supplied breed tables hold one range per breed, so sex does not change the range. */
 export function weightRangeCheck(d, breeds) {
-  if (d.weight_basis !== 'estimated' || !String(d.weight || '').trim()) return null;
+  if (!String(d.weight || '').trim()) return null;
   const kg = weightToKg(d.weight, d.weight_unit); if (kg == null) return null;
   const sel = [d.breed1, d.breed2].filter(Boolean).map((id) => breeds.find((b) => b.breed_id === id)).filter((b) => b && b.adult_weight_min_kg != null && b.adult_weight_max_kg != null);
-  if (!sel.length) return null;
+  let breedText = sel.map((b) => b.name).join(' and ');
+  if (!sel.length) { const all = breeds.filter((b) => b.species_code === d.species && b.adult_weight_min_kg != null && b.adult_weight_max_kg != null); if (!all.length) return null; sel.push(...all); breedText = d.species === 'feline' ? 'any cat' : 'any dog'; }
   const min = Math.min(...sel.map((b) => Number(b.adult_weight_min_kg))), max = Math.max(...sel.map((b) => Number(b.adult_weight_max_kg)));
   const unit = d.weight_unit === 'kg' ? 'kg' : 'lbs', conv = (x) => (unit === 'kg' ? Math.round(x * 10) / 10 : kgToLbs(x));
-  const entered = Number(d.weight), breedText = sel.map((b) => b.name).join(' and ');
+  const entered = Number(d.weight), wt = d.weight_basis === 'estimated' ? 'estimated weight' : 'weight';
   const rangeText = `${conv(min)} to ${conv(max)} ${unit}`;
-  if (kg < min) { const diff = Math.round((conv(min) - entered) * 10) / 10; return { below: true, diffKg: min - kg, breedText, rangeText, message: `The estimated weight of ${entered} ${unit} is below the minimum weight of ${conv(min)} ${unit} by ${diff} ${unit}.` }; }
-  if (kg > max) { const diff = Math.round((entered - conv(max)) * 10) / 10; return { below: false, diffKg: kg - max, breedText, rangeText, message: `The estimated weight of ${entered} ${unit} is above the maximum weight of ${conv(max)} ${unit} by ${diff} ${unit}.` }; }
+  if (kg < min) { const diff = Math.round((conv(min) - entered) * 10) / 10; return { below: true, diffKg: min - kg, breedText, rangeText, message: `The ${wt} of ${entered} ${unit} is below the minimum weight of ${conv(min)} ${unit} by ${diff} ${unit}.` }; }
+  if (kg > max) { const diff = Math.round((entered - conv(max)) * 10) / 10; return { below: false, diffKg: kg - max, breedText, rangeText, message: `The ${wt} of ${entered} ${unit} is above the maximum weight of ${conv(max)} ${unit} by ${diff} ${unit}.` }; }
   return null;
 }
 
