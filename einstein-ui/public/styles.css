@@ -252,3 +252,23 @@ summary{cursor:pointer;min-height:36px;font-weight:500}
 }
 .sgrid .corner,.sgrid .chead{grid-row:1}.sgrid .hours{grid-column:1;grid-row:2}.sgrid .scol{grid-row:2}
 .cal .day.today.sel{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--primary)}
+
+/* Intake form: fields are sized to their data and wrap, so rows stay short */
+.fgrid{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.fgrid>.field{flex:1 1 220px;max-width:100%}
+.fgrid>.field.sized{flex:0 0 auto}
+.fgrid>.field.full{flex:1 1 100%;width:auto}
+.fgrid .wb{flex:0 0 auto;justify-content:flex-end}
+.sized input,.sized select{min-width:0}
+.sized .ctl input:not([type=number]):not([type=time]):not([type=tel]){padding-right:12px}
+.sized .ctl:has(.dict) input{padding-right:52px}
+.field.sized label{overflow-wrap:anywhere}
+.prow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.ctl-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.combo-wrap{margin-bottom:8px}
+.combo{position:relative}
+.combo-list{position:absolute;left:0;right:0;top:100%;z-index:20;margin:2px 0 0;padding:4px 0;list-style:none;background:var(--card);border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px rgba(43,34,51,.18);max-height:240px;overflow:auto}
+.combo-list li{padding:10px 12px;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.combo-list li.on,.combo-list li:hover{background:var(--primary-bg)}
+.combo-list li.new{border-top:1px solid var(--line);font-weight:500;color:var(--primary-d)}
+.sect{padding:10px 14px 12px}

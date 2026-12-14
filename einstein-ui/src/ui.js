@@ -1,13 +1,14 @@
 // Shared UI components. Every input has a visible label (also used by voice commands) and 44px+ touch targets.
 import { h, icon, pretty } from './util.js';
 let uid = 0;
-export function field({ label, name, type = 'text', value = '', options, hint, required, rows, inputmode, step, min, placeholder, mic = true, onInput, full }) {
+export function field({ label, name, type = 'text', value = '', options, hint, required, rows, inputmode, step, min, placeholder, mic = true, onInput, full, chars }) {
   const id = `f${++uid}`; let ctl;
   if (options) ctl = h('select', { id, name, onChange: onInput }, options.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, pretty(o)]; return h('option', { value: v, selected: String(v) === String(value) }, l); }));
   else if (rows) ctl = h('textarea', { id, name, rows, placeholder, onInput }, value);
   else ctl = h('input', { id, name, type, value, inputmode, step, min, placeholder, required, onInput });
   const canMic = mic && !options && type !== 'checkbox' && type !== 'number';
-  return h('div', { class: 'field' + (full ? ' full' : '') }, h('label', { for: id }, label, required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null),
+  const w = chars ? `calc(${chars}ch + ${(options ? 48 : 28) + (canMic ? 44 : 0)}px)` : null;
+  return h('div', { class: 'field' + (full ? ' full' : '') + (chars ? ' sized' : ''), style: w ? { width: `min(100%, ${w})` } : null }, h('label', { for: id }, label, required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null),
     h('div', { class: 'ctl' }, ctl, canMic ? h('button', { type: 'button', class: 'dict', 'aria-label': `Dictate ${label}`, title: 'Dictate', onClick: () => { ctl.focus(); document.dispatchEvent(new CustomEvent('einstein:dictate')); } }, icon('mic', 18)) : null),
     hint ? h('p', { class: 'hint' }, hint) : null);
 }

@@ -13,7 +13,7 @@ export function seedReference() {
   const mn = ins('ref.jurisdiction', { code: 'US-MN', level: 'state', name: 'Minnesota', parent_id: us.jurisdiction_id });
   const tc = ins('ref.jurisdiction', { code: 'MN-TWINCITIES', level: 'service_region', name: 'Twin Cities Metro', parent_id: mn.jurisdiction_id });
   ins('ref.service_region', { jurisdiction_id: tc.jurisdiction_id, name: 'Twin Cities Metro', is_active: true });
-  for (const [c, l, s] of [['canine', 'Canine', 1], ['feline', 'Feline', 2]]) ins('ref.species', { species_code: c, label: l, sort_order: s, is_active: true });
+  for (const [c, l, s] of [['canine', 'Dog', 1], ['feline', 'Cat', 2]]) ins('ref.species', { species_code: c, label: l, sort_order: s, is_active: true });
   for (const [c, l, s] of [['female', 'Female', 1], ['male', 'Male', 2]]) ins('ref.sex', { sex_code: c, label: l, sort_order: s, is_active: true });
   for (const sp of ['canine', 'feline']) ins('ref.breed', { species_code: sp, name: 'Unknown', is_unknown: true, is_active: true });
   for (const b of REF.breeds) ins('ref.breed', { species_code: b.species_code, name: b.name, is_unknown: false, size_band: b.size_band || null, adult_weight_min_kg: b.min_kg === '' ? null : b.min_kg, adult_weight_max_kg: b.max_kg === '' ? null : b.max_kg, source_note: b.source_note, is_active: true });
@@ -44,7 +44,7 @@ export function seedPeople() {
 const vetId = (last) => (one('party.veterinarian', (v) => v.last_name === last) || {}).veterinarian_id;
 const breedId = (sp, name) => (one('ref.breed', (b) => b.species_code === sp && b.name === name) || {}).breed_id;
 const teamId = (name) => (one('sched.service_team', { name }) || {}).service_team_id;
-const comm = (all) => ({ email: { appointment_notifications: true, appointment_reminders: all, post_visit_surveys: all, anamora_info: false }, sms: { appointment_notifications: true, appointment_reminders: all, anamora_info: false } });
+const comm = (all) => ({ email: { appointment_notifications: true, appointment_reminders: all, post_visit_surveys: all, anamora_info: false }, sms: { appointment_notifications: true, appointment_reminders: all, post_visit_surveys: all, anamora_info: false } });
 const addr = (line1, line2, city, zip, extra = {}) => ({ line1, line2, city, state: 'MN', zip, ...extra });
 
 // [caseNo, first, last, pet, species, sex, breed, ageYears, lbs, address, clinic vet last, uiState, flags, appointment, extras]

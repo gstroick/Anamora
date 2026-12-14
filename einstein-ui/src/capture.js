@@ -2,8 +2,8 @@
 export const KG_PER_LB = 0.45359237;
 export const PHONE_LABELS = [['home', 'Home'], ['mobile', 'Mobile'], ['work', 'Work'], ['other', 'Other']];
 export const REP_ROLES = [['co_owner', 'Co-Owner'], ['representative', 'Representative']];
-export const EMAIL_TOPICS = [['appointment_notifications', 'Appointment Notifications'], ['appointment_reminders', 'Appointment Reminders'], ['post_visit_surveys', 'Post-Visit Surveys'], ['anamora_info', 'Anamora Pet or Business Information']];
-export const SMS_TOPICS = EMAIL_TOPICS.filter(([k]) => k !== 'post_visit_surveys');   // surveys are email only
+export const EMAIL_TOPICS = [['appointment_notifications', 'Appointment Notifications'], ['appointment_reminders', 'Appointment Reminders'], ['post_visit_surveys', 'Post-Visit Surveys'], ['anamora_info', 'Pet Parent Resources']];
+export const SMS_TOPICS = EMAIL_TOPICS;   // both channels carry the same four topics
 export const DURATIONS = [15, 30, 45, 60];
 export const WEIGHT_UNITS = [['lbs', 'lbs'], ['kg', 'kg']];
 
