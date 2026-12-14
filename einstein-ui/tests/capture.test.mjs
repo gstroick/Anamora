@@ -4,6 +4,12 @@ import * as C from '../src/capture.js';
 let n = 0; const t = (name, f) => { try { f(); n++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + e.message); process.exitCode = 1; } };
 
 t('pounds convert to kilograms and kilograms pass through', () => { assert.equal(C.weightToKg(10, 'lbs'), 4.54); assert.equal(C.weightToKg(12.5, 'kg'), 12.5); assert.equal(C.weightToKg('', 'lbs'), null); assert.equal(C.weightToKg(-1, 'lbs'), null); });
+const BR = [{ breed_id: 'a', name: 'Beagle', adult_weight_min_kg: 9, adult_weight_max_kg: 11.3 }, { breed_id: 'b', name: 'Mastiff', adult_weight_min_kg: 54, adult_weight_max_kg: 104 }];
+t('estimated weight below the breed minimum warns with the difference', () => { const r = C.weightRangeCheck({ weight: '7', weight_unit: 'kg', weight_basis: 'estimated', breed1: 'a' }, BR); assert.ok(r && r.below); assert.match(r.message, /below the minimum weight of 9 kg by 2 kg/); });
+t('estimated weight above the maximum reports the excess, in the unit entered', () => { const r = C.weightRangeCheck({ weight: '40', weight_unit: 'lbs', weight_basis: 'estimated', breed1: 'a' }, BR); assert.ok(r && !r.below); assert.match(r.message, /above the maximum weight of 24\.9 lbs by 15\.1 lbs/); });
+t('two breeds use the lowest minimum and the highest maximum', () => { assert.equal(C.weightRangeCheck({ weight: '60', weight_unit: 'kg', weight_basis: 'estimated', breed1: 'a', breed2: 'b' }, BR), null); const r = C.weightRangeCheck({ weight: '5', weight_unit: 'kg', weight_basis: 'estimated', breed1: 'a', breed2: 'b' }, BR); assert.match(r.message, /below the minimum weight of 9 kg by 4 kg/); });
+t('actual weights and unknown breeds are not checked', () => { assert.equal(C.weightRangeCheck({ weight: '500', weight_unit: 'kg', weight_basis: 'actual', breed1: 'a' }, BR), null); assert.equal(C.weightRangeCheck({ weight: '500', weight_unit: 'kg', weight_basis: 'estimated', breed1: 'zz' }, BR), null); });
+
 t('weight defaults to pounds', () => assert.equal(Math.round(C.weightToKg(22) * 100) / 100, 9.98));
 t('kilograms display back as pounds', () => assert.equal(C.kgToLbs(4.5359237), 10));
 t('phone numbers normalise to E.164 and reject junk', () => { assert.equal(C.toE164('(612) 555-0142'), '+16125550142'); assert.equal(C.toE164('612-555'), null); });

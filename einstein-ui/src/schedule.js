@@ -135,7 +135,7 @@ export function addAppointment(ctx, preset = {}) {
   }
   function newPatient() {
     const ps = petSection({}, { team: false }), e2 = h('ul', { class: 'errors', role: 'alert' });
-    const sub = modal('New patient', h('form', { class: 'intake', noValidate: true, onSubmit: async (ev) => { ev.preventDefault(); const d = ps.get(); if (!d.pet_name.trim()) { e2.replaceChildren(h('li', {}, 'Pet name is required')); return; } st.patient = await actions.newPatient(st.client, d); sub.close(); draw(); toast('Patient added'); } }, ps.el, e2, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'submit' }, 'Save patient'))), { wide: true });
+    const sub = modal('New patient', h('form', { class: 'intake', noValidate: true, onSubmit: async (ev) => { ev.preventDefault(); const d = ps.get(); if (!d.pet_name.trim()) { e2.replaceChildren(h('li', {}, 'Pet name is required')); return; } if (!(await ps.confirmWeight())) return; st.patient = await actions.newPatient(st.client, d); sub.close(); draw(); toast('Patient added'); } }, ps.el, e2, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'submit' }, 'Save patient'))), { wide: true });
   }
   async function save() {
     const miss = [!st.client && 'Select a client', !st.patient && 'Select a patient', !(st.team) && 'Select a service team'].filter(Boolean);

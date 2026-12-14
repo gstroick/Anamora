@@ -88,10 +88,28 @@ export function validateIntake(d) {
   if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) e.push('Client email address is not valid');
   if (!String(d.pet_name || '').trim()) e.push('Pet name is required'); if (!d.species) e.push('Species is required'); if (!d.sex) e.push('Sex is required');
   if (String(d.weight || '').trim() && weightToKg(d.weight, d.weight_unit) == null) e.push('Weight must be a number above zero');
+  for (const v of [d.primary_vet, d.referring_vet]) if (v && !v.clinic_id && String(v.clinic_zip || '').trim() && !/^\d{5}$/.test(String(v.clinic_zip).trim())) e.push('New clinic zip code must be 5 digits');
   if (d.birth_date && d.age_years) e.push('Enter either a date of birth or an estimated age, not both');
   const u = urgencyWindow(d.urg_date, d.urg_start, d.urg_end); if (u.error) e.push(u.error);
   if (d.birth_date && new Date(d.birth_date) > new Date()) e.push('Date of birth cannot be in the future');
   return e;
+}
+
+/** Compare an estimated weight with the breed range (lowest minimum and highest maximum across the one or two breeds).
+ *  Returns null when there is nothing to warn about, otherwise { message, breedText, rangeText, below, diffKg }.
+ *  The supplied breed tables hold one range per breed, so sex does not change the range. */
+export function weightRangeCheck(d, breeds) {
+  if (d.weight_basis !== 'estimated' || !String(d.weight || '').trim()) return null;
+  const kg = weightToKg(d.weight, d.weight_unit); if (kg == null) return null;
+  const sel = [d.breed1, d.breed2].filter(Boolean).map((id) => breeds.find((b) => b.breed_id === id)).filter((b) => b && b.adult_weight_min_kg != null && b.adult_weight_max_kg != null);
+  if (!sel.length) return null;
+  const min = Math.min(...sel.map((b) => Number(b.adult_weight_min_kg))), max = Math.max(...sel.map((b) => Number(b.adult_weight_max_kg)));
+  const unit = d.weight_unit === 'kg' ? 'kg' : 'lbs', conv = (x) => (unit === 'kg' ? Math.round(x * 10) / 10 : kgToLbs(x));
+  const entered = Number(d.weight), breedText = sel.map((b) => b.name).join(' and ');
+  const rangeText = `${conv(min)} to ${conv(max)} ${unit}`;
+  if (kg < min) { const diff = Math.round((conv(min) - entered) * 10) / 10; return { below: true, diffKg: min - kg, breedText, rangeText, message: `The estimated weight of ${entered} ${unit} is below the minimum weight of ${conv(min)} ${unit} by ${diff} ${unit}.` }; }
+  if (kg > max) { const diff = Math.round((entered - conv(max)) * 10) / 10; return { below: false, diffKg: kg - max, breedText, rangeText, message: `The estimated weight of ${entered} ${unit} is above the maximum weight of ${conv(max)} ${unit} by ${diff} ${unit}.` }; }
+  return null;
 }
 
 // ---------- schedule layout ----------
