@@ -45,7 +45,7 @@ export function data(ctx) {
     return card(`Import ${label}`, h('div', {}, h('p', { class: 'hint' }, `Paste one row per line. ${hint}`), ta, h('div', { class: 'actions' }, btn('Import', async () => { const n = await actions.importList(table, ta.value); toast(`${n} row${n === 1 ? '' : 's'} added`); ta.value = ''; }, 'primary')))); };
   return h('div', { class: 'stack' },
     h('div', { class: 'toolbar' }, btn('Download SQL (INSERT statements)', () => download('einstein-demo-data.sql', TB.exportSql()), 'primary'), h('span', { class: 'hint' }, 'Loads into the Einstein schema after 01_schema.sql and 02_integrity.sql.')),
-    h('div', { class: 'two' }, imp('ref.breed', 'breeds', 'Format: species, breed name. Example: Canine, Labrador Retriever'), imp('party.veterinarian', 'referral veterinarians', 'Format: first name, last name, clinic, phone, email')),
+    h('div', { class: 'two' }, imp('ref.breed', 'breeds', 'Format: species, breed name. Example: Dog, Labrador Retriever (use Dog or Cat)'), imp('party.veterinarian', 'referral veterinarians', 'Format: first name, last name, clinic, phone, email')),
     imp('party.referring_clinic', 'referring clinics', 'Format: clinic name, street address, city, state, zip code, phone'),
     card('All tables', h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Table', 'Rows', 'Captured by'].map((x) => h('th', {}, x)))), h('tbody', {}, names.map((t) => h('tr', {}, h('td', { 'data-l': 'Table' }, t), h('td', { 'data-l': 'Rows' }, String(counts[t] ?? TB.rows(t).length)), h('td', { 'data-l': 'Captured by' }, (cov[t] || []).map((c) => c.role === 'system' ? 'System' : ROLE_LABEL[c.role]).filter((x, i, a) => a.indexOf(x) === i).join(', ')))))))));
 }

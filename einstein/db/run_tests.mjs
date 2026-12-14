@@ -88,7 +88,7 @@ await throws('only one primary phone per client', `INSERT INTO party.client_phon
 await throws('phone label limited to home/mobile/work/other', `INSERT INTO party.client_phone(client_id,phone_e164,label) VALUES ('${cl}','+16125550103','fax')`);
 await db.exec(`INSERT INTO party.client_phone(client_id,phone_e164,label) VALUES ('${cl}','+16125550104','work')`);
 ok('client may hold several phones', (await one(`select count(*)::int n from party.client_phone`)).n===2);
-await throws('SMS cannot carry post-visit surveys', `INSERT INTO party.client_comm_pref(client_id,channel,topic,opted_in) VALUES ('${cl}','sms','post_visit_surveys',true)`);
+await db.exec(`INSERT INTO party.client_comm_pref(client_id,channel,topic,opted_in) VALUES ('${cl}','sms','post_visit_surveys',true)`); ok('SMS can carry post-visit surveys', true);
 await db.exec(`INSERT INTO party.client_comm_pref(client_id,channel,topic,opted_in) VALUES ('${cl}','email','post_visit_surveys',true)`);
 await db.exec(`INSERT INTO party.address(client_id,purpose,line1,line2_apt_suite,city,state_code,zip5) VALUES ('${cl}','home','1 Main St','Apt 2','Minneapolis','MN','55401')`);
 await throws('one home address per client', `INSERT INTO party.address(client_id,purpose,line1,city,state_code,zip5) VALUES ('${cl}','home','2 Main St','Edina','MN','55424')`);

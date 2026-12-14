@@ -7996,30 +7996,6 @@
   },
   {
    "s": "party",
-   "t": "patient_breed",
-   "c": "patient_id",
-   "rs": "party",
-   "rt": "patient",
-   "rc": "patient_id"
-  },
-  {
-   "s": "party",
-   "t": "patient_breed",
-   "c": "breed_id",
-   "rs": "ref",
-   "rt": "breed",
-   "rc": "breed_id"
-  },
-  {
-   "s": "casework",
-   "t": "case_file",
-   "c": "client_id",
-   "rs": "party",
-   "rt": "client",
-   "rc": "client_id"
-  },
-  {
-   "s": "party",
    "t": "client_comm_pref",
    "c": "client_id",
    "rs": "party",
@@ -8043,12 +8019,36 @@
    "rc": "representative_id"
   },
   {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "patient_id",
+   "rs": "party",
+   "rt": "patient",
+   "rc": "patient_id"
+  },
+  {
+   "s": "party",
+   "t": "patient_breed",
+   "c": "breed_id",
+   "rs": "ref",
+   "rt": "breed",
+   "rc": "breed_id"
+  },
+  {
    "s": "casework",
    "t": "case_file",
    "c": "jurisdiction_id",
    "rs": "ref",
    "rt": "jurisdiction",
    "rc": "jurisdiction_id"
+  },
+  {
+   "s": "casework",
+   "t": "case_file",
+   "c": "client_id",
+   "rs": "party",
+   "rt": "client",
+   "rc": "client_id"
   },
   {
    "s": "casework",
@@ -9132,6 +9132,22 @@
   },
   {
    "s": "custody",
+   "t": "return_appointment",
+   "c": "aftercare_id",
+   "rs": "custody",
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
    "t": "memorial_item",
    "c": "aftercare_id",
    "rs": "custody",
@@ -9150,22 +9166,6 @@
    "s": "custody",
    "t": "memorial_item",
    "c": "qc_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "aftercare_id",
-   "rs": "custody",
-   "rt": "aftercare_case",
-   "rc": "aftercare_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "assigned_to",
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
@@ -9269,6 +9269,14 @@
   {
    "s": "inv",
    "t": "stock_balance",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
    "c": "lot_id",
    "rs": "inv",
    "rt": "lot",
@@ -9436,14 +9444,6 @@
   },
   {
    "s": "inv",
-   "t": "cycle_count_line",
-   "c": "lot_id",
-   "rs": "inv",
-   "rt": "lot",
-   "rc": "lot_id"
-  },
-  {
-   "s": "inv",
    "t": "kit",
    "c": "appointment_id",
    "rs": "sched",
@@ -9563,6 +9563,22 @@
    "rc": "clinic_id"
   },
   {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "resolved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
    "s": "comms",
    "t": "survey_response",
    "c": "survey_id",
@@ -9625,22 +9641,6 @@
    "rs": "party",
    "rt": "client",
    "rc": "client_id"
-  },
-  {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "device_id",
-   "rs": "platform",
-   "rt": "device",
-   "rc": "device_id"
-  },
-  {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "resolved_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
   },
   {
    "s": "platform",
@@ -10438,6 +10438,11 @@
   },
   {
    "s": "cs",
+   "t": "discrepancy",
+   "c": "discrepancy_id"
+  },
+  {
+   "s": "cs",
    "t": "use_entry",
    "c": "use_id"
   },
@@ -10448,11 +10453,6 @@
   },
   {
    "s": "cs",
-   "t": "discrepancy",
-   "c": "discrepancy_id"
-  },
-  {
-   "s": "cs",
    "t": "loss_report",
    "c": "loss_report_id"
   },
@@ -10460,6 +10460,11 @@
    "s": "cs",
    "t": "destruction",
    "c": "destruction_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "reading_id"
   },
   {
    "s": "cs",
@@ -10480,11 +10485,6 @@
    "s": "cs",
    "t": "storage_area",
    "c": "storage_area_id"
-  },
-  {
-   "s": "cs",
-   "t": "temperature_reading",
-   "c": "reading_id"
   },
   {
    "s": "cs",
@@ -10543,13 +10543,13 @@
   },
   {
    "s": "custody",
-   "t": "memorial_item",
-   "c": "memorial_item_id"
+   "t": "return_appointment",
+   "c": "return_id"
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "return_id"
+   "t": "memorial_item",
+   "c": "memorial_item_id"
   },
   {
    "s": "custody",
@@ -10652,6 +10652,11 @@
    "c": "message_id"
   },
   {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "conflict_id"
+  },
+  {
    "s": "comms",
    "t": "survey_template",
    "c": "template_id"
@@ -10710,11 +10715,6 @@
    "s": "platform",
    "t": "privacy_request",
    "c": "request_id"
-  },
-  {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "conflict_id"
   },
   {
    "s": "platform",

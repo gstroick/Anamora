@@ -285,14 +285,13 @@ CREATE TABLE party.client_phone (              -- many phones per client; one pr
   UNIQUE (client_id, phone_e164)
 );
 CREATE UNIQUE INDEX ux_client_phone_primary ON party.client_phone(client_id) WHERE is_primary;
-CREATE TABLE party.client_comm_pref (          -- email topics and SMS topics (SMS goes to the primary phone only)
+CREATE TABLE party.client_comm_pref (          -- email topics and SMS topics (SMS goes to the primary phone only; both channels carry the same four topics)
   client_id    uuid NOT NULL REFERENCES party.client(client_id),
   channel      text NOT NULL CHECK (channel IN ('email','sms')),
   topic        text NOT NULL CHECK (topic IN ('appointment_notifications','appointment_reminders','post_visit_surveys','anamora_info')),
   opted_in     boolean NOT NULL DEFAULT false,
   updated_at   timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (client_id, channel, topic),
-  CHECK (NOT (channel = 'sms' AND topic = 'post_visit_surveys'))
+  PRIMARY KEY (client_id, channel, topic)
 );
 CREATE TABLE party.authorized_representative ( -- optional; a client may have several
   representative_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

@@ -9,15 +9,15 @@ This document maps every data element in the Einstein schema (112 tables) to the
 | Client first and last name | `party.client.first_name`, `last_name` | New inquiry, Edit client and pet |
 | Home and service address (street, suite or apartment, city, state, ZIP) | `party.address` rows, purpose `home` and `service_location`; `casework.case_file.service_address_id` points at the home row when the two are the same | New inquiry |
 | Phone numbers with identifier (Home, Mobile, Work, Other) and Primary | `party.client_phone`; one primary per client | New inquiry. Saved numbers plus one blank row, Add button enabled once the blank row is used |
-| Communication preferences (email: appointment notifications, reminders, post-visit surveys, pet or business information; SMS: first, second and fourth only, to the primary phone) | `party.client_comm_pref` | New inquiry |
+| Communication preferences (email and SMS, same four topics: appointment notifications, reminders, post-visit surveys, Pet Parent Resources; all checked by default; SMS goes to the primary phone) | `party.client_comm_pref` | New inquiry |
 | Authorized representatives (name, email, phones, role Co-Owner or Representative, notes, SMS willingness) | `party.authorized_representative`, `party.authorized_representative_phone` | New inquiry. Saved entries plus one blank entry, Add button |
 | Primary and referring veterinarian | `party.veterinarian` (list, add new), `party.patient.primary_veterinarian_id`, `casework.case_file.referring_veterinarian_id` | New inquiry |
-| Urgency date and time range | `casework.case_file.urgency_start`, `urgency_end` | New inquiry |
+| Urgency date and time range | `casework.case_file.urgency_start`, `urgency_end` | Removed from New inquiry (columns kept; existing values are preserved on edit) |
 | Species (Canine, Feline) | `ref.species`, `party.patient.species_code` | New inquiry |
 | Sex (Female, Male) | `ref.sex`, `party.patient.sex_code` | New inquiry |
 | Breed, with Unknown as default | `ref.breed`, `party.patient_breed` | New inquiry |
 | Weight in lbs or kg, Actual or Estimated; stored in kilograms only | `party.patient.weight_kg`, `weight_basis` (actual or estimated) | New inquiry |
-| Date of birth or estimated age | `party.patient.birth_date`, `age_years_est` | New inquiry |
+| Estimated age in years (date of birth, months, neutered status, coat, mobility notes and microchip removed from the form; mobility notes are now part of behavior history) | `party.patient.age_years_est`, `behavior_history` | New inquiry |
 | Preferred Anamora team | `casework.case_file.preferred_service_team_id` | New inquiry |
 | Service schedule, add appointment | `sched.appointment`, `sched.service_team`, `ref.appointment_type` | Schedule |
 | Inventory expiry for drugs only | `inv.lot.expiry_date`; trigger `trg_lot_expiry` | Operations, Inventory |
