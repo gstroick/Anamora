@@ -1,9 +1,9 @@
 // Client, address, phone, communication, representative, veterinarian and pet capture (Care Coordinator).
 // Repeating entries show every saved entry plus exactly one blank entry, and a button adds another blank only when the last one is in use.
 import { h } from './util.js';
-import { field, check, btn, card, radios } from './ui.js';
+import { field, check, btn, card, radios, modal } from './ui.js';
 import * as TB from './tables.js';
-import { PHONE_LABELS, REP_ROLES, EMAIL_TOPICS, SMS_TOPICS, WEIGHT_UNITS, withOneBlank, isBlank, validateIntake, emptyAddress, kgToLbs, ymd, formatPhone } from './capture.js';
+import { PHONE_LABELS, REP_ROLES, EMAIL_TOPICS, SMS_TOPICS, WEIGHT_UNITS, withOneBlank, isBlank, validateIntake, emptyAddress, kgToLbs, weightToKg, weightRangeCheck, ymd, formatPhone } from './capture.js';
 import { caseDetails, petOf } from './view.js';
 
 const val = (el, n) => (el.querySelector(`[name="${n}"]`) || {}).value || '';
@@ -81,7 +81,7 @@ function vetPicker(title, initialVetId, { initialClinicId } = {}) {
   const clinicOpts = (q) => { const t = String(q || '').trim().toLowerCase(); return [['', 'Select a clinic'], ...allClinics().filter((c) => !t || clinicLabel(c).toLowerCase().includes(t) || c.clinic_id === startClinic).map((c) => [c.clinic_id, clinicLabel(c)]), ['__new', 'Clinic not listed, add a new clinic']]; };
   let clinicSel = field({ label: `${title}: clinic`, name: 'vet_clinic', options: clinicOpts(''), value: startClinic, mic: false });
   let vetSel = field({ label: title, name: 'vet_sel', options: vetOpts(startClinic), value: initialVetId || '', mic: false });
-  const nc = h('div', { class: 'newvet', hidden: true }, h('h4', {}, `New clinic for ${title.toLowerCase()}`), grid(field({ label: `${title} new clinic name`, name: 'nc_name' }), field({ label: `${title} new clinic city`, name: 'nc_city' }), field({ label: `${title} new clinic phone`, name: 'nc_phone', type: 'tel', inputmode: 'tel', mic: false })));
+  const nc = h('div', { class: 'newvet', hidden: true }, h('h4', {}, `New clinic for ${title.toLowerCase()}`), grid(field({ label: `${title} new clinic name`, name: 'nc_name' }), field({ label: `${title} new clinic street address`, name: 'nc_street' }), field({ label: `${title} new clinic suite`, name: 'nc_suite' }), field({ label: `${title} new clinic city`, name: 'nc_city' }), field({ label: `${title} new clinic state`, name: 'nc_state', value: 'MN', mic: false }), field({ label: `${title} new clinic zip code`, name: 'nc_zip', inputmode: 'numeric', mic: false, hint: '5 digits' }), field({ label: `${title} new clinic phone`, name: 'nc_phone', type: 'tel', inputmode: 'tel', mic: false })));
   const nf = h('div', { class: 'newvet', hidden: true }, h('h4', {}, `New ${title.toLowerCase()}`), grid(
     field({ label: `${title} new first name`, name: 'nv_first' }), field({ label: `${title} new last name`, name: 'nv_last' }), field({ label: `${title} new credentials`, name: 'nv_cred', value: 'DVM' }),
     field({ label: `${title} new phone`, name: 'nv_phone', type: 'tel', inputmode: 'tel', mic: false }), field({ label: `${title} new email`, name: 'nv_email', type: 'email', mic: false })));
@@ -91,12 +91,13 @@ function vetPicker(title, initialVetId, { initialClinicId } = {}) {
   const onClinic = () => { nc.hidden = sel(clinicSel).value !== '__new'; redrawVets(); };
   const onVet = () => { const v = TB.find('party.veterinarian', sel(vetSel).value); if (v && v.clinic_id && sel(clinicSel).value !== v.clinic_id) { find.querySelector('input').value = ''; redrawClinics(); sel(clinicSel).value = v.clinic_id; } };
   find.querySelector('input').addEventListener('input', redrawClinics);
+  find.querySelector('input').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); e.stopPropagation(); const s = sel(clinicSel), first = Array.from(s.options).find((o) => o.value && o.value !== '__new'); if (first) { s.value = first.value; onClinic(); } s.focus(); });
   sel(clinicSel).addEventListener('change', onClinic); sel(vetSel).addEventListener('change', onVet);
   const toggle = btn('Add a new veterinarian', () => { nf.hidden = !nf.hidden; toggle.textContent = nf.hidden ? 'Add a new veterinarian' : 'Cancel new veterinarian'; if (!nf.hidden) nf.querySelector('input').focus(); }, 'ghost');
   const host = h('div', { class: 'vetpick' }, find, clinicSel, h('div', { class: 'ctl-row' }, vetSel, toggle), nc, nf);
   const el = host;
   return { el, get: () => {
-    const cv = sel(clinicSel).value, base = cv === '__new' ? { clinic_id: null, clinic_name: val(nc, 'nc_name'), clinic_city: val(nc, 'nc_city'), clinic_phone: val(nc, 'nc_phone') } : { clinic_id: cv || null };
+    const cv = sel(clinicSel).value, base = cv === '__new' ? { clinic_id: null, clinic_name: val(nc, 'nc_name'), clinic_street: val(nc, 'nc_street'), clinic_suite: val(nc, 'nc_suite'), clinic_city: val(nc, 'nc_city'), clinic_state: val(nc, 'nc_state'), clinic_zip: val(nc, 'nc_zip'), clinic_phone: val(nc, 'nc_phone') } : { clinic_id: cv || null };
     if (!nf.hidden && (val(nf, 'nv_first') || val(nf, 'nv_last'))) return { ...base, first_name: val(nf, 'nv_first'), last_name: val(nf, 'nv_last'), credentials: val(nf, 'nv_cred'), phone: val(nf, 'nv_phone'), email: val(nf, 'nv_email') };
     const id = sel(vetSel).value; if (id) return { id };
     return base.clinic_id || base.clinic_name ? base : null; } };
@@ -131,7 +132,16 @@ export function petSection(p = {}, { team = true } = {}) {
     field({ label: 'Coat and identifying description', name: 'coat', value: p.coat_description || '', full: true }), field({ label: 'Behavior history', name: 'behavior', value: p.behavior_history || '' }),
     field({ label: 'Mobility notes', name: 'mobility', value: p.mobility_notes || '' }), field({ label: 'Microchip number', name: 'microchip', value: p.microchip_no || '', mic: false }),
     team ? field({ label: 'Preferred Anamora team', name: 'preferred_team', options: teamOpts, value: p.preferred_team || '', mic: false, hint: 'Only if the family has a preference' }) : null));
-  return { el, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), is_neutered: val(el, 'is_neutered'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
+  const confirmWeight = () => new Promise((resolve) => {
+    const d = { weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex') };
+    const r = weightRangeCheck(d, TB.rows('ref.breed')); if (!r) return resolve(true);
+    let done = false; const fin = (v) => { if (done) return; done = true; m.close(); resolve(v); };
+    const wi = el.querySelector('[name=weight]');
+    const body = h('div', {}, h('p', {}, r.message), h('p', { class: 'hint' }, `Expected range for ${r.breedText}: ${r.rangeText}. Estimated weights are allowed outside the range.`),
+      h('div', { class: 'actions' }, btn('Change weight', () => { fin(false); wi.focus(); wi.select && wi.select(); }, 'primary'), btn('Continue without changing', () => fin(true), 'ghost')));
+    const m = modal('Check the estimated weight', body, { onClose: () => { if (!done) { done = true; resolve(false); } } });
+  });
+  return { el, confirmWeight, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), is_neutered: val(el, 'is_neutered'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
     birth_date: val(el, 'birth_date'), age_years: val(el, 'age_years'), age_months: val(el, 'age_months'), coat: val(el, 'coat'), behavior: val(el, 'behavior'), mobility: val(el, 'mobility'), microchip: val(el, 'microchip'), preferred_team: val(el, 'preferred_team') || null }) };
 }
 
@@ -159,7 +169,7 @@ export function intakeForm({ caseId, onSubmit, submitLabel = 'Create case' }) {
   const errors = h('ul', { class: 'errors', role: 'alert' });
   const el = h('form', { class: 'intake', noValidate: true, onSubmit: async (e) => {
     e.preventDefault(); const data = collect(); const bad = validateIntake(data); errors.replaceChildren(...bad.map((x) => h('li', {}, x)));
-    if (bad.length) { errors.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } await onSubmit(data, el);
+    if (bad.length) { errors.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } if (!(await petS.confirmWeight())) return; await onSubmit(data, el);
   } },
     sec('Client', grid(field({ label: 'Client first name', name: 'first_name', value: cl.first_name || '', required: true }), field({ label: 'Client last name', name: 'last_name', value: cl.last_name || '', required: true }),
       field({ label: 'Client email address', name: 'email', type: 'email', value: cl.email || '', mic: false }), field({ label: 'Accommodations or language needs', name: 'accommodations', value: cl.accommodations || '' }))),

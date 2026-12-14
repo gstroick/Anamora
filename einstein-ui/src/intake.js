@@ -25,7 +25,7 @@ export function resolveVetClinic(v) {
   if (!v) return { vetId: null, clinicId: null };
   if (v.id) { const x = find('party.veterinarian', v.id); return { vetId: v.id, clinicId: (x && x.clinic_id) || null }; }
   let cid = v.clinic_id || null;
-  if (!cid && String(v.clinic_name || '').trim()) { const ex = one('party.referring_clinic', (c) => c.name.toLowerCase() === v.clinic_name.trim().toLowerCase()); cid = (ex || ins('party.referring_clinic', { name: v.clinic_name.trim(), city: String(v.clinic_city || '').trim() || null, phone_e164: toE164(v.clinic_phone) || null, state: 'MN', is_active: true, source_note: 'Added at intake' })).clinic_id; }
+  if (!cid && String(v.clinic_name || '').trim()) { const ex = one('party.referring_clinic', (c) => c.name.toLowerCase() === v.clinic_name.trim().toLowerCase()); cid = (ex || ins('party.referring_clinic', { name: v.clinic_name.trim(), street_address: String(v.clinic_street || '').trim() || null, suite: String(v.clinic_suite || '').trim() || null, city: String(v.clinic_city || '').trim() || null, state: String(v.clinic_state || 'MN').trim().toUpperCase().slice(0, 2) || 'MN', zip_code: /^\d{5}/.test(String(v.clinic_zip || '').trim()) ? String(v.clinic_zip).trim().slice(0, 5) : null, phone_e164: toE164(v.clinic_phone) || null, is_active: true, source_note: 'Added at intake' })).clinic_id; }
   return { vetId: resolveVet({ ...v, clinic_id: cid }, cid), clinicId: cid };
 }
 export function resolveVet(v, clinicId) {
