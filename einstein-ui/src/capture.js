@@ -14,7 +14,7 @@ export function weightToKg(value, unit = 'lbs') {
   return r2(unit === 'kg' ? n : n * KG_PER_LB);
 }
 export const kgToLbs = (kg) => (kg == null ? null : Math.round((Number(kg) / KG_PER_LB) * 10) / 10);
-export const weightText = (kg) => (kg == null ? 'Not recorded' : `${kgToLbs(kg)} lbs (${Number(kg).toFixed(2)} kg)`);
+export const weightText = (kg) => (kg == null ? 'Not recorded' : `${kgToLbs(kg)} lbs`);
 
 /** Estimated age from years and months, stored as years to one decimal (age_years_est). */
 export function ageYears(years, months) {
