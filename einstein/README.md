@@ -3,11 +3,11 @@
 Core design and domain code for the Anamora in-home pet end-of-life service (Release 1: Minnesota Twin Cities).
 
 ## Layout
-- `docs/` architecture, coding standards, ERD and schema, data dictionary, test plan, user guides
+- `docs/` architecture, coding standards, ERD and schema, data dictionary, UI data capture matrix, test plan, user guides
 - `diagrams/` architecture and ERD images (`make_arch.py`, `make_erd.py` regenerate them)
 - `db/` PostgreSQL schema, integrity triggers, seed, comments and database tests
 - `src/einstein/` domain core; `tests/` pytest suite
-- `ci/einstein-ci.yml` workflow template; copy it to the repository root `.github/workflows/` to enable it
+- `.github/workflows/ci.yml` continuous integration
 
 ## Run locally
     pip install pytest pytest-cov

@@ -14,9 +14,11 @@ erDiagram
     uuid owner_id FK
     text next_action
     timestamptz next_action_due
-    text urgency
+    timestamptz urgency_start
+    timestamptz urgency_end
     text service_requested
-    text requested_timeframe
+    uuid referring_veterinarian_id FK
+    uuid preferred_service_team_id FK
     text authorizer_name
     text authorizer_relationship
     boolean flag_clinical_ok
@@ -712,13 +714,30 @@ erDiagram
     text pet_location_notes
     text safety_notes
   }
+  party_authorized_representative {
+    uuid representative_id PK
+    uuid client_id FK
+    text first_name
+    text last_name
+    text email
+    text role
+    boolean sms_ok
+    text notes
+    timestamptz created_at
+  }
+  party_authorized_representative_phone {
+    uuid representative_phone_id PK
+    uuid representative_id FK
+    text phone_e164
+    enum label
+    boolean is_primary
+  }
   party_client {
     uuid client_id PK
     uuid jurisdiction_id FK
     text first_name
     text last_name
     text display_name
-    text phone_e164
     text email
     enum preferred_channel
     text language_code
@@ -728,6 +747,20 @@ erDiagram
     boolean do_not_survey
     timestamptz created_at
     timestamptz anonymized_at
+  }
+  party_client_comm_pref {
+    uuid client_id PK
+    text channel PK
+    text topic PK
+    boolean opted_in
+    timestamptz updated_at
+  }
+  party_client_phone {
+    uuid client_phone_id PK
+    uuid client_id FK
+    text phone_e164
+    enum label
+    boolean is_primary
   }
   party_clinic_contact {
     uuid clinic_contact_id PK
@@ -750,21 +783,27 @@ erDiagram
     uuid patient_id PK
     uuid client_id FK
     text name
-    enum species
-    enum sex
+    text species_code FK
+    text sex_code FK
     boolean is_neutered
-    text breed
     date birth_date
     numeric age_years_est
     numeric weight_kg
     enum weight_source
+    text weight_basis
     date weight_reported_at
     text coat_description
     text behavior_history
     text mobility_notes
     text microchip_no
     uuid regular_clinic_id FK
+    uuid primary_veterinarian_id FK
     timestamptz created_at
+  }
+  party_patient_breed {
+    uuid patient_id PK
+    uuid breed_id PK
+    boolean is_primary
   }
   party_referring_clinic {
     uuid clinic_id PK
@@ -784,6 +823,18 @@ erDiagram
     text contact_phone
     text accounting_vendor_id
     integer lead_time_days
+  }
+  party_veterinarian {
+    uuid veterinarian_id PK
+    uuid clinic_id FK
+    text first_name
+    text last_name
+    text credentials
+    text phone_e164
+    text email
+    text notes
+    boolean is_active
+    timestamptz created_at
   }
   platform_audit_log {
     bigint audit_id PK
@@ -876,6 +927,19 @@ erDiagram
     uuid resolved_by FK
     timestamptz resolved_at
   }
+  ref_appointment_type {
+    text type_code PK
+    text label
+    integer default_minutes
+    boolean is_active
+  }
+  ref_breed {
+    uuid breed_id PK
+    text species_code FK
+    text name
+    boolean is_unknown
+    boolean is_active
+  }
   ref_jurisdiction {
     uuid jurisdiction_id PK
     uuid parent_id FK
@@ -908,6 +972,18 @@ erDiagram
     date launch_date
     boolean is_active
   }
+  ref_sex {
+    text sex_code PK
+    text label
+    integer sort_order
+    boolean is_active
+  }
+  ref_species {
+    text species_code PK
+    text label
+    integer sort_order
+    boolean is_active
+  }
   ref_tax_code {
     uuid tax_code_id PK
     text code
@@ -924,6 +1000,10 @@ erDiagram
     uuid team_id FK
     timestamptz window_start
     timestamptz window_end
+    uuid service_team_id FK
+    uuid patient_id FK
+    text appointment_type FK
+    integer duration_minutes
     enum status
     timestamptz hold_expires_at
     text conditions
@@ -950,12 +1030,19 @@ erDiagram
     timestamptz actual_departure
     text override_reason
   }
+  sched_service_team {
+    uuid service_team_id PK
+    text name
+    text color_hex
+    boolean is_active
+  }
   sched_team {
     uuid team_id PK
     date service_date
     uuid guide_id FK
     uuid veterinarian_id FK
     uuid vehicle_id FK
+    uuid service_team_id FK
   }
   sched_vehicle {
     uuid vehicle_id PK
@@ -1070,12 +1157,12 @@ erDiagram
   ref_jurisdiction ||--o{ ref_jurisdiction : "parent_id"
   ref_jurisdiction ||--o{ ref_service_region : "jurisdiction_id"
   ref_service_region ||--o{ ref_service_area_zip : "service_region_id"
+  hr_employee ||--o{ hr_credential : "employee_id"
+  ref_jurisdiction ||--o{ ref_policy : "jurisdiction_id"
+  ref_species ||--o{ ref_breed : "species_code"
+  ref_jurisdiction ||--o{ ref_tax_code : "jurisdiction_id"
   hr_employee ||--o{ hr_employee_role : "employee_id"
   hr_employee ||--o{ hr_employee_role : "granted_by"
-  party_patient ||--o{ casework_case_file : "patient_id"
-  ref_jurisdiction ||--o{ ref_policy : "jurisdiction_id"
-  ref_jurisdiction ||--o{ ref_tax_code : "jurisdiction_id"
-  hr_employee ||--o{ hr_credential : "employee_id"
   ref_jurisdiction ||--o{ hr_credential : "jurisdiction_id"
   hr_employee ||--o{ hr_availability : "employee_id"
   hr_employee ||--o{ ref_policy : "approved_by"
@@ -1083,9 +1170,19 @@ erDiagram
   party_client ||--o{ party_address : "client_id"
   party_referring_clinic ||--o{ party_clinic_contact : "clinic_id"
   party_client ||--o{ party_patient : "client_id"
+  ref_species ||--o{ party_patient : "species_code"
+  ref_sex ||--o{ party_patient : "sex_code"
   party_referring_clinic ||--o{ party_patient : "regular_clinic_id"
+  party_referring_clinic ||--o{ party_veterinarian : "clinic_id"
+  party_client ||--o{ party_client_phone : "client_id"
+  party_client ||--o{ party_client_comm_pref : "client_id"
+  party_client ||--o{ party_authorized_representative : "client_id"
+  party_authorized_representative ||--o{ party_authorized_representative_phone : "representative_id"
+  party_patient ||--o{ party_patient_breed : "patient_id"
+  ref_breed ||--o{ party_patient_breed : "breed_id"
   ref_jurisdiction ||--o{ casework_case_file : "jurisdiction_id"
   party_client ||--o{ casework_case_file : "client_id"
+  party_patient ||--o{ casework_case_file : "patient_id"
   party_address ||--o{ casework_case_file : "service_address_id"
   party_referring_clinic ||--o{ casework_case_file : "referring_clinic_id"
   hr_employee ||--o{ casework_case_file : "owner_id"
@@ -1110,8 +1207,12 @@ erDiagram
   hr_employee ||--o{ sched_team : "guide_id"
   hr_employee ||--o{ sched_team : "veterinarian_id"
   sched_vehicle ||--o{ sched_team : "vehicle_id"
+  sched_service_team ||--o{ sched_team : "service_team_id"
   casework_case_file ||--o{ sched_appointment : "case_id"
   sched_team ||--o{ sched_appointment : "team_id"
+  sched_service_team ||--o{ sched_appointment : "service_team_id"
+  party_patient ||--o{ sched_appointment : "patient_id"
+  ref_appointment_type ||--o{ sched_appointment : "appointment_type"
   sched_team ||--o{ sched_route : "team_id"
   hr_employee ||--o{ sched_route : "draft_by"
   hr_employee ||--o{ sched_route : "approved_by"
@@ -1132,12 +1233,12 @@ erDiagram
   hr_employee ||--o{ fin_refund : "approved_by"
   casework_case_file ||--o{ fin_payment_exception : "case_id"
   hr_employee ||--o{ fin_payment_exception : "approved_by"
-  visit_visit ||--o{ visit_consent_record : "visit_id"
   hr_employee ||--o{ platform_device : "employee_id"
   platform_device ||--o{ fin_payment : "collected_on_device"
   casework_case_file ||--o{ visit_visit : "case_id"
   sched_appointment ||--o{ visit_visit : "appointment_id"
   sched_team ||--o{ visit_visit : "team_id"
+  visit_visit ||--o{ visit_consent_record : "visit_id"
   platform_device ||--o{ visit_consent_record : "device_id"
   hr_employee ||--o{ visit_consent_record : "witnessed_by"
   visit_visit ||--o{ visit_medical_record : "visit_id"
@@ -1147,7 +1248,6 @@ erDiagram
   hr_employee ||--o{ visit_medical_record_addendum : "author_id"
   visit_medical_record ||--o{ visit_medication_administration : "medical_record_id"
   hr_employee ||--o{ visit_medication_administration : "administered_by"
-  visit_medical_record ||--o{ visit_records_release : "medical_record_id"
   visit_visit ||--o{ visit_escalation : "visit_id"
   hr_employee ||--o{ visit_escalation : "raised_by"
   hr_employee ||--o{ visit_escalation : "medical_director_id"
@@ -1156,6 +1256,7 @@ erDiagram
   hr_employee ||--o{ visit_incident_report : "reported_by"
   visit_visit ||--o{ visit_guide_note : "visit_id"
   hr_employee ||--o{ visit_guide_note : "author_id"
+  visit_medical_record ||--o{ visit_records_release : "medical_record_id"
   cs_drug_product ||--o{ cs_container : "drug_product_id"
   party_supplier ||--o{ cs_container : "supplier_id"
   hr_employee ||--o{ cs_container : "received_by"
@@ -1198,6 +1299,7 @@ erDiagram
   hr_employee ||--o{ custody_custody_tag : "printed_by"
   cs_storage_area ||--o{ custody_storage_location : "storage_area_id"
   sched_vehicle ||--o{ custody_storage_location : "vehicle_id"
+  custody_aftercare_case ||--o{ custody_return_appointment : "aftercare_id"
   custody_custody_tag ||--o{ custody_custody_event : "tag_id"
   hr_employee ||--o{ custody_custody_event : "actor_id"
   hr_employee ||--o{ custody_custody_event : "verifier_id"
@@ -1209,6 +1311,8 @@ erDiagram
   hr_employee ||--o{ custody_crematory_transfer : "handed_off_by"
   custody_crematory_transfer ||--o{ custody_crematory_transfer_item : "transfer_id"
   custody_custody_tag ||--o{ custody_crematory_transfer_item : "tag_id"
+  hr_employee ||--o{ custody_return_appointment : "assigned_to"
+  sched_route_stop ||--o{ custody_return_appointment : "route_stop_id"
   casework_case_file ||--o{ custody_aftercare_case : "case_id"
   hr_employee ||--o{ custody_aftercare_case : "owner_id"
   hr_employee ||--o{ custody_aftercare_case : "handoff_accepted_by"
@@ -1219,13 +1323,8 @@ erDiagram
   custody_aftercare_case ||--o{ custody_memorial_item : "aftercare_id"
   fin_price_item ||--o{ custody_memorial_item : "price_item_id"
   hr_employee ||--o{ custody_memorial_item : "qc_by"
-  custody_aftercare_case ||--o{ custody_return_appointment : "aftercare_id"
-  hr_employee ||--o{ custody_return_appointment : "assigned_to"
-  sched_route_stop ||--o{ custody_return_appointment : "route_stop_id"
   custody_return_appointment ||--o{ custody_release_record : "return_id"
   hr_employee ||--o{ custody_release_record : "released_by"
-  inv_lot ||--o{ inv_stock_movement : "lot_id"
-  inv_stock_location ||--o{ inv_stock_movement : "from_location_id"
   casework_case_file ||--o{ custody_clinic_notification : "case_id"
   party_referring_clinic ||--o{ custody_clinic_notification : "clinic_id"
   party_supplier ||--o{ inv_item : "default_supplier_id"
@@ -1237,6 +1336,8 @@ erDiagram
   inv_stock_location ||--o{ inv_stock_balance : "stock_location_id"
   inv_lot ||--o{ inv_stock_balance : "lot_id"
   inv_item ||--o{ inv_stock_movement : "item_id"
+  inv_lot ||--o{ inv_stock_movement : "lot_id"
+  inv_stock_location ||--o{ inv_stock_movement : "from_location_id"
   inv_stock_location ||--o{ inv_stock_movement : "to_location_id"
   visit_visit ||--o{ inv_stock_movement : "visit_id"
   hr_employee ||--o{ inv_stock_movement : "moved_by"
@@ -1281,4 +1382,7 @@ erDiagram
   platform_device ||--o{ platform_sync_conflict : "device_id"
   hr_employee ||--o{ platform_sync_conflict : "resolved_by"
   hr_employee ||--o{ platform_report_snapshot : "generated_by"
+  party_veterinarian ||--o{ party_patient : "primary_veterinarian_id"
+  party_veterinarian ||--o{ casework_case_file : "referring_veterinarian_id"
+  sched_service_team ||--o{ casework_case_file : "preferred_service_team_id"
 ```

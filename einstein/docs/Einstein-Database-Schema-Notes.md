@@ -4,7 +4,7 @@ Companion to `Einstein-Database-Schema.svg`. Generated from the validated Postgr
 
 ## Totals
 
-- 101 tables, 865 columns, 214 foreign keys, 12 schemas, 7 reporting views.
+- 112 tables, 930 columns, 231 foreign keys, 12 schemas, 7 reporting views.
 - Views (not drawn in the diagram): `casework.v_case_pipeline`, `comms.v_survey_coverage`, `cs.v_daily_reconciliation`, `cs.v_temperature_out_of_range`, `custody.v_open_custody`, `fin.v_payment_position`, `inv.v_reorder_candidates`.
 
 ## How to read the diagram

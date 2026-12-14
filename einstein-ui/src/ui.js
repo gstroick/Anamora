@@ -22,4 +22,21 @@ export function form(fields, submitLabel, onSubmit) {
     h('div', { class: 'actions full' }, h('button', { class: 'btn primary', type: 'submit', 'data-primary': '' }, submitLabel)));
   return f;
 }
+/** Modal dialog. Returns { close }. Escape and the backdrop close it; focus returns to the opener. */
+export function modal(title, body, { wide = false, onClose } = {}) {
+  const opener = document.activeElement; let ov;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); if (opener && opener.focus) opener.focus(); if (onClose) onClose(); };
+  const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  ov = h('div', { class: 'modal-ov', onClick: (e) => { if (e.target === ov) close(); } },
+    h('section', { class: 'modal' + (wide ? ' wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('header', {}, h('h2', {}, title), h('button', { type: 'button', class: 'btn ghost', 'aria-label': 'Close', onClick: close }, icon('close', 20))), h('div', { class: 'modal-body' }, body)));
+  document.addEventListener('keydown', esc, true); document.body.append(ov);
+  const first = ov.querySelector('input,select,textarea,button.btn'); if (first) setTimeout(() => first.focus(), 0);
+  return { close };
+}
+/** Radio group. options: [[value,label]]. Returns { el, get }. */
+export function radios(name, label, options, value) {
+  const el = h('fieldset', { class: 'radios' }, h('legend', {}, label), options.map(([v, l]) => { const id = `r${++uid}`; return h('span', { class: 'radio' }, h('input', { type: 'radio', name, id, value: v, checked: v === value }), h('label', { for: id }, l)); }));
+  return { el, get: () => (el.querySelector('input:checked') || {}).value || null, set: (v) => el.querySelectorAll('input').forEach((i) => (i.checked = i.value === v)) };
+}
 export function stepper(steps, cur) { return h('ol', { class: 'stepper' }, steps.map((s, i) => h('li', { class: i < cur ? 'done' : i === cur ? 'now' : '', 'aria-current': i === cur ? 'step' : null }, h('span', {}, i < cur ? '✓' : i + 1), s))); }

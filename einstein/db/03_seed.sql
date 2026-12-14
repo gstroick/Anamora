@@ -25,3 +25,9 @@ INSERT INTO ref.policy(jurisdiction_id,policy_type,policy_key,value,effective_fr
 SELECT jurisdiction_id,'survey','send_delay_days','{"days": 10, "reminder_days": 5}'::jsonb,DATE '2026-01-01','Requirement SUR-1' FROM ref.jurisdiction WHERE code='US-MN';
 INSERT INTO cs.drug_product(name,active_ingredient,schedule,concentration,storage_min_c,storage_max_c)
 VALUES ('Euthanasia solution (pentobarbital)','pentobarbital sodium','II','390 mg/mL',20,25);
+
+-- UI capture reference lists (UI-CC-1b, UI-CC-1c). Breed lists are starter values; replace with the supplied breed tables.
+INSERT INTO ref.species(species_code,label,sort_order) VALUES ('canine','Canine',1),('feline','Feline',2);
+INSERT INTO ref.sex(sex_code,label,sort_order) VALUES ('female','Female',1),('male','Male',2);
+INSERT INTO ref.breed(species_code,name,is_unknown) VALUES ('canine','Unknown',true),('feline','Unknown',true);
+INSERT INTO ref.appointment_type(type_code,label,default_minutes) VALUES ('euthanasia','Euthanasia',60),('aftercare_delivery','Aftercare Delivery',30);

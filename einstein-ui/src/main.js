@@ -1,7 +1,7 @@
 // Einstein UI shell: sign-in with quantum-safe handshake, role navigation, voice panel, toasts.
 import { h, icon, today } from './util.js';
 import { btn, chip } from './ui.js';
-import { subscribe, setToast, notify } from './store.js';
+import { subscribe, setToast, notify, session } from './store.js';
 import { startSession, sec } from './pqc.js';
 import { createVoice, voiceSupported } from './voice.js';
 import * as care from './care.js';
@@ -9,26 +9,29 @@ import * as ops from './ops.js';
 import * as fld from './field.js';
 import * as after from './after.js';
 import * as mgmt from './mgmt.js';
+import * as sch from './schedule.js';
+import { records } from './records.js';
+const REC = { id: 'records', label: 'Records', icon: 'pen', alias: ['records', 'forms'] };
 
 const ROLES = {
   care: { label: 'Customer care', who: 'Care Coordinator', blurb: 'Inquiries, screening, Ready for Service, quotes', icon: 'heart', start: 'queue',
-    nav: [{ id: 'queue', label: 'Cases', icon: 'list', alias: ['cases', 'queue'] }, { id: 'new', label: 'New inquiry', icon: 'plus', alias: ['new inquiry'] }],
-    screens: { queue: care.queue, new: care.newCase, case: care.detail }, titles: { queue: 'Case queue', new: 'New inquiry', case: 'Case' } },
+    nav: [{ id: 'queue', label: 'Cases', icon: 'list', alias: ['cases', 'queue'] }, { id: 'new', label: 'New inquiry', icon: 'plus', alias: ['new inquiry'] }, { id: 'schedule', label: 'Schedule', icon: 'calendar', alias: ['schedule', 'calendar', 'appointments'] }, REC],
+    screens: { queue: care.queue, new: care.newCase, case: care.detail, edit: care.editCase, schedule: sch.schedule, records: records('care') }, titles: { queue: 'Case queue', new: 'New inquiry', case: 'Case', edit: 'Edit client and pet', schedule: 'Schedule', records: 'Records' } },
   ops: { label: 'Operations', who: 'Operations Lead', blurb: 'Routes, inventory, readiness, cooler logs', icon: 'truck', start: 'route',
-    nav: [{ id: 'route', label: 'Route', icon: 'route' }, { id: 'inventory', label: 'Inventory', icon: 'box' }, { id: 'readiness', label: 'Readiness', icon: 'check', alias: ['ready', 'logs'] }],
-    screens: { route: ops.route, inventory: ops.inventory, readiness: ops.readiness }, titles: { route: 'Route', inventory: 'Inventory', readiness: 'Readiness and logs' } },
+    nav: [{ id: 'route', label: 'Route', icon: 'route' }, { id: 'inventory', label: 'Inventory', icon: 'box' }, { id: 'readiness', label: 'Readiness', icon: 'check', alias: ['ready', 'logs'] }, REC],
+    screens: { route: ops.route, inventory: ops.inventory, readiness: ops.readiness, records: records('ops') }, titles: { route: 'Route', inventory: 'Inventory', readiness: 'Readiness and logs', records: 'Records' } },
   guide: { label: 'Guide', who: 'Guide', blurb: 'Arrival, consent, payment, custody tag', icon: 'home', start: 'list',
-    nav: [{ id: 'list', label: 'Visits', icon: 'home', alias: ['visits', 'today'] }],
-    screens: { list: (c) => fld.list(c, 'guide'), visit: fld.guideVisit }, titles: { list: "Today's visits", visit: 'Visit' } },
+    nav: [{ id: 'list', label: 'Visits', icon: 'home', alias: ['visits', 'today'] }, REC],
+    screens: { list: (c) => fld.list(c, 'guide'), visit: fld.guideVisit, records: records('guide') }, titles: { list: "Today's visits", visit: 'Visit', records: 'Records' } },
   vet: { label: 'Veterinarian', who: 'Veterinarian', blurb: 'Clinical record, controlled substances', icon: 'steth', start: 'list',
-    nav: [{ id: 'list', label: 'Visits', icon: 'steth', alias: ['visits', 'today'] }],
-    screens: { list: (c) => fld.list(c, 'vet'), visit: fld.vetVisit }, titles: { list: "Today's visits", visit: 'Clinical record' } },
+    nav: [{ id: 'list', label: 'Visits', icon: 'steth', alias: ['visits', 'today'] }, REC],
+    screens: { list: (c) => fld.list(c, 'vet'), visit: fld.vetVisit, records: records('vet') }, titles: { list: "Today's visits", visit: 'Clinical record', records: 'Records' } },
   aftercare: { label: 'Aftercare', who: 'Aftercare Specialist', blurb: 'Custody pipeline, holds, family return', icon: 'box', start: 'pipeline',
-    nav: [{ id: 'pipeline', label: 'Pipeline', icon: 'list', alias: ['pipeline', 'board'] }],
-    screens: { pipeline: after.pipeline, detail: after.detail }, titles: { pipeline: 'Aftercare pipeline', detail: 'Aftercare case' } },
+    nav: [{ id: 'pipeline', label: 'Pipeline', icon: 'list', alias: ['pipeline', 'board'] }, REC],
+    screens: { pipeline: after.pipeline, detail: after.detail, records: records('aftercare') }, titles: { pipeline: 'Aftercare pipeline', detail: 'Aftercare case', records: 'Records' } },
   mgmt: { label: 'Management', who: 'Practice Manager', blurb: 'Pipeline, payments, compliance alerts', icon: 'chart', start: 'dashboard',
-    nav: [{ id: 'dashboard', label: 'Dashboard', icon: 'chart', alias: ['dashboard', 'overview'] }],
-    screens: { dashboard: mgmt.dashboard }, titles: { dashboard: 'Management dashboard' } },
+    nav: [{ id: 'dashboard', label: 'Dashboard', icon: 'chart', alias: ['dashboard', 'overview'] }, { id: 'data', label: 'Data', icon: 'box', alias: ['data', 'tables', 'import', 'download'] }, REC],
+    screens: { dashboard: mgmt.dashboard, data: mgmt.data, records: records('mgmt') }, titles: { dashboard: 'Management dashboard', data: 'Data tables, import and export', records: 'Records' } },
 };
 const SECURITY = { id: 'security', label: 'Security', icon: 'shield', alias: ['security', 'audit'] };
 const app = document.getElementById('app');
@@ -51,7 +54,7 @@ async function enter(k) {
   document.body.append(ov); await new Promise((r) => setTimeout(r, 60));
   try { await startSession(ROLES[k].who); } catch (e) { ov.remove(); return alert('Security setup failed: ' + e.message); }
   ov.querySelectorAll('li').forEach((li) => li.classList.add('ok')); await new Promise((r) => setTimeout(r, 450)); ov.remove();
-  role = k; route = { screen: ROLES[k].start, params: {} }; shell(); render();
+  role = k; session.role = k; route = { screen: ROLES[k].start, params: {} }; shell(); render();
 }
 
 // ---------- theme and offline ----------
@@ -81,11 +84,11 @@ function shell() {
 function render() {
   const r = ROLES[role], view = document.getElementById('view'); if (!view) return;
   const s = route.screen; let el;
-  try { el = s === 'security' ? mgmt.security() : (r.screens[s] || (() => h('p', {}, 'Unknown screen')))({ ...route.params, go, filter: route.params.filter }); }
+  try { el = s === 'security' ? mgmt.security() : (r.screens[s] || (() => h('p', {}, 'Unknown screen')))({ ...route.params, go, filter: route.params.filter, role }); }
   catch (e) { console.error(e); el = h('p', { class: 'gate bad' }, 'This screen could not load. ' + e.message); }
   const title = s === 'security' ? 'Security' : r.titles[s] || '';
   view.replaceChildren(h('div', { class: 'pagehead' }, h('h1', {}, title), h('p', {}, today())), el);
-  document.querySelectorAll('[data-nav]').forEach((b) => { const on = b.dataset.nav === s || (s === 'case' && b.dataset.nav === 'queue') || (s === 'visit' && b.dataset.nav === 'list') || (s === 'detail' && b.dataset.nav === 'pipeline'); b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-nav]').forEach((b) => { const on = b.dataset.nav === s || ((s === 'case' || s === 'edit') && b.dataset.nav === 'queue') || (s === 'visit' && b.dataset.nav === 'list') || (s === 'detail' && b.dataset.nav === 'pipeline'); b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   document.title = `${title} · Einstein`;
 }
 subscribe(() => { if (role) render(); });
@@ -96,7 +99,7 @@ function buildVoice() {
   voice = createVoice({ navigate: (id) => go(id), screens, onState: (s) => { vstate = { ...vstate, ...s }; drawPanel(); } });
 }
 function setPanel(open) { panelOpen = open; drawPanel(); }
-document.addEventListener('einstein:dictate', () => { setPanel(true); if (voiceSupported && !voice.listening) voice.start(); });
+document.addEventListener('einstein:dictate', () => { setPanel(true); if (voice && voice.paused) voice.resume(); if (voiceSupported && !voice.listening) voice.start(); });
 document.addEventListener('keydown', (e) => { if (e.altKey && e.key.toLowerCase() === 'm') { e.preventDefault(); setPanel(true); voice && voice.toggle(); } if (e.key === 'Escape' && panelOpen) setPanel(false); });
 function drawPanel() {
   const host = document.getElementById('vpanel'); const fab = document.getElementById('fab'); if (!host) return;
@@ -108,8 +111,9 @@ function drawPanel() {
     h('header', {}, h('h2', {}, 'Voice entry'), h('button', { class: 'btn ghost', onClick: () => setPanel(false), 'aria-label': 'Close voice entry' }, icon('close', 20))),
     h('button', { class: 'btn ' + (vstate.listening ? 'danger' : 'primary') + ' big', onClick: () => voice.toggle() }, icon('mic', 20), vstate.listening ? 'Stop listening' : voiceSupported ? 'Start listening' : 'Microphone not supported here'),
     h('p', { class: 'vstatus ' + (vstate.ok ? '' : 'bad'), role: 'status' }, vstate.interim ? `Hearing: ${vstate.interim}` : vstate.msg),
+    h('div', { class: 'actions' }, h('button', { class: 'btn secondary', type: 'button', 'aria-pressed': String(!!vstate.paused), onClick: () => voice.togglePause() }, vstate.paused ? 'Resume dictation' : 'Pause dictation')),
     h('form', { class: 'vconsole', onSubmit: send }, input, h('button', { class: 'btn secondary', type: 'submit' }, 'Run')),
-    h('details', {}, h('summary', {}, 'What can I say?'), h('ul', { class: 'cmds' }, ['"Go to inventory"', '"New case"', '"Set pet name to Maple"', '"Set weight to twelve point five"', '"Check payment secured"', '"Next field" or "Previous field"', '"Save"', 'Or tap a text box and just dictate']
+    h('details', {}, h('summary', {}, 'What can I say?'), h('ul', { class: 'cmds' }, ['"Pause" or "stop dictation", then "resume" or "continue"', '"Go to inventory"', '"New case"', '"Set pet name to Maple"', '"Set weight to twelve point five"', '"Check payment secured"', '"Next field" or "Previous field"', '"Save"', 'Or tap a text box and just dictate']
       .map((c) => h('li', {}, c))))));
 }
 signIn();

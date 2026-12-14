@@ -6,7 +6,7 @@ Responsive, installable-style web UI for Anamora's Einstein operations app. Desk
     npm install
     npm run build   # esbuild -> public/app.js
     npm start       # serves public/ on http://localhost:8080
-    npm test        # tax rate checks
+    npm test        # tax rate, capture-logic and store checks
 
 ## Running it on GitHub
 The UI is a static site (HTML, CSS and one bundled script), so there is no server to run. Three ways:
@@ -43,3 +43,13 @@ Patterns drawn from the veterinary applications reviewed earlier: a case-queue-f
 - Library: @noble/post-quantum.
 - Limitation: in this prototype the server key pair is generated in the page. Production needs hybrid X25519MLKEM768 TLS, server keys in an HSM/KMS, device-bound keys in the secure enclave, and an independent security review.
 - Placeholder: the 1 to 5 C cooler range.
+
+## Data capture update (December 2026)
+
+The role screens now capture the schema's data elements; see `einstein/docs/UI-Data-Capture-Matrix.md` for the table-to-role-to-screen map.
+
+- New inquiry and Edit client and pet: split names, home and service addresses, phone numbers with identifier and Primary, communication preferences, authorized representatives, primary and referring veterinarians, species, sex, breed, weight (stored in kg), date of birth or estimated age, preferred team and urgency date and time range.
+- Schedule: single day, next five days and by team, in list or table form, with date navigation, a calendar popup and an Add appointment popup.
+- Records: a schema-driven screen per role for tables without a purpose-built screen. Management Data screen: SQL download and CSV import for breeds and referral veterinarians.
+- Voice: say "pause" to stop dictation and "resume" to continue, or use the Pause dictation button.
+- After a schema change run `node ../einstein/db/export_ui_meta.mjs` to refresh `src/schema-meta.json`.

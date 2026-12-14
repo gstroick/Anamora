@@ -3,6 +3,17 @@ Inputs : db/schema.json, db/02_integrity.sql, docs/Data-Dictionary.md (column ta
 Output : docs/Data-Dictionary.md rewritten with a table index and a table entry under each '### schema.table' heading. Idempotent."""
 import json, re, collections
 P = {
+"party.authorized_representative":"Person other than the client (co-owner or representative) authorized to act for the pet, with email, role and SMS willingness.",
+"party.authorized_representative_phone":"Phone number of an authorized representative with its identifier (Home, Mobile, Work, Other) and a primary flag.",
+"party.client_comm_pref":"Client choice, per channel (email or SMS) and message type, of what Anamora may send.",
+"party.client_phone":"Client phone number with its identifier (Home, Mobile, Work, Other) and a primary flag; one primary per client.",
+"party.patient_breed":"Breed of a pet: a primary breed and an optional second breed; Unknown is the default.",
+"party.veterinarian":"Referral veterinarian directory entry (name, clinic, contact), selectable at intake or added by the care coordinator.",
+"ref.appointment_type":"List of schedulable services (Euthanasia, Aftercare Delivery).",
+"ref.breed":"Breed list per species, including Unknown; loaded from provided tables.",
+"ref.sex":"List of pet sex values (Female, Male).",
+"ref.species":"List of species (Canine, Feline).",
+"sched.service_team":"Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule.",
 "casework.case_file":"Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags.",
 "casework.case_state_history":"Append-only log of every case state change with actor, time and reason.",
 "casework.case_task":"Task on a case, with owner and due time; a task can block Ready for Service.",
@@ -118,7 +129,7 @@ sql=open('db/02_integrity.sql').read()
 appendonly={m for m in re.findall(r"ON ([a-z_]+\.[a-z_]+) FOR EACH ROW EXECUTE FUNCTION platform.forbid_mutation",sql)}
 special={"visit.medical_record":"Locked once signed (trigger `trg_med_record_lock`); later changes are addenda.","casework.case_file":"State changes are written to `casework.case_state_history` by trigger `trg_case_state`."}
 tabs=[k for k in P]
-assert len(tabs)==101 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
+assert len(tabs)==112 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
 md=open('docs/Data-Dictionary.md').read()
 md=re.sub(r"\n<!-- TABLE-ENTRY:BEGIN -->.*?<!-- TABLE-ENTRY:END -->\n","\n",md,flags=re.S)
 def entry(k):

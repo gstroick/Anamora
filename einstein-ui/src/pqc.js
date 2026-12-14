@@ -61,7 +61,7 @@ export async function record(action, ref, payload = {}) {
   const hash = hex(sha3_256(enc.encode(prev + body + hex(sig, 32))), 32);
   const entry = { n: sec.chain.length + 1, ts, actor: sec.user.label, action, ref, body, sig, prev, hash, verified: true };
   sec.chain.push(entry);
-  document.dispatchEvent(new CustomEvent('einstein:audit', { detail: entry }));
+  if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('einstein:audit', { detail: entry }));
   return entry;
 }
 
