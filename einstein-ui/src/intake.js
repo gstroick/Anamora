@@ -20,11 +20,18 @@ function writePhones(table, ownerCol, ownerId, phones) {
   for (const r of where(table, { [ownerCol]: ownerId })) del(table, r[pkc]);
   for (const p of cleanPhones(phones).rows) ins(table, { [ownerCol]: ownerId, phone_e164: p.phone_e164, label: p.label, is_primary: p.is_primary });
 }
+/** Resolve a veterinarian picker value to { vetId, clinicId }. A clinic can be chosen without naming a veterinarian. */
+export function resolveVetClinic(v) {
+  if (!v) return { vetId: null, clinicId: null };
+  if (v.id) { const x = find('party.veterinarian', v.id); return { vetId: v.id, clinicId: (x && x.clinic_id) || null }; }
+  let cid = v.clinic_id || null;
+  if (!cid && String(v.clinic_name || '').trim()) { const ex = one('party.referring_clinic', (c) => c.name.toLowerCase() === v.clinic_name.trim().toLowerCase()); cid = (ex || ins('party.referring_clinic', { name: v.clinic_name.trim(), city: String(v.clinic_city || '').trim() || null, phone_e164: toE164(v.clinic_phone) || null, state: 'MN', is_active: true, source_note: 'Added at intake' })).clinic_id; }
+  return { vetId: resolveVet({ ...v, clinic_id: cid }, cid), clinicId: cid };
+}
 export function resolveVet(v, clinicId) {
   if (!v) return null; if (v.id) return v.id;
   if (!String(v.first_name || '').trim() || !String(v.last_name || '').trim()) return null;
-  let cid = v.clinic_id || clinicId || null;
-  if (!cid && String(v.clinic_name || '').trim()) { const ex = one('party.referring_clinic', (c) => c.name.toLowerCase() === v.clinic_name.trim().toLowerCase()); cid = (ex || ins('party.referring_clinic', { name: v.clinic_name.trim(), is_active: true })).clinic_id; }
+  const cid = v.clinic_id || clinicId || null;
   const ex = one('party.veterinarian', (x) => x.clinic_id === cid && x.first_name.toLowerCase() === v.first_name.trim().toLowerCase() && x.last_name.toLowerCase() === v.last_name.trim().toLowerCase());
   return (ex || ins('party.veterinarian', { clinic_id: cid, first_name: v.first_name.trim(), last_name: v.last_name.trim(), credentials: v.credentials || 'DVM', phone_e164: toE164(v.phone) || null, email: v.email || null, is_active: true })).veterinarian_id;
 }
@@ -65,12 +72,12 @@ export function saveIntake(d, ids = {}) {
     writePhones('party.authorized_representative_phone', 'representative_id', rep.representative_id, r.phones || []);
   }
   // veterinarians
-  const primaryVet = resolveVet(d.primary_vet), referringVet = d.referring_same ? primaryVet : resolveVet(d.referring_vet);
-  const clinicId = (primaryVet && find('party.veterinarian', primaryVet) || {}).clinic_id || null;
+  const pv = resolveVetClinic(d.primary_vet), rv = d.referring_same ? pv : resolveVetClinic(d.referring_vet);
+  const primaryVet = pv.vetId, referringVet = rv.vetId, clinicId = pv.clinicId, referringClinic = rv.clinicId;
   const pet = writePatient(cid, d, ids.patientId, primaryVet, clinicId);
   // case
   const u = urgencyWindow(d.urg_date, d.urg_start, d.urg_end);
-  const cv = { client_id: cid, patient_id: pet.patient_id, service_address_id: svc ? svc.address_id : null, referring_clinic_id: clinicId, referring_veterinarian_id: referringVet, preferred_service_team_id: d.preferred_team || null,
+  const cv = { client_id: cid, patient_id: pet.patient_id, service_address_id: svc ? svc.address_id : null, referring_clinic_id: referringClinic, referring_veterinarian_id: referringVet, preferred_service_team_id: d.preferred_team || null,
     urgency_start: u.start, urgency_end: u.end, inquiry_source: d.inquiry_source || null, contact_channel: d.contact_channel || null, service_requested: d.service_requested || 'euthanasia', authorizer_name: d.authorizer_name || null, authorizer_relationship: d.authorizer_relationship || null };
   let cs;
   if (ids.caseId) cs = upd('casework.case_file', ids.caseId, cv);

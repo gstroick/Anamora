@@ -3,7 +3,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import fs from 'fs';
 const db = new PGlite({ extensions: { pgcrypto } });
-for (const f of ['01_schema.sql','02_integrity.sql','03_seed.sql','04_comments.sql']) await db.exec(fs.readFileSync(new URL(f, import.meta.url),'utf8'));
+for (const f of ['01_schema.sql','02_integrity.sql','03_seed.sql','04_comments.sql','05_reference_data.sql']) await db.exec(fs.readFileSync(new URL(f, import.meta.url),'utf8'));
 let pass=0, fail=0;
 const ok=(n,c)=>{ (c?pass++:fail++); console.log((c?'PASS ':'FAIL ')+n); };
 const throws=async(n,sql,frag)=>{ try{ await db.exec(sql); ok(n,false);}catch(e){ ok(n, !frag || e.message.includes(frag)); } };
@@ -110,4 +110,9 @@ await db.exec(`INSERT INTO inv.item(sku,name,category,unit,drug_product_id) SELE
 const di=(await one(`select item_id i from inv.item where sku='DRG-1'`)).i;
 await throws('drug lot requires expiry date', `INSERT INTO inv.lot(item_id,lot_number) VALUES ('${di}','D1')`, 'Expiration');
 await db.exec(`INSERT INTO inv.lot(item_id,lot_number,expiry_date) VALUES ('${di}','D1','2027-06-30')`);
+const nc=(await one(`select count(*)::int n, count(*) filter (where zip_code is not null)::int z, count(*) filter (where phone_e164 is not null)::int p from party.referring_clinic`));
+ok('referring clinic table loaded with Twin Cities clinics', nc.n >= 80 && nc.z >= 75 && nc.p >= 40);
+await throws('clinic zip code must be five digits', `INSERT INTO party.referring_clinic(name,zip_code) VALUES ('Bad zip','5512')`);
+const nb=(await one(`select count(*) filter (where species_code='canine')::int c, count(*) filter (where species_code='feline')::int f from ref.breed`));
+ok('supplied breed tables loaded (293 AKC breeds, 30 feline breeds, plus Unknown and common additions)', nb.c >= 294 && nb.f >= 31);
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

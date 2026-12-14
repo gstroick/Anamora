@@ -84,7 +84,7 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `party.crematory_partner` | Crematory partner with license reference and integration mode. | 7 |
 | `party.patient` | Pet (patient) record: species, breed, weight, mobility and behavior notes, microchip and regular clinic. | 19 |
 | `party.patient_breed` | Breed of a pet: a primary breed and an optional second breed; Unknown is the default. | 3 |
-| `party.referring_clinic` | Referring veterinary clinic with contact and relationship notes. | 8 |
+| `party.referring_clinic` | Referring veterinary clinic with contact and relationship notes. | 14 |
 | `party.supplier` | Supplier, including whether it is DEA registered, with accounting vendor id. | 7 |
 | `party.veterinarian` | Referral veterinarian directory entry (name, clinic, contact), selectable at intake or added by the care coordinator. | 10 |
 | `platform.audit_log` | Append-only, hash-chained audit trail of actions with before and after data. | 11 |
@@ -97,7 +97,7 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `platform.stripe_webhook_event` | Stripe webhook event id, used to process each event once. | 4 |
 | `platform.sync_conflict` | Offline sync conflict with both versions kept until a person resolves it. | 8 |
 | `ref.appointment_type` | List of schedulable services (Euthanasia, Aftercare Delivery). | 4 |
-| `ref.breed` | Breed list per species, including Unknown; loaded from provided tables. | 5 |
+| `ref.breed` | Breed list per species, including Unknown; loaded from provided tables. | 9 |
 | `ref.jurisdiction` | Tree of jurisdictions (country, state, metro, county) via parent id. | 6 |
 | `ref.policy` | Dated, approved policy rule per jurisdiction (value as JSON with citation). | 10 |
 | `ref.service_area_zip` | ZIP codes within a service region, with county. | 3 |
@@ -1871,7 +1871,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Referring veterinary clinic with contact and relationship notes.
 
-- **Primary key:** `clinic_id`  ·  **Columns:** 8
+- **Primary key:** `clinic_id`  ·  **Columns:** 14
 - **References:** none outside itself
 - **Referenced by:** `casework.case_file`, `casework.records_request`, `comms.message`, `comms.survey`, `custody.clinic_notification`, `party.clinic_contact`, `party.patient`, `party.veterinarian`
 <!-- TABLE-ENTRY:END -->
@@ -1882,9 +1882,15 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | name | text | no |  |
 | phone_e164 | text | yes |  |
 | email | text | yes |  |
-| address_text | text | yes |  |
+| street_address | text | yes |  |
+| suite | text | yes |  |
+| city | text | yes |  |
+| state | character | no |  |
+| zip_code | text | yes |  |
+| website | text | yes |  |
 | fax_or_portal | text | yes |  |
 | relationship_notes | text | yes |  |
+| source_note | text | yes |  |
 | is_active | boolean | no |  |
 
 ### party.supplier
@@ -2149,7 +2155,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Breed list per species, including Unknown; loaded from provided tables.
 
-- **Primary key:** `breed_id`  ·  **Columns:** 5
+- **Primary key:** `breed_id`  ·  **Columns:** 9
 - **References:** `ref.species`
 - **Referenced by:** `party.patient_breed`
 <!-- TABLE-ENTRY:END -->
@@ -2160,6 +2166,10 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | species_code | text | no | FK to ref.species |
 | name | text | no |  |
 | is_unknown | boolean | no |  |
+| size_band | text | yes |  |
+| adult_weight_min_kg | numeric | yes |  |
+| adult_weight_max_kg | numeric | yes |  |
+| source_note | text | yes |  |
 | is_active | boolean | no |  |
 
 ### ref.jurisdiction

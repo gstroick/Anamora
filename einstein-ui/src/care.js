@@ -43,7 +43,7 @@ function profile(c) {
       h('h4', {}, 'Request'), kv('Urgency', D.urgency || 'Not set'), kv('Reason for call', D.reason || 'Not recorded'), kv('Preferred team', D.preferredTeam || 'No preference'),
       h('h4', {}, 'Appointments'), appts.length ? appts.map((a) => kv(`${a.team} · ${a.typeText}`, `${new Date(a.window_start).toLocaleDateString([], { month: 'short', day: 'numeric' })} ${a.start} to ${a.end}`)) : empty('Not scheduled yet. Use the Schedule screen.'))),
     card('Pet', h('div', {}, kv('Name', p.name), kv('Species', p.species), kv('Sex', p.sex), kv('Breed', p.breed), kv('Weight', `${p.weight}${p.weight_basis ? ` (${p.weight_basis})` : ''}`), kv('Age', p.age), kv('Microchip', p.microchip_no || 'None'), kv('Coat', p.coat_description || 'Not recorded'), kv('Behavior', p.behavior_history || 'Not recorded'), kv('Mobility', p.mobility_notes || 'Not recorded'))),
-    card('Veterinarians', h('div', {}, kv('Primary veterinarian', v(D.primaryVet)), kv('Referring veterinarian', D.referringVet ? (D.case.referring_veterinarian_id === p.primary_veterinarian_id ? 'Same as primary' : v(D.referringVet)) : 'None'))));
+    card('Veterinarians', h('div', {}, kv('Primary veterinarian', v(D.primaryVet)), kv('Referring veterinarian', D.referringVet ? (D.referringSame ? 'Same as primary' : v(D.referringVet)) : 'None'))));
 }
 
 export function detail(ctx) {

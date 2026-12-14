@@ -13,7 +13,13 @@ export function prefsOf(clientId) {
   const on = (ch) => (ch === 'email' ? EMAIL_TOPICS : SMS_TOPICS).filter(([k]) => where('party.client_comm_pref', { client_id: clientId, channel: ch, topic: k })[0]?.opted_in).map(([, l]) => l);
   return { email: on('email'), sms: on('sms') };
 }
-export const vetText = (id) => { const v = id && find('party.veterinarian', id); if (!v) return null; const c = v.clinic_id && find('party.referring_clinic', v.clinic_id); return { ...v, name: `Dr. ${v.first_name} ${v.last_name}`, clinic: c ? c.name : '', clinicPhone: c ? formatPhone(c.phone_e164) : '', phone: formatPhone(v.phone_e164) }; };
+const clinicLine = (c) => [c.street_address, c.suite, [c.city, c.state].filter(Boolean).join(', ') + (c.zip_code ? ' ' + c.zip_code : '')].filter((x) => x && x.trim()).join(', ');
+export const vetText = (id, clinicId) => {
+  const v = id && find('party.veterinarian', id); const c = (v && v.clinic_id && find('party.referring_clinic', v.clinic_id)) || (clinicId && find('party.referring_clinic', clinicId)) || null;
+  if (!v && !c) return null;
+  if (!v) return { name: c.name, clinic: clinicLine(c), clinicPhone: formatPhone(c.phone_e164), phone: formatPhone(c.phone_e164), clinicOnly: true };
+  return { ...v, name: `Dr. ${v.first_name} ${v.last_name}`, clinic: c ? c.name : '', clinicPhone: c ? formatPhone(c.phone_e164) : '', phone: formatPhone(v.phone_e164) || (c ? formatPhone(c.phone_e164) : '') };
+};
 export function breedsOf(patientId) {
   return where('party.patient_breed', { patient_id: patientId }).sort((a, b) => Number(b.is_primary) - Number(a.is_primary)).map((b) => (find('ref.breed', b.breed_id) || {}).name).filter(Boolean);
 }
@@ -29,7 +35,7 @@ export function caseDetails(caseId) {
   const client = find('party.client', c.client_id), team = c.preferred_service_team_id && find('sched.service_team', c.preferred_service_team_id);
   const home = one('party.address', { client_id: c.client_id, purpose: 'home' }), svc = addr(c.service_address_id) || (home && addr(home.address_id));
   return { case: c, client, phones: phonesOf(c.client_id), primary: primaryPhone(c.client_id), home: home && addr(home.address_id), service: svc, serviceSameAsHome: !!(home && c.service_address_id === home.address_id), reps: repsOf(c.client_id), prefs: prefsOf(c.client_id),
-    pet: petOf(c.patient_id), primaryVet: vetText(find('party.patient', c.patient_id)?.primary_veterinarian_id), referringVet: vetText(c.referring_veterinarian_id), preferredTeam: team ? team.name : '',
+    pet: petOf(c.patient_id), primaryVet: vetText(find('party.patient', c.patient_id)?.primary_veterinarian_id, find('party.patient', c.patient_id)?.regular_clinic_id), referringVet: vetText(c.referring_veterinarian_id, c.referring_clinic_id), referringSame: (c.referring_veterinarian_id || null) === (find('party.patient', c.patient_id)?.primary_veterinarian_id || null) && (c.referring_clinic_id || null) === (find('party.patient', c.patient_id)?.regular_clinic_id || null), preferredTeam: team ? team.name : '',
     urgency: urgencyLabel(c.urgency_start, c.urgency_end), bucket: urgencyBucket(c.urgency_start), reason: (one('casework.intake_data_point', { case_id: caseId, point_code: 'reason_for_call' }) || {}).value_text || '' };
 }
 export const teamName = (id) => (id && find('sched.service_team', id) ? find('sched.service_team', id).name : 'Unassigned');

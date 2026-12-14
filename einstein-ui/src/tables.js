@@ -39,6 +39,7 @@ const full = (r) => `${r.first_name} ${r.last_name}`;
 const LABELS = {
   'party.client': (r) => r.display_name, 'party.patient': (r) => r.name, 'hr.employee': full,
   'party.veterinarian': (r) => `Dr. ${full(r)}${r.clinic_id && find('party.referring_clinic', r.clinic_id) ? ' · ' + find('party.referring_clinic', r.clinic_id).name : ''}`,
+  'party.referring_clinic': (r) => `${r.name}${r.city ? ' · ' + r.city : ''}`,
   'party.authorized_representative': full, 'casework.case_file': (r) => `${r.case_number}${r.client_id && find('party.client', r.client_id) ? ' · ' + find('party.client', r.client_id).display_name : ''}`,
   'party.address': (r) => [r.line1, r.line2_apt_suite, r.city].filter(Boolean).join(', '),
   'sched.team': (r) => `${r.service_date} ${r.service_team_id && find('sched.service_team', r.service_team_id) ? find('sched.service_team', r.service_team_id).name : ''}`.trim(),

@@ -33,7 +33,7 @@ function briefing(c, who) {
     ...D.reps.map((r) => kv(`${r.roleText}: ${r.name}`, r.phones.map((x) => `${x.text} ${x.labelText}`).join(', ') || r.email || 'No contact')),
     kv('Service address', D.service ? D.service.text : 'Not recorded'), n.access_obstacles ? kv('Access', n.access_obstacles) : null, n.pet_location_notes ? kv('Pet location', n.pet_location_notes) : null, n.safety_notes ? kv('Safety', n.safety_notes) : null,
     kv('Pet', `${p.species}, ${p.sex}, ${p.breed}`), kv('Weight', `${p.weight}${p.weight_basis ? ` (${p.weight_basis})` : ''}`), kv('Age', p.age)];
-  if (who === 'vet') rows.push(kv('Coat', p.coat_description || 'Not recorded'), kv('Behavior', p.behavior_history || 'Not recorded'), kv('Mobility', p.mobility_notes || 'Not recorded'), kv('Microchip', p.microchip_no || 'None'), kv('Primary veterinarian', vt(D.primaryVet)), kv('Referring veterinarian', D.referringVet ? (D.case.referring_veterinarian_id === p.primary_veterinarian_id ? 'Same as primary' : vt(D.referringVet)) : 'None'), kv('Reason for call', D.reason || 'Not recorded'));
+  if (who === 'vet') rows.push(kv('Coat', p.coat_description || 'Not recorded'), kv('Behavior', p.behavior_history || 'Not recorded'), kv('Mobility', p.mobility_notes || 'Not recorded'), kv('Microchip', p.microchip_no || 'None'), kv('Primary veterinarian', vt(D.primaryVet)), kv('Referring veterinarian', D.referringVet ? (D.referringSame ? 'Same as primary' : vt(D.referringVet)) : 'None'), kv('Reason for call', D.reason || 'Not recorded'));
   return h('div', {}, rows);
 }
 const emp = () => [['', 'Select a person'], ...TB.options('hr.employee')];

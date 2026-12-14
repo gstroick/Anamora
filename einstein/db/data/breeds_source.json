@@ -1,0 +1,2618 @@
+[
+{
+"species_code": "canine",
+"name": "Leonberger",
+"size_band": "Extra Large",
+"min_kg": 40.8,
+"max_kg": 77.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Doberman Pinscher",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Kuvasz",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 52.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Mastiff",
+"size_band": "Extra Large",
+"min_kg": 54.4,
+"max_kg": 104.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Irish Wolfhound",
+"size_band": "Extra Large",
+"min_kg": 47.6,
+"max_kg": 54.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Saint Bernard",
+"size_band": "Extra Large",
+"min_kg": 54.4,
+"max_kg": 81.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Spanish Mastiff",
+"size_band": "Extra Large",
+"min_kg": 63.5,
+"max_kg": 90.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Akita",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 59.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Great Dane",
+"size_band": "Extra Large",
+"min_kg": 49.9,
+"max_kg": 79.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Shepherd Dog",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 40.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pyrenean Mastiff",
+"size_band": "Extra Large",
+"min_kg": 54.4,
+"max_kg": 86.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Golden Retriever",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Labrador Retriever",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Alaskan Malamute",
+"size_band": "Large",
+"min_kg": 34.0,
+"max_kg": 38.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bernese Mountain Dog",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 52.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Anatolian Shepherd Dog",
+"size_band": "Extra Large",
+"min_kg": 36.3,
+"max_kg": 68.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Caucasian Shepherd Dog",
+"size_band": "Extra Large",
+"min_kg": 44.9,
+"max_kg": 77.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Central Asian Shepherd Dog",
+"size_band": "Extra Large",
+"min_kg": 39.9,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Great Pyrenees",
+"size_band": "Large",
+"min_kg": 38.6,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Scottish Deerhound",
+"size_band": "Extra Large",
+"min_kg": 34.0,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Weimaraner",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 40.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Komondor",
+"size_band": "Large",
+"min_kg": 36.3,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Neapolitan Mastiff",
+"size_band": "Extra Large",
+"min_kg": 49.9,
+"max_kg": 68.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Black Russian Terrier",
+"size_band": "Extra Large",
+"min_kg": 36.3,
+"max_kg": 59.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Broholmer",
+"size_band": "Extra Large",
+"min_kg": 40.8,
+"max_kg": 68.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Calupoh",
+"size_band": "Large",
+"min_kg": 31.8,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Tibetan Mastiff",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 68.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Rafeiro do Alentejo",
+"size_band": "Extra Large",
+"min_kg": 34.9,
+"max_kg": 59.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Romanian Mioritic Shepherd Dog",
+"size_band": "Extra Large",
+"min_kg": 45.4,
+"max_kg": 59.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Newfoundland",
+"size_band": "Extra Large",
+"min_kg": 45.4,
+"max_kg": 68.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Afghan Hound",
+"size_band": "Medium",
+"min_kg": 22.7,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Australian Shepherd",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bloodhound",
+"size_band": "Extra Large",
+"min_kg": 36.3,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Estrela Mountain Dog",
+"size_band": "Extra Large",
+"min_kg": 34.9,
+"max_kg": 59.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Greater Swiss Mountain Dog",
+"size_band": "Extra Large",
+"min_kg": 38.6,
+"max_kg": 63.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Romanian Carpathian Shepherd",
+"size_band": "Large",
+"min_kg": 31.8,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Boxer",
+"size_band": "Large",
+"min_kg": 6.8,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Canadian Eskimo Dog",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 39.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Czechoslovakian Vlciak",
+"size_band": "Medium",
+"min_kg": 20.0,
+"max_kg": 25.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Irish Setter",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Otterhound",
+"size_band": "Extra Large",
+"min_kg": 36.3,
+"max_kg": 52.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pointer",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Portuguese Podengo",
+"size_band": "Medium",
+"min_kg": 20.0,
+"max_kg": 20.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Tosa",
+"size_band": "Extra Large",
+"min_kg": 45.4,
+"max_kg": 90.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Siberian Husky",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Giant Schnauzer",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 43.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Hovawart",
+"size_band": "Large",
+"min_kg": 29.5,
+"max_kg": 40.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Ibizan Hound",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Japanese Akitainu",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Slovensky Cuvac",
+"size_band": "Large",
+"min_kg": 30.8,
+"max_kg": 44.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Spinone Italiano",
+"size_band": "Medium",
+"min_kg": 14.1,
+"max_kg": 22.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Tornjak",
+"size_band": "Extra Large",
+"min_kg": 28.1,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Airedale Terrier",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Beauceron",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Black and Tan Coonhound",
+"size_band": "Extra Large",
+"min_kg": 29.5,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bluetick Coonhound",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Border Collie",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bouvier des Flandres",
+"size_band": "Extra Large",
+"min_kg": 31.8,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cane Corso",
+"size_band": "Extra Large",
+"min_kg": 38.6,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Boerboel",
+"size_band": "Extra Large",
+"min_kg": 68.0,
+"max_kg": 90.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bracco Italiano",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 40.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Briard",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bullmastiff",
+"size_band": "Extra Large",
+"min_kg": 45.4,
+"max_kg": 59.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Curly-Coated Retriever",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 43.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dogo Argentino",
+"size_band": "Large",
+"min_kg": 36.3,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dogue de Bordeaux",
+"size_band": "Extra Large",
+"min_kg": 44.9,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "English Foxhound",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Gordon Setter",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Greyhound",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Redbone Coonhound",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Rhodesian Ridgeback",
+"size_band": "Large",
+"min_kg": 31.8,
+"max_kg": 38.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Rottweiler",
+"size_band": "Extra Large",
+"min_kg": 36.3,
+"max_kg": 61.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Slovakian Wirehaired Pointer",
+"size_band": "Medium",
+"min_kg": 22.7,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Treeing Walker Coonhound",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Leopard Hound",
+"size_band": "Large",
+"min_kg": 15.9,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Catahoula Leopard Dog",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 43.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Chesapeake Bay Retriever",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Chinook",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 40.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Collie",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "English Setter",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Longhaired Pointer",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Wirehaired Pointer",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Irish Red and White Setter",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Mountain Cur",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Perro de Presa Canario",
+"size_band": "Extra Large",
+"min_kg": 38.1,
+"max_kg": 49.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pudelpointer",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Transylvanian Hound",
+"size_band": "Medium",
+"min_kg": 24.9,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Peruvian Inca Orchid",
+"size_band": "Small",
+"min_kg": 3.9,
+"max_kg": 3.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American English Coonhound",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Belgian Laekenois",
+"size_band": "Medium",
+"min_kg": 24.9,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Belgian Malinois",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 36.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Belgian Sheepdog",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Belgian Tervuren",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Berger Picard",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Sloughi",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Large Munsterlander",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Saluki",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Drentsche Patrijshond",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 33.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Shorthaired Pointer",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pharaoh Hound",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Plott",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Wirehaired Vizsla",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Bulldog",
+"size_band": "Large",
+"min_kg": 34.0,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Foxhound",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Staffordshire Terrier",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bouvier des Ardennes",
+"size_band": "Large",
+"min_kg": 22.0,
+"max_kg": 35.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Braque Saint-Germain",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 26.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dutch Shepherd",
+"size_band": "Large",
+"min_kg": 19.1,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Flat-Coated Retriever",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Barbet",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bergamasco Sheepdog",
+"size_band": "Large",
+"min_kg": 25.9,
+"max_kg": 38.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Blue Picardy Spaniel",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Canaan Dog",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Clumber Spaniel",
+"size_band": "Large",
+"min_kg": 24.9,
+"max_kg": 38.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dalmatian",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "French Spaniel",
+"size_band": "Medium",
+"min_kg": 22.7,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Irish Water Spaniel",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 30.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Old English Sheepdog",
+"size_band": "Large",
+"min_kg": 27.2,
+"max_kg": 45.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Poodle (All Varities)",
+"size_band": "Small",
+"min_kg": 1.8,
+"max_kg": 2.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Poodle (Standard)",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Thai Ridgeback",
+"size_band": "Large",
+"min_kg": 15.9,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Treeing Tennessee Brindle",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Vizsla",
+"size_band": "Medium",
+"min_kg": 20.0,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Wirehaired Pointing Griffon",
+"size_band": "Large",
+"min_kg": 15.9,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Eurasier",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Hamiltonstovare",
+"size_band": "Large",
+"min_kg": 18.1,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Karelian Bear Dog",
+"size_band": "Medium",
+"min_kg": 20.0,
+"max_kg": 22.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Samoyed",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Wetterhoun",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 34.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Borzoi",
+"size_band": "Extra Large",
+"min_kg": 27.2,
+"max_kg": 47.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bull Terrier",
+"size_band": "Large",
+"min_kg": 22.7,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Braque Francais Pyrenean",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pont-Audemer Spaniel",
+"size_band": "Medium",
+"min_kg": 15.0,
+"max_kg": 21.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Porcelaine",
+"size_band": "Medium",
+"min_kg": 24.9,
+"max_kg": 28.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Portuguese Water Dog",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Segugio Italiano",
+"size_band": "Medium",
+"min_kg": 17.7,
+"max_kg": 28.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Xoloitzcuintli",
+"size_band": "Medium",
+"min_kg": 4.5,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Yakutian Laika",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Portuguese Pointer",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 26.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Small Munsterlander",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Appenzeller Sennenhund",
+"size_band": "Large",
+"min_kg": 21.8,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Barbado da Terceira",
+"size_band": "Medium",
+"min_kg": 20.9,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Basset Hound",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bohemian Shepherd",
+"size_band": "Medium",
+"min_kg": 16.8,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Braque du Bourbonnais",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 24.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Thai Bangkaew",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 19.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Whippet",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bearded Collie",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bulldog",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Hanoverian Scenthound",
+"size_band": "Large",
+"min_kg": 35.8,
+"max_kg": 44.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Hokkaido",
+"size_band": "Large",
+"min_kg": 20.0,
+"max_kg": 29.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Kai Ken",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Kishu Ken",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Lapponian Herder",
+"size_band": "Large",
+"min_kg": 31.8,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Portuguese Sheepdog",
+"size_band": "Medium",
+"min_kg": 17.0,
+"max_kg": 26.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Shikoku",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Taiwan Dog",
+"size_band": "Medium",
+"min_kg": 11.8,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Deutscher Wachtelhund",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "English Springer Spaniel",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Entlebucher Mountain Dog",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 29.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Finnish Lapphund",
+"size_band": "Medium",
+"min_kg": 15.0,
+"max_kg": 24.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Harrier",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Korean Jindo Dog",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norwegian Elkhound",
+"size_band": "Medium",
+"min_kg": 21.8,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Nova Scotia Duck Tolling Retriever",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pyrenean Shepherd",
+"size_band": "Medium",
+"min_kg": 6.8,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Stabyhoun",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Azawakh",
+"size_band": "Medium",
+"min_kg": 15.0,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bavarian Mountain Scent Hound",
+"size_band": "Large",
+"min_kg": 16.8,
+"max_kg": 29.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Brittany",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Australian Cattle Dog",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Australian Kelpie",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Australian Stumpy Tail Cattle Dog",
+"size_band": "Medium",
+"min_kg": 14.5,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Beagle",
+"size_band": "Small",
+"min_kg": 5.9,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb; minimum and maximum were reversed in the source and have been swapped"
+},
+{
+"species_code": "canine",
+"name": "Chinese Shar-Pei",
+"size_band": "Medium",
+"min_kg": 20.4,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Chow Chow",
+"size_band": "Large",
+"min_kg": 20.4,
+"max_kg": 31.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Croatian Sheepdog",
+"size_band": "Medium",
+"min_kg": 13.2,
+"max_kg": 20.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dachshund",
+"size_band": "Medium",
+"min_kg": 5.0,
+"max_kg": 14.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Finnish Spitz",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 15.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Pinscher",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Polish Lowland Sheepdog",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Schapendoes",
+"size_band": "Medium",
+"min_kg": 11.8,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Swedish Lapphund",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Working Kelpie",
+"size_band": "Medium",
+"min_kg": 12.7,
+"max_kg": 27.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Spanish Water Dog",
+"size_band": "Medium",
+"min_kg": 14.1,
+"max_kg": 22.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Carolina Dog",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cirneco dell'Etna",
+"size_band": "Medium",
+"min_kg": 8.6,
+"max_kg": 12.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "German Spitz",
+"size_band": "Medium",
+"min_kg": 10.9,
+"max_kg": 11.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Kerry Blue Terrier",
+"size_band": "Medium",
+"min_kg": 15.0,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Slovensky Kopov",
+"size_band": "Medium",
+"min_kg": 15.0,
+"max_kg": 20.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Standard Schnauzer",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Eskimo Dog",
+"size_band": "Medium",
+"min_kg": 2.7,
+"max_kg": 15.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Boston Terrier",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Field Spaniel",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 22.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Irish Terrier",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 12.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Lagotto Romagnolo",
+"size_band": "Medium",
+"min_kg": 10.9,
+"max_kg": 15.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Soft Coated Wheaten Terrier",
+"size_band": "Medium",
+"min_kg": 13.6,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Welsh Springer Spaniel",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 24.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Icelandic Sheepdog",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Mudi",
+"size_band": "Medium",
+"min_kg": 8.2,
+"max_kg": 13.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norrbottenspets",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norwegian Buhund",
+"size_band": "Medium",
+"min_kg": 11.8,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pumi",
+"size_band": "Medium",
+"min_kg": 10.0,
+"max_kg": 13.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Grand Basset Griffon Vend\u00e9en",
+"size_band": "Medium",
+"min_kg": 18.1,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Boykin Spaniel",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Keeshond",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Kromfohrlander",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 15.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Miniature American Shepherd",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Puli",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 15.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Rat Terrier",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Water Spaniel",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Basset Fauve de Bretagne",
+"size_band": "Medium",
+"min_kg": 10.4,
+"max_kg": 17.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Staffordshire Bull Terrier",
+"size_band": "Medium",
+"min_kg": 10.9,
+"max_kg": 17.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "French Bulldog",
+"size_band": "Medium",
+"min_kg": 12.7,
+"max_kg": 12.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "English Cocker Spaniel",
+"size_band": "Medium",
+"min_kg": 11.8,
+"max_kg": 15.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Manchester Terrier (Standard)",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 10.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Tibetan Terrier",
+"size_band": "Medium",
+"min_kg": 8.2,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Alaskan Klee Kai",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Basenji",
+"size_band": "Small",
+"min_kg": 10.0,
+"max_kg": 10.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bedlington Terrier",
+"size_band": "Small",
+"min_kg": 7.7,
+"max_kg": 10.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Sussex Spaniel",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Shiba Inu",
+"size_band": "Small",
+"min_kg": 7.7,
+"max_kg": 10.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "American Hairless Terrier",
+"size_band": "Medium",
+"min_kg": 5.4,
+"max_kg": 12.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Brazilian Terrier",
+"size_band": "Small",
+"min_kg": 10.0,
+"max_kg": 10.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Jagdterrier",
+"size_band": "Small",
+"min_kg": 7.7,
+"max_kg": 10.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Nederlandse Kooikerhondje",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Petit Basset Griffon Vend\u00e9en",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Shetland Sheepdog",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cocker Spaniel",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Lakeland Terrier",
+"size_band": "Small",
+"min_kg": 7.7,
+"max_kg": 7.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Smooth Fox Terrier",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Welsh Terrier",
+"size_band": "Small",
+"min_kg": 9.1,
+"max_kg": 9.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Wire Fox Terrier",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Glen of Imaal Terrier",
+"size_band": "Medium",
+"min_kg": 14.5,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Skye Terrier",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 20.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Danish-Swedish Farmdog",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 9.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Drever",
+"size_band": "Medium",
+"min_kg": 15.9,
+"max_kg": 18.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Italian Greyhound",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 6.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norwegian Lundehund",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Parson Russell Terrier",
+"size_band": "Small",
+"min_kg": 5.9,
+"max_kg": 7.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Poodle (Miniature)",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Teddy Roosevelt Terrier",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cesky Terrier",
+"size_band": "Small",
+"min_kg": 6.4,
+"max_kg": 10.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Dandie Dinmont Terrier",
+"size_band": "Small",
+"min_kg": 8.2,
+"max_kg": 10.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Miniature Bull Terrier",
+"size_band": "Medium",
+"min_kg": 8.2,
+"max_kg": 12.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pembroke Welsh Corgi",
+"size_band": "Medium",
+"min_kg": 12.7,
+"max_kg": 13.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pug",
+"size_band": "Small",
+"min_kg": 6.4,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cardigan Welsh Corgi",
+"size_band": "Medium",
+"min_kg": 11.3,
+"max_kg": 17.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Japanese Spitz",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 11.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Miniature Schnauzer",
+"size_band": "Small",
+"min_kg": 5.0,
+"max_kg": 9.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Swedish Vallhund",
+"size_band": "Medium",
+"min_kg": 9.1,
+"max_kg": 15.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Japanese Terrier",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 5.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cavalier King Charles Spaniel",
+"size_band": "Small",
+"min_kg": 5.9,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Chinese Crested",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 5.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "L\u00f6wchen",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Schipperke",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 7.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Cairn Terrier",
+"size_band": "Small",
+"min_kg": 5.9,
+"max_kg": 6.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Miniature Pinscher",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Lancashire Heeler",
+"size_band": "Small",
+"min_kg": 4.1,
+"max_kg": 7.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Affenpinscher",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bolognese",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Chihuahua",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 2.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Manchester Terrier (Toy)",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 5.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Portuguese Podengo Pequeno",
+"size_band": "Small",
+"min_kg": 4.1,
+"max_kg": 5.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Russell Terrier",
+"size_band": "Small",
+"min_kg": 4.1,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Sealyham Terrier",
+"size_band": "Small",
+"min_kg": 10.4,
+"max_kg": 10.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Volpino Italiano",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 7.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Lhasa Apso",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Bichon Frise",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 8.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Havanese",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 5.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Toy Fox Terrier",
+"size_band": "Small",
+"min_kg": 1.8,
+"max_kg": 4.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Australian Terrier",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 9.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Shih Tzu",
+"size_band": "Small",
+"min_kg": 4.1,
+"max_kg": 7.3,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Biewer Terrier",
+"size_band": "Small",
+"min_kg": 1.8,
+"max_kg": 3.6,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Border Terrier",
+"size_band": "Small",
+"min_kg": 5.2,
+"max_kg": 7.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Coton de Tulear",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Japanese Chin",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 5.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Papillon",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Russian Toy",
+"size_band": "Small",
+"min_kg": 2.9,
+"max_kg": 2.9,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "West Highland White Terrier",
+"size_band": "Small",
+"min_kg": 6.8,
+"max_kg": 9.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pekingese",
+"size_band": "Small",
+"min_kg": 6.4,
+"max_kg": 6.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Scottish Terrier",
+"size_band": "Small",
+"min_kg": 8.2,
+"max_kg": 10.0,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Tibetan Spaniel",
+"size_band": "Small",
+"min_kg": 4.1,
+"max_kg": 6.8,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Brussels Griffon",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "English Toy Spaniel",
+"size_band": "Small",
+"min_kg": 3.6,
+"max_kg": 6.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norfolk Terrier",
+"size_band": "Small",
+"min_kg": 5.0,
+"max_kg": 5.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Norwich Terrier",
+"size_band": "Small",
+"min_kg": 5.4,
+"max_kg": 5.4,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Poodle (Toy)",
+"size_band": "Small",
+"min_kg": 1.8,
+"max_kg": 2.7,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Russian Tsvetnaya Bolonka",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 4.1,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Silky Terrier",
+"size_band": "Small",
+"min_kg": 4.5,
+"max_kg": 4.5,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Maltese",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 3.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Yorkshire Terrier",
+"size_band": "Small",
+"min_kg": 3.2,
+"max_kg": 3.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "canine",
+"name": "Pomeranian",
+"size_band": "Small",
+"min_kg": 1.4,
+"max_kg": 3.2,
+"source_note": "AKC_Full_Breed_Size_Database.xlsx supplied by Anamora; weights converted from lb"
+},
+{
+"species_code": "feline",
+"name": "Singapura",
+"size_band": "Small",
+"min_kg": 1.8,
+"max_kg": 3.6,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Toybob",
+"size_band": "Small",
+"min_kg": 1.4,
+"max_kg": 3.2,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Munchkin",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Devon Rex",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Cornish Rex",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 4.5,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "American Curl",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.5,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Japanese Bobtail",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.5,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Korat",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 4.5,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Siamese",
+"size_band": "Small",
+"min_kg": 2.7,
+"max_kg": 4.5,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Balinese",
+"size_band": "Small",
+"min_kg": 2.3,
+"max_kg": 4.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Oriental Shorthair",
+"size_band": "Medium",
+"min_kg": 2.3,
+"max_kg": 5.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Bengal",
+"size_band": "Medium to large",
+"min_kg": 2.7,
+"max_kg": 6.8,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "British Shorthair",
+"size_band": "Medium to large",
+"min_kg": 3.6,
+"max_kg": 8.2,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "American Shorthair",
+"size_band": "Medium",
+"min_kg": 3.6,
+"max_kg": 6.8,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Russian Blue",
+"size_band": "Medium",
+"min_kg": 3.2,
+"max_kg": 5.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Burmese",
+"size_band": "Medium",
+"min_kg": 2.7,
+"max_kg": 5.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Persian",
+"size_band": "Medium",
+"min_kg": 3.2,
+"max_kg": 5.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Scottish Fold",
+"size_band": "Medium",
+"min_kg": 2.7,
+"max_kg": 5.9,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Manx",
+"size_band": "Medium",
+"min_kg": 3.6,
+"max_kg": 5.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Birman",
+"size_band": "Medium to large",
+"min_kg": 3.6,
+"max_kg": 6.4,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Maine Coon",
+"size_band": "Large",
+"min_kg": 4.5,
+"max_kg": 11.3,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Savannah",
+"size_band": "Large",
+"min_kg": 5.4,
+"max_kg": 11.3,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Norwegian Forest Cat",
+"size_band": "Large",
+"min_kg": 3.6,
+"max_kg": 8.2,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Ragdoll",
+"size_band": "Large",
+"min_kg": 4.5,
+"max_kg": 9.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Siberian",
+"size_band": "Large",
+"min_kg": 4.5,
+"max_kg": 9.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Turkish Van",
+"size_band": "Large",
+"min_kg": 4.1,
+"max_kg": 9.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Ragamuffin",
+"size_band": "Large",
+"min_kg": 4.5,
+"max_kg": 9.1,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Chausie",
+"size_band": "Large",
+"min_kg": 5.4,
+"max_kg": 11.3,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "Pixiebob",
+"size_band": "Large",
+"min_kg": 3.6,
+"max_kg": 7.7,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "feline",
+"name": "American Bobtail",
+"size_band": "Large, borderline",
+"min_kg": 3.2,
+"max_kg": 7.3,
+"source_note": "Feline-Breeds.docx supplied by Anamora"
+},
+{
+"species_code": "canine",
+"name": "Mixed breed",
+"size_band": "",
+"min_kg": "",
+"max_kg": "",
+"source_note": "Added by Anamora Einstein: common mixed or domestic category not in the supplied tables"
+},
+{
+"species_code": "feline",
+"name": "Domestic Shorthair",
+"size_band": "",
+"min_kg": "",
+"max_kg": "",
+"source_note": "Added by Anamora Einstein: common mixed or domestic category not in the supplied tables"
+},
+{
+"species_code": "feline",
+"name": "Domestic Mediumhair",
+"size_band": "",
+"min_kg": "",
+"max_kg": "",
+"source_note": "Added by Anamora Einstein: common mixed or domestic category not in the supplied tables"
+},
+{
+"species_code": "feline",
+"name": "Domestic Longhair",
+"size_band": "",
+"min_kg": "",
+"max_kg": "",
+"source_note": "Added by Anamora Einstein: common mixed or domestic category not in the supplied tables"
+}
+]

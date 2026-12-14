@@ -71,19 +71,35 @@ function repeater(saved) {
   return { el: host, get: () => blocks.map((b) => b.get()).filter((r) => r.first_name.trim() || r.last_name.trim() || r.phones.some((p) => String(p.number).trim())) };
 }
 
-function vetPicker(title, initialId, { allowSame } = {}) {
-  const opts = () => [['', 'Select a veterinarian'], ...TB.options('party.veterinarian')];
-  const sel = field({ label: title, name: 'vet_sel', options: opts(), value: initialId || '' });
-  const clin = () => [['', 'Select a clinic'], ...TB.options('party.referring_clinic')];
+function vetPicker(title, initialVetId, { initialClinicId } = {}) {
+  const iv = initialVetId && TB.find('party.veterinarian', initialVetId);
+  const startClinic = (iv && iv.clinic_id) || initialClinicId || '';
+  const clinicLabel = (c) => `${c.name}${c.city ? ' · ' + c.city : ''}${c.street_address ? ' · ' + c.street_address : ''}`;
+  const allClinics = () => TB.rows('party.referring_clinic').filter((c) => c.is_active !== false).sort((a, b) => a.name.localeCompare(b.name) || String(a.city).localeCompare(String(b.city)));
+  const vetOpts = (cid) => [['', cid ? 'Clinic only, no veterinarian named' : 'Select a veterinarian'], ...TB.rows('party.veterinarian').filter((v) => v.is_active !== false && (!cid || v.clinic_id === cid)).sort((a, b) => a.last_name.localeCompare(b.last_name)).map((v) => [v.veterinarian_id, `Dr. ${v.first_name} ${v.last_name}`])];
+  const find = field({ label: `${title}: find a clinic`, name: 'vet_find', hint: 'Type part of the clinic name, city or street to narrow the list' });
+  const clinicOpts = (q) => { const t = String(q || '').trim().toLowerCase(); return [['', 'Select a clinic'], ...allClinics().filter((c) => !t || clinicLabel(c).toLowerCase().includes(t) || c.clinic_id === startClinic).map((c) => [c.clinic_id, clinicLabel(c)]), ['__new', 'Clinic not listed, add a new clinic']]; };
+  let clinicSel = field({ label: `${title}: clinic`, name: 'vet_clinic', options: clinicOpts(''), value: startClinic, mic: false });
+  let vetSel = field({ label: title, name: 'vet_sel', options: vetOpts(startClinic), value: initialVetId || '', mic: false });
+  const nc = h('div', { class: 'newvet', hidden: true }, h('h4', {}, `New clinic for ${title.toLowerCase()}`), grid(field({ label: `${title} new clinic name`, name: 'nc_name' }), field({ label: `${title} new clinic city`, name: 'nc_city' }), field({ label: `${title} new clinic phone`, name: 'nc_phone', type: 'tel', inputmode: 'tel', mic: false })));
   const nf = h('div', { class: 'newvet', hidden: true }, h('h4', {}, `New ${title.toLowerCase()}`), grid(
     field({ label: `${title} new first name`, name: 'nv_first' }), field({ label: `${title} new last name`, name: 'nv_last' }), field({ label: `${title} new credentials`, name: 'nv_cred', value: 'DVM' }),
-    field({ label: `${title} new clinic`, name: 'nv_clinic', options: clin() }), field({ label: `${title} or new clinic name`, name: 'nv_clinic_new', hint: 'Use when the clinic is not in the list' }),
     field({ label: `${title} new phone`, name: 'nv_phone', type: 'tel', inputmode: 'tel', mic: false }), field({ label: `${title} new email`, name: 'nv_email', type: 'email', mic: false })));
+  const sel = (f) => f.querySelector('select');
+  const redrawClinics = () => { const cur = sel(clinicSel).value, n = field({ label: `${title}: clinic`, name: 'vet_clinic', options: clinicOpts(find.querySelector('input').value), value: cur, mic: false }); clinicSel.replaceWith(n); clinicSel = n; sel(n).addEventListener('change', onClinic); if (!sel(n).value && cur) sel(n).value = ''; };
+  const redrawVets = () => { const n = field({ label: title, name: 'vet_sel', options: vetOpts(sel(clinicSel).value === '__new' ? '' : sel(clinicSel).value), value: '', mic: false }); vetSel.replaceWith(n); vetSel = n; sel(n).addEventListener('change', onVet); };
+  const onClinic = () => { nc.hidden = sel(clinicSel).value !== '__new'; redrawVets(); };
+  const onVet = () => { const v = TB.find('party.veterinarian', sel(vetSel).value); if (v && v.clinic_id && sel(clinicSel).value !== v.clinic_id) { find.querySelector('input').value = ''; redrawClinics(); sel(clinicSel).value = v.clinic_id; } };
+  find.querySelector('input').addEventListener('input', redrawClinics);
+  sel(clinicSel).addEventListener('change', onClinic); sel(vetSel).addEventListener('change', onVet);
   const toggle = btn('Add a new veterinarian', () => { nf.hidden = !nf.hidden; toggle.textContent = nf.hidden ? 'Add a new veterinarian' : 'Cancel new veterinarian'; if (!nf.hidden) nf.querySelector('input').focus(); }, 'ghost');
-  const el = h('div', { class: 'vetpick' }, h('div', { class: 'ctl-row' }, sel, toggle), nf);
+  const host = h('div', { class: 'vetpick' }, find, clinicSel, h('div', { class: 'ctl-row' }, vetSel, toggle), nc, nf);
+  const el = host;
   return { el, get: () => {
-    if (!nf.hidden && (val(nf, 'nv_first') || val(nf, 'nv_last'))) { const cid = val(nf, 'nv_clinic'); return { first_name: val(nf, 'nv_first'), last_name: val(nf, 'nv_last'), credentials: val(nf, 'nv_cred'), clinic_id: cid || null, clinic_name: cid ? '' : val(nf, 'nv_clinic_new'), phone: val(nf, 'nv_phone'), email: val(nf, 'nv_email') }; }
-    const id = sel.querySelector('select').value; return id ? { id } : null; } };
+    const cv = sel(clinicSel).value, base = cv === '__new' ? { clinic_id: null, clinic_name: val(nc, 'nc_name'), clinic_city: val(nc, 'nc_city'), clinic_phone: val(nc, 'nc_phone') } : { clinic_id: cv || null };
+    if (!nf.hidden && (val(nf, 'nv_first') || val(nf, 'nv_last'))) return { ...base, first_name: val(nf, 'nv_first'), last_name: val(nf, 'nv_last'), credentials: val(nf, 'nv_cred'), phone: val(nf, 'nv_phone'), email: val(nf, 'nv_email') };
+    const id = sel(vetSel).value; if (id) return { id };
+    return base.clinic_id || base.clinic_name ? base : null; } };
 }
 
 /** The pet section. Also used alone by the schedule's "new patient" popup. */
@@ -133,10 +149,10 @@ export function intakeForm({ caseId, onSubmit, submitLabel = 'Create case' }) {
   if (D) for (const r of TB.where('party.client_comm_pref', { client_id: D.case.client_id })) prefs[r.channel][r.topic] = r.opted_in;
   const chk = (ch, k, l) => { const c = check(`${ch === 'email' ? 'Email' : 'Text message'}: ${l}`, !!prefs[ch][k], () => {}); c.querySelector('input').name = `pref_${ch}_${k}`; return c; };
   const reps = repeater(D ? D.reps : []);
-  const primary = vetPicker('Primary veterinarian', D && D.pet ? D.pet.primary_veterinarian_id : null);
-  const sameRef = check('The primary veterinarian also referred this client to Anamora', D ? !D.case.referring_veterinarian_id || D.case.referring_veterinarian_id === (D.pet || {}).primary_veterinarian_id : true, (on) => { refWrap.hidden = on; });
-  const referring = vetPicker('Referring veterinarian', D ? D.case.referring_veterinarian_id : null);
-  const refWrap = h('div', { hidden: D ? !D.case.referring_veterinarian_id || D.case.referring_veterinarian_id === (D.pet || {}).primary_veterinarian_id ? true : false : true }, referring.el);
+  const primary = vetPicker('Primary veterinarian', D && D.pet ? D.pet.primary_veterinarian_id : null, { initialClinicId: D && D.pet ? D.pet.regular_clinic_id : null });
+  const sameRef = check('The primary veterinarian also referred this client to Anamora', D ? !(D.case.referring_veterinarian_id || D.case.referring_clinic_id) || D.referringSame : true, (on) => { refWrap.hidden = on; });
+  const referring = vetPicker('Referring veterinarian', D ? D.case.referring_veterinarian_id : null, { initialClinicId: D ? D.case.referring_clinic_id : null });
+  const refWrap = h('div', { hidden: D ? !(D.case.referring_veterinarian_id || D.case.referring_clinic_id) || D.referringSame ? true : false : true }, referring.el);
   if (D) refWrap.hidden = sameRef.querySelector('input').checked;
   const petS = petSection(pet);
   const u = D && D.case.urgency_start ? { d: ymd(new Date(D.case.urgency_start)), s: new Date(D.case.urgency_start).toTimeString().slice(0, 5), e: new Date(D.case.urgency_end).toTimeString().slice(0, 5) } : { d: '', s: '', e: '' };
