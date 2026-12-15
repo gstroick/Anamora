@@ -153,15 +153,20 @@ export function petSection(p = {}, { team = true } = {}) {
     b1, b2, field({ label: 'Weight', name: 'weight', type: 'number', inputmode: 'decimal', step: '0.1', min: 0, value: weightVal, chars: 6 }), unit, h('div', { class: 'field wb' }, basis.el), ay,
     field({ label: 'Behavior history and mobility notes', name: 'behavior', rows: 2, value: behaviorVal, full: true, hint: 'Aggressive, Biting (last time and severity), or New people anxiety.' }),
     team ? field({ label: 'Preferred Anamora team', name: 'preferred_team', options: teamOpts, value: p.preferred_team || '', mic: false, hint: 'Only if the family has a preference', chars: 18 }) : null));
+  let acked = '', asking = false;
   const confirmWeight = () => new Promise((resolve) => {
     const d = { weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex'), species: val(el, 'species') };
     const r = weightRangeCheck(d, TB.rows('ref.breed')); if (!r) return resolve(true);
-    let done = false; const fin = (v) => { if (done) return; done = true; m.close(); resolve(v); };
+    const key = [d.weight, d.weight_unit, d.breed1, d.breed2, d.species].join('|'); if (key === acked) return resolve(true);
+    let done = false; const fin = (v) => { if (done) return; done = true; if (v) acked = key; asking = false; m.close(); resolve(v); };
+    asking = true;
     const wi = el.querySelector('[name=weight]');
     const body = h('div', {}, h('p', {}, r.message), h('p', { class: 'hint' }, `Expected range for ${r.breedText}: ${r.rangeText}. Weights outside the range are allowed.`),
       h('div', { class: 'actions' }, btn('Change weight', () => { fin(false); wi.focus(); wi.select && wi.select(); }, 'primary'), btn('Continue without changing', () => fin(true), 'ghost')));
-    const m = modal('Check the weight', body, { onClose: () => { if (!done) { done = true; resolve(false); } } });
+    const m = modal('Check the weight', body, { onClose: () => { if (!done) { done = true; asking = false; resolve(false); } } });
   });
+  // Warn as soon as the weight, unit or breed is entered, not only when the case is created.
+  el.addEventListener('change', (ev) => { const n = ev.target && ev.target.name; if (['weight', 'weight_unit', 'breed1', 'breed2'].includes(n) && !asking && val(el, 'weight')) confirmWeight(); });
   return { el, confirmWeight, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
     age_years: val(el, 'age_years'), behavior: val(el, 'behavior'), mobility: '', preferred_team: val(el, 'preferred_team') || null }) };
 }
