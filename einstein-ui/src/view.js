@@ -18,7 +18,7 @@ export const vetText = (id, clinicId) => {
   const v = id && find('party.veterinarian', id); const c = (v && v.clinic_id && find('party.referring_clinic', v.clinic_id)) || (clinicId && find('party.referring_clinic', clinicId)) || null;
   if (!v && !c) return null;
   if (!v) return { name: c.name, clinic: clinicLine(c), clinicPhone: formatPhone(c.phone_e164), phone: formatPhone(c.phone_e164), clinicOnly: true };
-  return { ...v, name: `Dr. ${v.first_name} ${v.last_name}`, clinic: c ? c.name : '', clinicPhone: c ? formatPhone(c.phone_e164) : '', phone: formatPhone(v.phone_e164) || (c ? formatPhone(c.phone_e164) : '') };
+  return { ...v, name: ['Dr.', v.first_name, v.last_name].filter(Boolean).join(' '), clinic: c ? c.name : '', clinicPhone: c ? formatPhone(c.phone_e164) : '', phone: formatPhone(v.phone_e164) || (c ? formatPhone(c.phone_e164) : '') };
 };
 export function breedsOf(patientId) {
   return where('party.patient_breed', { patient_id: patientId }).sort((a, b) => Number(b.is_primary) - Number(a.is_primary)).map((b) => (find('ref.breed', b.breed_id) || {}).name).filter(Boolean);

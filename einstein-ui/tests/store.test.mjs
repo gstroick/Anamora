@@ -30,7 +30,7 @@ await t('sample intake validates', () => assert.deepEqual(validateIntake(sampleI
 console.log(`${n} passed`);
 
 await t('referring clinic list is loaded and a clinic can be chosen without naming a veterinarian', async () => {
-  assert.ok(TB.rows('party.referring_clinic').length > 80);
+  assert.ok(TB.rows('party.referring_clinic').length >= 435); assert.ok(TB.rows('party.veterinarian').filter((v) => v.notes && /Twin-Cities-Clinics/.test(v.notes)).length === 48); const lh = TB.rows('party.referring_clinic').find((c) => c.name === 'Lyndale Animal Hospital'); assert.deepEqual(TB.rows('party.veterinarian').filter((v) => v.clinic_id === lh.clinic_id).map((v) => v.last_name).sort(), ['Hansen', 'Koppy', 'Olsson', 'Stoddart']);
   const clinic = TB.rows('party.referring_clinic').find((x) => x.street_address && x.zip_code && !/demo/.test(x.name));
   const dog = TB.rows('ref.breed').find((b) => b.is_unknown && b.species_code === 'canine');
   const ids = saveIntake(sampleIntake({ breed1: dog.breed_id, primary_vet: { clinic_id: clinic.clinic_id }, referring_same: true }));
