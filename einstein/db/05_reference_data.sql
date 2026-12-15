@@ -555,7 +555,7 @@ INSERT INTO party.referring_clinic(name,street_address,suite,city,state,zip_code
 ('Mission Animal Hospital','10100 Viking Dr #150',NULL,'Eden Prairie','MN','55344','+19529381237','http://www.missionah.org/','Twin-Cities-Clinics.xlsx supplied by Anamora'),
 ('Mn Snap','2822 Washington Ave N',NULL,'Minneapolis','MN','55411','+16127208236','mnsnap.org','Twin-Cities-Clinics.xlsx supplied by Anamora'),
 ('Modern Love Veterinary','213 N 5th Ave',NULL,'Minneapolis','MN','55401','+16123614200','http://www.modernlovevet.com/','Twin-Cities-Clinics.xlsx supplied by Anamora'),
-('Montgomery Animal Hospital','317 1st St S',NULL,'Montgomery','MT','56069','+19528563030','https://montgomeryanimalhospitalmn.com','Twin-Cities-Clinics.xlsx supplied by Anamora'),
+('Montgomery Animal Hospital','317 1st St S',NULL,'Montgomery','MN','56069','+19528563030','https://montgomeryanimalhospitalmn.com','Twin-Cities-Clinics.xlsx supplied by Anamora'),
 ('Monticello Pet Hospital','4134 School Blvd',NULL,'Monticello','MN','55362','+17632953410','http://www.montipet.com/','Twin-Cities-Clinics.xlsx supplied by Anamora'),
 ('Mounds View Animal Hospital','2625 Mounds View Blvd',NULL,'Mounds View','MN','55112','+17637808351','http://www.moundsviewanimalhosp.com/','Twin-Cities-Clinics.xlsx supplied by Anamora'),
 ('Murray Animal Hospital','20 County Road 10 NE',NULL,'Blaine','MN','55434','+17637849581','http://www.murrayanimal.com/','Twin-Cities-Clinics.xlsx supplied by Anamora'),
