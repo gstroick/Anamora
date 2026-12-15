@@ -229,7 +229,7 @@ CREATE TABLE party.referring_clinic (
   website      text,
   fax_or_portal text,
   relationship_notes text,
-  source_note  text,                              -- origin of the listing (for example OpenStreetMap node)
+  source_note  text,                              -- origin of the listing (file or source the listing came from)
   is_active    boolean NOT NULL DEFAULT true
 );
 CREATE INDEX ix_referring_clinic_city ON party.referring_clinic (city, name);

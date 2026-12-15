@@ -17,7 +17,8 @@ export function seedReference() {
   for (const [c, l, s] of [['female', 'Female', 1], ['male', 'Male', 2]]) ins('ref.sex', { sex_code: c, label: l, sort_order: s, is_active: true });
   for (const sp of ['canine', 'feline']) ins('ref.breed', { species_code: sp, name: 'Unknown', is_unknown: true, is_active: true });
   for (const b of REF.breeds) ins('ref.breed', { species_code: b.species_code, name: b.name, is_unknown: false, size_band: b.size_band || null, adult_weight_min_kg: b.min_kg === '' ? null : b.min_kg, adult_weight_max_kg: b.max_kg === '' ? null : b.max_kg, source_note: b.source_note, is_active: true });
-  for (const c of REF.clinics) ins('party.referring_clinic', { name: c.name, street_address: c.street_address || null, suite: c.suite || null, city: c.city || null, state: 'MN', zip_code: c.zip_code || null, phone_e164: c.phone_e164 || null, website: c.website || null, source_note: c.source_note, is_active: true });
+  const clinicIds = {}; for (const c of REF.clinics) clinicIds[c.name + '|' + c.street_address] = ins('party.referring_clinic', { name: c.name, street_address: c.street_address || null, suite: c.suite || null, city: c.city || null, state: c.state || 'MN', zip_code: c.zip_code || null, phone_e164: c.phone_e164 || null, website: c.website || null, source_note: c.source_note, is_active: true }).clinic_id;
+  for (const v of REF.vets || []) ins('party.veterinarian', { clinic_id: clinicIds[v.clinic + '|' + v.street_address], first_name: v.first_name, last_name: v.last_name, notes: v.source_note, is_active: true });
   ins('ref.appointment_type', { type_code: 'euthanasia', label: 'Euthanasia', default_minutes: 60, is_active: true });
   ins('ref.appointment_type', { type_code: 'aftercare_delivery', label: 'Aftercare Delivery', default_minutes: 30, is_active: true });
   const tx = { cremation: 'NONTAX_CREMATION', service: 'NONTAX_VET_SERVICE', urn: 'TAX_URN', memorial: 'TAX_GOODS' };
