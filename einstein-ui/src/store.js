@@ -112,6 +112,14 @@ export function syncRegister(caseId) {
   if (c.state === 'ready_for_service' && c.row.ready_for_service_at) set('D83', `Ready for Service. Approved by ${fullName(c.row.ready_for_service_by)} on ${at(c.row.ready_for_service_at)}`);
   set('D78', openItems(Object.fromEntries(points.map((p) => [p.point_code, p.value_text]))).map((p) => p.title).join(', ') || 'No critical items open');
 }
+/** Copy edited client and pet details into the stored intake record. */
+function refreshEdited(caseId, d) {
+  const breed = [d.breed1, d.breed2].filter(Boolean).map((id) => TB.find('ref.breed', id)?.name).filter(Boolean).join(' / ');
+  const v = pointValues({ ...d, answers: {}, memorials: d.memorials || [] }, { breed });
+  for (const p of TB.where('casework.intake_data_point', { case_id: caseId })) if (['D01', 'D03', 'D04', 'D09', 'D10', 'D11', 'D12', 'D13', 'D14', 'D18', 'D20'].includes(p.point_code) && v[p.point_code])
+    TB.upd('casework.intake_data_point', p.data_point_id, { value_text: v[p.point_code], status: 'known', blocks_progress: false });
+  syncRegister(caseId);
+}
 /** After the last visit is cancelled, the confirmed date, window and team are no longer true. */
 function releaseVisit(caseId) {
   if (TB.rows('sched.appointment').some((x) => x.case_id === caseId && x.status !== 'cancelled')) return syncRegister(caseId);
@@ -178,7 +186,7 @@ export const actions = {
     const ids = saveIntake(d); const c = mkCase({ id: ids.caseNumber, ...ids, ui: 'inquiry', tasks: [{ t: 'First call to family', blocking: false, done: false }], next: 'First call', dueH: 1 });
     db.cases.unshift(c); await signed('case_create', c.id, { id: c.id }); notify(); return c.id;
   },
-  async editCase(id, d) { const c = getCase(id); const ids = saveIntake(d, { clientId: c.clientId, patientId: c.patientId, caseId: c.caseId }); c.patientId = ids.patientId; await signed('case_update', id, { id }); notify(); },
+  async editCase(id, d) { const c = getCase(id); const ids = saveIntake(d, { clientId: c.clientId, patientId: c.patientId, caseId: c.caseId }); c.patientId = ids.patientId; refreshEdited(c.caseId, d); await signed('case_update', id, { id }); notify(); },
   /** Saves the guided intake at any point: typed records, the 102-item data register, follow-up task, quote and (on request) the booking. */
   async saveGuided(d, { caseId, extras = {} } = {}) {
     const problems = openingProblems(d); if (problems.length) return { error: problems.join('. ') + '.' };

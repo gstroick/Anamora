@@ -84,6 +84,7 @@ await t('the stored intake record follows later booking, contact and cancellatio
   const a = await actions.addAppointment({ client_id: c.clientId, patient_id: c.patientId, team_id: team('Team Birch').service_team_id, date: d, time: '09:00', duration: 60, type: 'euthanasia' });
   assert.ok(a.id, a.error); assert.equal(val('D43'), 'Team Birch'); assert.equal(val('D41'), d);
   await actions.addLog(c.id, 'Called back'); assert.ok(val('D76'));
+  await actions.editCase(c.id, { ...form, last_name: 'Renamed', pet_name: 'Scout' }); assert.equal(val('D01'), 'Test Renamed'); assert.equal(val('D09'), 'Scout');
   await actions.cancelAppointment(a.id); for (const code of ['D41', 'D42', 'D43']) assert.ok(!val(code), code);
 });
 console.log(`${n} passed`);
