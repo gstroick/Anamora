@@ -4,7 +4,7 @@ import { ymd, parseYmd, addDays } from './capture.js';
 
 export const SLOTS = 48;
 export const STATUSES = [['available', 'Available'], ['scheduled', 'Scheduled'], ['on_call', 'On-call'], ['vacation', 'Vacation'], ['unavailable', 'Unavailable']];
-export const statusLabel = (k) => (STATUSES.find(([v]) => v === k) || [k, k])[1];
+export const statusLabel = (k) => (k === 'off_shift' ? 'Not on shift' : (STATUSES.find(([v]) => v === k) || [k, k])[1]);
 export const STAFF_ROLES = [['care_coordinator', 'Care Coordinator'], ['guide', 'Guide'], ['veterinarian', 'Veterinarian'], ['aftercare', 'Aftercare Coordinator'], ['operations', 'Operations']];
 export const ROLE_CHOICES = [...STAFF_ROLES, ['field_team', 'Field Team']];
 export const MAX_DAYS_AHEAD = 730;
@@ -44,9 +44,9 @@ export function teamSlot(map, team, i) {
   return busy.length ? { status: 'unavailable', why: busy.map(([id, v]) => `${fullName(id)} ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`).join(', ') } : null;
 }
 /** Plain-language reasons a team cannot be booked for [start, end). Empty when both members are free. */
-export function bookingProblems(teamId, start, end) {
+export function bookingProblems(teamId, start, end, { emergency = false } = {}) {
   const out = new Set(); let d = ymd(new Date(start)); const last = ymd(new Date(new Date(end).getTime() - 1));
-  for (; d <= last; d = addDays(d, 1)) { const map = dayMap(d); for (const i of span(d, start, end)) for (const id of membersOf(teamId)) { const v = personSlot(map, id, i); if (v) out.add(`${fullName(id)} is ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`); } }
+  for (; d <= last; d = addDays(d, 1)) { const map = dayMap(d), duty = teamDuty(d, teamId); if (!emergency && span(d, start, end).some((i) => !duty.has(i))) out.add(`${find('sched.service_team', teamId)?.name || 'The team'} is not on a shift for the whole visit`); for (const i of span(d, start, end)) for (const id of membersOf(teamId)) { const v = personSlot(map, id, i); if (v) out.add(`${fullName(id)} is ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`); } }
   return [...out];
 }
 /** Dates for a weekly repeat: the same weekday from `date` through `until`, never more than two years ahead. */
@@ -72,9 +72,47 @@ export function setSlots(employeeIds, dates, slots, status) {
 }
 export const isFieldStaff = (id) => rolesOf(id).some((r) => FIELD_ROLES.includes(r));
 /** True when every listed person is free in every listed slot. With no slots given: free for at least one half hour of the day. */
-export function isOpen(map, ids, slots) {
-  const free = (i) => ids.every((id) => !personSlot(map, id, i));
+export function isOpen(map, ids, slots, duty = null) {
+  const free = (i) => (!duty || duty.has(i)) && ids.every((id) => !personSlot(map, id, i));
   return slots ? slots.every(free) : Array.from({ length: SLOTS }, (_, i) => i).some(free);
 }
 export const officeAreas = (officeId) => where('hr.office_service_area', (a) => !officeId || a.office_id === officeId);
 export const defaultOffice = () => (one('hr.office', (o) => o.is_active !== false) || {}).office_id || '';
+
+// ---------- shifts ----------
+export const SHIFT_ROLES = [['field_team', 'Field Team'], ['care_coordinator', 'Care Coordinator'], ['operations', 'Operations'], ['aftercare', 'Aftercare Coordinator']];
+export const DAY_PATTERNS = [['daily', 'Daily'], ['mon_thu', 'Monday through Thursday']];
+const DEFAULT_HOURS = { field_team: [['08:00', '13:00'], ['13:00', '18:00']], care_coordinator: [['08:00', '13:00'], ['13:00', '18:00']], operations: [['10:00', '15:00'], ['15:00', '20:00']], aftercare: [['08:00', '13:00'], ['13:00', '18:00']] };
+/** Give an office the standard morning and afternoon shift for every role it does not have yet. */
+export function ensureDefaultShifts(officeId) {
+  for (const [role] of SHIFT_ROLES) if (!where('sched.shift', (s) => s.office_id === officeId && s.shift_role === role).length)
+    DEFAULT_HOURS[role].forEach(([start_time, end_time], k) => ins('sched.shift', { office_id: officeId, shift_role: role, name: k ? 'Afternoon' : 'Morning', start_time, end_time, day_pattern: 'daily', is_active: true }));
+}
+const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+export const runsOn = (pattern, date) => pattern !== 'mon_thu' || [1, 2, 3, 4].includes(parseYmd(date).getDay());
+export const shiftsFor = (officeId, role) => rows('sched.shift').filter((s) => s.is_active !== false && (!officeId || s.office_id === officeId) && (!role || s.shift_role === role)).sort((a, b) => SHIFT_ROLES.findIndex(([k]) => k === a.shift_role) - SHIFT_ROLES.findIndex(([k]) => k === b.shift_role) || minutes(a.start_time) - minutes(b.start_time));
+const dutyOf = (date, match) => {
+  const out = new Set();
+  for (const a of rows('sched.shift_assignment')) if (a.service_date === date && match(a)) {
+    const s = find('sched.shift', a.shift_id); if (!s || s.is_active === false || !runsOn(s.day_pattern, date)) continue;
+    for (let i = Math.ceil(minutes(s.start_time) / 30); (i + 1) * 30 <= minutes(s.end_time); i++) out.add(i);
+  }
+  return out;
+};
+export const teamDuty = (date, teamId) => dutyOf(date, (a) => a.service_team_id === teamId);
+/** A person is on duty on their own shifts and on the shifts of any field team they belong to. */
+export const personDuty = (date, employeeId) => dutyOf(date, (a) => a.employee_id === employeeId || (a.service_team_id && membersOf(a.service_team_id).includes(employeeId)));
+const datesBetween = (from, until) => { const end = until > lastSchedulable() ? lastSchedulable() : until, out = []; for (let d = from; d <= end; d = addDays(d, 1)) out.push(d); return out; };
+/** Put field teams (field_team shifts) or staff members on a shift for every matching date. Returns how many dates were added. */
+export function assignShift(shiftId, ids, from, until, pattern = 'daily') {
+  const s = find('sched.shift', shiftId); if (!s) return 0;
+  const key = s.shift_role === 'field_team' ? 'service_team_id' : 'employee_id'; let n = 0;
+  const have = new Set(where('sched.shift_assignment', (a) => a.shift_id === shiftId).map((a) => `${a.service_date}|${a[key]}`));
+  for (const d of datesBetween(from, until)) if (runsOn(s.day_pattern, d) && runsOn(pattern, d)) for (const id of ids) if (!have.has(`${d}|${id}`)) { ins('sched.shift_assignment', { shift_id: shiftId, service_date: d, service_team_id: null, employee_id: null, [key]: id }); n++; }
+  return n;
+}
+export function unassignShift(shiftId, ids, from, until, pattern = 'daily') {
+  const list = rows('sched.shift_assignment'); let n = 0;
+  for (let k = list.length - 1; k >= 0; k--) { const a = list[k]; if (a.shift_id === shiftId && a.service_date >= from && a.service_date <= until && runsOn(pattern, a.service_date) && ids.includes(a.service_team_id || a.employee_id)) { list.splice(k, 1); n++; } }
+  return n;
+}

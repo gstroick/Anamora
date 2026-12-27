@@ -7139,10 +7139,18 @@
   {
    "s": "sched",
    "t": "appointment",
+   "c": "is_emergency",
+   "d": "boolean",
+   "n": "NO",
+   "o": 13
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 13
+   "o": 14
   },
   {
    "s": "sched",
@@ -7351,6 +7359,110 @@
    "d": "uuid",
    "n": "NO",
    "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "shift_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "shift_role",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "start_time",
+   "d": "time without time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "end_time",
+   "d": "time without time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "day_pattern",
+   "d": "text",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "assignment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "shift_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_date",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
   },
   {
    "s": "sched",
@@ -8604,6 +8716,54 @@
   },
   {
    "s": "sched",
+   "t": "shift",
+   "c": "office_id",
+   "rs": "hr",
+   "rt": "office",
+   "rc": "office_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "shift_id",
+   "rs": "sched",
+   "rt": "shift",
+   "rc": "shift_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
    "t": "team",
    "c": "guide_id",
    "rs": "hr",
@@ -8633,22 +8793,6 @@
    "rs": "sched",
    "rt": "service_team",
    "rc": "service_team_id"
-  },
-  {
-   "s": "sched",
-   "t": "appointment",
-   "c": "case_id",
-   "rs": "casework",
-   "rt": "case_file",
-   "rc": "case_id"
-  },
-  {
-   "s": "sched",
-   "t": "appointment",
-   "c": "team_id",
-   "rs": "sched",
-   "rt": "team",
-   "rc": "team_id"
   },
   {
    "s": "sched",
@@ -9452,22 +9596,6 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "aftercare_id",
-   "rs": "custody",
-   "rt": "aftercare_case",
-   "rc": "aftercare_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "assigned_to",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
-   "s": "custody",
    "t": "aftercare_case",
    "c": "case_id",
    "rs": "casework",
@@ -9524,11 +9652,11 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "route_stop_id",
-   "rs": "sched",
-   "rt": "route_stop",
-   "rc": "route_stop_id"
+   "t": "release_record",
+   "c": "return_id",
+   "rs": "custody",
+   "rt": "return_appointment",
+   "rc": "return_id"
   },
   {
    "s": "custody",
@@ -9556,11 +9684,27 @@
   },
   {
    "s": "custody",
-   "t": "release_record",
-   "c": "return_id",
+   "t": "return_appointment",
+   "c": "aftercare_id",
    "rs": "custody",
-   "rt": "return_appointment",
-   "rc": "return_id"
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "route_stop_id",
+   "rs": "sched",
+   "rt": "route_stop",
+   "rc": "route_stop_id"
   },
   {
    "s": "custody",
@@ -10719,13 +10863,23 @@
   },
   {
    "s": "sched",
-   "t": "team",
-   "c": "team_id"
+   "t": "shift",
+   "c": "shift_id"
   },
   {
    "s": "sched",
    "t": "appointment",
    "c": "appointment_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "assignment_id"
+  },
+  {
+   "s": "sched",
+   "t": "team",
+   "c": "team_id"
   },
   {
    "s": "sched",
@@ -10754,6 +10908,11 @@
   },
   {
    "s": "fin",
+   "t": "payment",
+   "c": "payment_id"
+  },
+  {
+   "s": "fin",
    "t": "invoice",
    "c": "invoice_id"
   },
@@ -10761,11 +10920,6 @@
    "s": "fin",
    "t": "invoice_line",
    "c": "invoice_line_id"
-  },
-  {
-   "s": "fin",
-   "t": "payment",
-   "c": "payment_id"
   },
   {
    "s": "fin",
@@ -10898,6 +11052,11 @@
    "c": "reading_id"
   },
   {
+   "s": "custody",
+   "t": "aftercare_case",
+   "c": "aftercare_id"
+  },
+  {
    "s": "cs",
    "t": "temperature_excursion",
    "c": "excursion_id"
@@ -10911,11 +11070,6 @@
    "s": "custody",
    "t": "storage_location",
    "c": "location_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
-   "c": "return_id"
   },
   {
    "s": "custody",
@@ -10939,11 +11093,6 @@
   },
   {
    "s": "custody",
-   "t": "aftercare_case",
-   "c": "aftercare_id"
-  },
-  {
-   "s": "custody",
    "t": "aftercare_state_history",
    "c": "history_id"
   },
@@ -10959,13 +11108,18 @@
   },
   {
    "s": "custody",
+   "t": "release_record",
+   "c": "release_id"
+  },
+  {
+   "s": "custody",
    "t": "memorial_item",
    "c": "memorial_item_id"
   },
   {
    "s": "custody",
-   "t": "release_record",
-   "c": "release_id"
+   "t": "return_appointment",
+   "c": "return_id"
   },
   {
    "s": "custody",

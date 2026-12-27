@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { actions, TB, session } from '../src/store.js';
+import { actions, TB, session, getCase } from '../src/store.js';
 import { startSession } from '../src/pqc.js';
 import { seedAll } from '../src/seed.js';
 import { ymd, addDays } from '../src/capture.js';
-import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf, isOpen, BOOKING_ROLE_CHOICES } from '../src/availability.js';
+import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf, isOpen, BOOKING_ROLE_CHOICES, shiftsFor, teamDuty } from '../src/availability.js';
 import { POINTS } from '../src/intake-spec.js';
 import { scheduleColumns } from '../src/grid.js';
 import { addOperations } from './simulate.mjs';
@@ -56,5 +56,34 @@ await t('only a team whose members are both free for the whole visit is offered'
   const ids = (n) => [team(n).guide_id, team(n).veterinarian_id];
   assert.equal(isOpen(m, ids('Team Aster'), [18, 19]), false); assert.equal(isOpen(m, ids('Team Aster'), [20, 21]), true); assert.equal(isOpen(m, ids('Team Birch'), [18, 19]), true);
   assert.ok(!BOOKING_ROLE_CHOICES.some(([k]) => k === 'guide' || k === 'veterinarian'));
+});
+const iso = (d, h, m = 0) => new Date(`${d}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`).toISOString();
+await t('each role has a morning and afternoon shift with the standard hours', () => {
+  const hrs = (r) => shiftsFor(office, r).map((s) => `${s.start_time}-${s.end_time}`);
+  for (const r of ['field_team', 'care_coordinator', 'aftercare']) assert.deepEqual(hrs(r), ['08:00-13:00', '13:00-18:00']);
+  assert.deepEqual(hrs('operations'), ['10:00-15:00', '15:00-20:00']);
+});
+await t('normal visits need a shift; emergency visits can be at any time', () => {
+  const id = team('Team Birch').service_team_id, d = addDays(day, 20), why = (a, b, o) => bookingProblems(id, iso(d, a), iso(d, b), o);
+  assert.deepEqual(why(12, 14), []); assert.ok(why(18, 19).length); assert.ok(why(7, 9).length);
+  assert.deepEqual(why(18, 19, { emergency: true }), []); assert.deepEqual(why(2, 3, { emergency: true }), []);
+});
+await t('a Monday through Thursday assignment skips Friday to Sunday', async () => {
+  const s = (await actions.saveShift(null, { office_id: office, shift_role: 'field_team', name: 'Evening', start_time: '18:00', end_time: '22:00', day_pattern: 'daily' })).id;
+  let d = addDays(day, 70); while (new Date(`${d}T12:00`).getDay() !== 1) d = addDays(d, 1);
+  const r = await actions.scheduleShift(s, [team('Team Birch').service_team_id], d, addDays(d, 13), 'mon_thu'); assert.equal(r.n, 8);
+  assert.ok(teamDuty(d, team('Team Birch').service_team_id).has(36)); assert.equal(teamDuty(addDays(d, 4), team('Team Birch').service_team_id).size, 0);
+  assert.equal((await actions.scheduleShift(s, [team('Team Birch').service_team_id], d, addDays(d, 13), 'daily', true)).n, 8);
+});
+await t('the stored intake record follows later booking, contact and cancellation changes', async () => {
+  const d = addDays(day, 9), answers = { D16: 'Declining quickly', D51: 'euthanasia' };
+  const form = { first_name: 'Test', last_name: 'Family', phones: [{ number: '6125550142', primary: true }], answers, home: {}, service: {}, memorials: [], rfs: {}, rfsFlags: [], comm: {}, pet_name: 'Biscuit', species: 'canine', weight: '', primary_vet: null, referring_vet: null };
+  const r = await actions.saveGuided(form); assert.ok(r.id, r.error);
+  const c = getCase(r.id), val = (code) => TB.one('casework.intake_data_point', { case_id: c.caseId, point_code: code }).value_text;
+  assert.ok(!val('D43'));
+  const a = await actions.addAppointment({ client_id: c.clientId, patient_id: c.patientId, team_id: team('Team Birch').service_team_id, date: d, time: '09:00', duration: 60, type: 'euthanasia' });
+  assert.ok(a.id, a.error); assert.equal(val('D43'), 'Team Birch'); assert.equal(val('D41'), d);
+  await actions.addLog(c.id, 'Called back'); assert.ok(val('D76'));
+  await actions.cancelAppointment(a.id); for (const code of ['D41', 'D42', 'D43']) assert.ok(!val(code), code);
 });
 console.log(`${n} passed`);

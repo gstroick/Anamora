@@ -1,4 +1,5 @@
 // Synthetic demo data written into the schema tables. No real people, pets or payments. DOM-free.
+import { ensureDefaultShifts, shiftsFor, assignShift } from './availability.js';
 import { ins, one, rows, find, where, T, nowIso } from './tables.js';
 import { saveIntake, bumpCaseNumber } from './intake.js';
 import { addDays, ymd, DURATIONS } from './capture.js';
@@ -61,7 +62,12 @@ function seedOffice(teams, guides, vets) {
   const extra = ins('sched.service_team', { name: 'Team Dogwood', color_hex: '#2f6fb0', office_id: office.office_id, guide_id: guides[0].employee_id, veterinarian_id: vets[1].employee_id, is_active: true });
   [...teams, extra].forEach((t, i) => areas.filter((a, k) => k % 4 === i || a.kind === 'county' && k < 2).forEach((a) => ins('sched.service_team_area', { service_team_id: t.service_team_id, area_id: a.area_id })));
   const today = ymd(new Date()), block = (e, day, from, to, kind) => ins('hr.availability', { employee_id: e.employee_id, starts_at: at(addDays(today, day), from, 0), ends_at: at(addDays(today, day), to, 0), kind });
-  for (let d = 0; d < 5; d++) { block(by('Dana'), d, 8, 17, 'scheduled'); block(by('Owen'), d, 7, 16, 'scheduled'); }
+  // Standard shifts, with every team and office role on them from last week through the next 60 days
+  ensureDefaultShifts(office.office_id);
+  for (const s of shiftsFor(office.office_id)) {
+    const ids = s.shift_role === 'field_team' ? [...teams.map((t) => t.service_team_id), extra.service_team_id] : [by({ care_coordinator: 'Dana', operations: 'Owen', aftercare: 'Alma' }[s.shift_role]).employee_id];
+    assignShift(s.shift_id, ids, addDays(today, -7), addDays(today, 60));
+  }
   block(guides[1], 0, 19, 24, 'on_call'); block(guides[2], 1, 0, 24, 'unavailable');
   for (let d = 5; d <= 9; d++) { block(vets[2], d, 0, 24, 'vacation'); block(by('Alma'), d + 2, 0, 24, 'vacation'); }
 }

@@ -4,3 +4,6 @@
 3. Care: Schedule offers field teams (never a lone guide or veterinarian) and only those free for the chosen visit time, on the grid, in Add appointment and in intake.
 4. Ops: Office, Staff (licensure and DEA for veterinarians), Field teams, Staff schedule (select, apply status, both members update; Scheduled is disabled for guides, veterinarians and teams).
 5. Phone width 375px and dark mode.
+6. Ops: Shifts (add or edit a shift per role; add field teams or staff for a date range; day roster).
+7. Booking: a normal visit needs the team on shift for the whole visit and both members free; Emergency allows any time.
+8. Intake record: after intake, booking, cancelling, payment, stage, task and call log changes update the stored values.

@@ -6,7 +6,7 @@ import { actions, toast } from './store.js';
 import { phoneRows } from './intakeform.js';
 import { calendarPopup } from './schedule.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
+import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, SHIFT_ROLES, DAY_PATTERNS, shiftsFor, runsOn, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
 import { ymd, addDays, parseYmd, toE164, formatPhone, dayText } from './capture.js';
 
 const val = (el, n) => (el.querySelector(`[name="${n}"]`) || {}).value || '';
@@ -171,7 +171,7 @@ const V = { office: '', roles: new Set(), date: ymd(new Date()), selection: new 
 
 export function staffScheduleScreen(ctx) {
   const office = V.office || defaultOffice(), re = () => ctx.go('staffschedule'), map = dayMap(V.date), past = V.date < ymd(new Date());
-  const cols = scheduleColumns(office, V.roles, map);
+  const cols = scheduleColumns(office, V.roles, map, V.date);
   const key = [office, [...V.roles].sort().join(), V.date].join('|'); if (key !== V.key) { V.key = key; V.selection.clear(); }
   const officeSel = field({ label: 'Anamora office', name: 'sch_office', options: officeOptions(), value: office, mic: false, chars: 18, onInput: (e) => { V.office = e.target.value; re(); } });
   const go = (d) => { V.date = d > lastSchedulable() ? lastSchedulable() : d; if (d > lastSchedulable()) toast('Schedules can be set up to two years ahead', 'warn'); re(); };
@@ -213,5 +213,57 @@ export function staffScheduleScreen(ctx) {
     roleFilter(V.roles, re),
     grid,
     legend(),
+    h('p', { class: 'hint' }, h('i', { class: 'swatch onduty', 'aria-hidden': 'true' }), ' A purple edge marks shift hours.'),
     bar);
+}
+
+// ---------- shifts ----------
+const W = { office: '', edit: '', shift: '', from: '', until: '', days: 'daily', picked: new Set(), date: ymd(new Date()) };
+const clock = (t) => new Date(2000, 0, 1, Number(t.slice(0, 2)), Number(t.slice(3, 5))).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const hours = (s) => `${clock(s.start_time)} to ${clock(s.end_time)}`;
+const roleName = (k) => (SHIFT_ROLES.find(([v]) => v === k) || [k, k])[1];
+export function shiftScreen(ctx) {
+  const office = W.office || defaultOffice(), re = () => ctx.go('shifts'), list = shiftsFor(office);
+  const officeSel = field({ label: 'Anamora office', name: 'sh_office', options: officeOptions(), value: office, mic: false, chars: 18, onInput: (e) => { W.office = e.target.value; W.edit = W.shift = ''; W.picked.clear(); re(); } });
+
+  // define shifts
+  const cur = list.find((s) => s.shift_id === W.edit) || {}, errors = errorList();
+  const form = h('form', { class: 'intake', noValidate: true, onSubmit: async (e) => {
+    e.preventDefault();
+    const r = await actions.saveShift(cur.shift_id || null, { office_id: office, shift_role: val(form, 'sh_role'), name: val(form, 'sh_name'), start_time: val(form, 'sh_start'), end_time: val(form, 'sh_end'), day_pattern: val(form, 'sh_pattern') });
+    if (r.error) return showErrors(errors, [r.error]);
+    W.edit = ''; toast('Shift saved'); re();
+  } },
+    wrap(field({ label: 'Role', name: 'sh_role', options: SHIFT_ROLES, value: cur.shift_role || 'field_team', mic: false, chars: 20 }), field({ label: 'Shift name', name: 'sh_name', value: cur.name || '', chars: 16 }), field({ label: 'Starts', name: 'sh_start', type: 'time', value: (cur.start_time || '').slice(0, 5), mic: false }), field({ label: 'Ends', name: 'sh_end', type: 'time', value: (cur.end_time || '').slice(0, 5), mic: false }), field({ label: 'Runs', name: 'sh_pattern', options: DAY_PATTERNS, value: cur.day_pattern || 'daily', mic: false, chars: 24 })),
+    errors, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn primary' }, cur.shift_id ? 'Save shift' : 'Add shift'), cur.shift_id ? btn('Remove shift', async () => { await actions.removeShift(cur.shift_id); W.edit = ''; toast('Shift removed'); re(); }, 'secondary') : null, cur.shift_id ? btn('Cancel', () => { W.edit = ''; re(); }, 'ghost') : null));
+  watch(form, 'sh_end', (v) => (v && val(form, 'sh_start') && v <= val(form, 'sh_start') ? 'The end time must be after the start time.' : ''));
+  const defs = card('Shifts by role', h('div', {}, h('ul', { class: 'records' }, list.map((s) => h('li', { class: s.shift_id === W.edit ? 'on' : '' }, h('div', {}, h('strong', {}, `${roleName(s.shift_role)}: ${s.name}`), h('span', { class: 'sub' }, `${hours(s)} · ${DAY_PATTERNS.find(([k]) => k === s.day_pattern)[1]}`)), btn('Edit', () => { W.edit = s.shift_id; re(); }, 'ghost', { 'aria-label': `Edit ${roleName(s.shift_role)} ${s.name}` })))), form));
+
+  // put teams and staff on a shift
+  const shift = list.find((s) => s.shift_id === W.shift) || list[0];
+  const people = !shift ? [] : shift.shift_role === 'field_team' ? fieldTeams(office).map((t) => [t.service_team_id, `${t.name} (${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)})`]) : staffWithRole(shift.shift_role, office).map((e) => [e.employee_id, fullName(e.employee_id)]);
+  const from = W.from || ymd(new Date()), until = W.until || addDays(from, 27);
+  const fromIn = field({ label: 'From', name: 'sh_from', type: 'date', value: from, mic: false }), untilIn = field({ label: 'Through', name: 'sh_until', type: 'date', value: until, mic: false });
+  for (const [el, key] of [[fromIn, 'from'], [untilIn, 'until']]) { const i = el.querySelector('input'); i.min = ymd(new Date()); i.max = lastSchedulable(); i.addEventListener('change', () => { W[key] = i.value; setWarning(i, i.value > lastSchedulable() ? 'Schedules can be set up to two years ahead.' : ''); }); }
+  const errors2 = errorList();
+  const run = async (remove) => {
+    const a = val(assign, 'sh_from'), b = val(assign, 'sh_until'), ids = people.map(([id]) => id).filter((id) => W.picked.has(id)), bad = [];
+    if (!ids.length) bad.push('Choose who to schedule'); if (!a || !b || b < a) bad.push('Choose a date range that ends on or after the start'); if (b > lastSchedulable()) bad.push('Schedules can be set up to two years ahead');
+    if (!showErrors(errors2, bad)) return;
+    const r = await actions.scheduleShift(shift.shift_id, ids, a, b, W.days, remove); toast(`${r.n} shift date${r.n === 1 ? '' : 's'} ${remove ? 'removed' : 'added'}`); re();
+  };
+  const assign = h('div', { class: 'intake' },
+    wrap(field({ label: 'Shift', name: 'sh_pick', options: list.map((s) => [s.shift_id, `${roleName(s.shift_role)}: ${s.name}, ${hours(s)}`]), value: shift ? shift.shift_id : '', mic: false, chars: 44, onInput: (e) => { W.shift = e.target.value; W.picked.clear(); re(); } }), fromIn, untilIn,
+      field({ label: 'Days', name: 'sh_days', options: [['daily', 'Every day the shift runs'], ['mon_thu', 'Monday through Thursday']], value: W.days, mic: false, chars: 26, onInput: (e) => { W.days = e.target.value; } })),
+    h('div', { class: 'checks row' }, people.map(([id, name]) => check(name, W.picked.has(id), (on) => { on ? W.picked.add(id) : W.picked.delete(id); }))),
+    people.length ? null : empty('No one at this office has this role yet.'), errors2,
+    h('div', { class: 'actions' }, btn('Add to shift', () => run(false), 'primary', { 'data-primary': '' }), btn('Remove from shift', () => run(true), 'secondary')));
+
+  // who is on each shift on one day
+  const day = field({ label: 'Show date', name: 'sh_day', type: 'date', value: W.date, mic: false });
+  const di = day.querySelector('input'); di.addEventListener('change', () => { if (di.value) { W.date = di.value; re(); } });
+  const who = (s) => TB.rows('sched.shift_assignment').filter((a) => a.shift_id === s.shift_id && a.service_date === W.date).map((a) => (a.service_team_id ? TB.find('sched.service_team', a.service_team_id)?.name : fullName(a.employee_id))).sort().join(', ');
+  const roster = card(`On shift ${dayText(W.date)}`, h('div', {}, day, list.map((s) => kv(`${roleName(s.shift_role)}, ${hours(s)}`, !runsOn(s.day_pattern, W.date) ? 'Shift does not run this day' : who(s) || 'No one scheduled'))));
+
+  return h('div', { class: 'stack' }, officeSel, card('Schedule teams and staff', assign), roster, defs);
 }

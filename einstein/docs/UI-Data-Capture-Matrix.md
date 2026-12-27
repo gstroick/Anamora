@@ -1,6 +1,6 @@
 # Einstein UI Data Capture Matrix
 
-This document maps every data element in the Einstein schema (118 tables) to the role and screen that captures it, and lists the fields added in the December 2026 intake and scheduling update. The map is held in code as `einstein-ui/src/capture-map.js`, and a test fails if any table has no capture path or system reason.
+This document maps every data element in the Einstein schema (120 tables) to the role and screen that captures it, and lists the fields added in the December 2026 intake and scheduling update. The map is held in code as `einstein-ui/src/capture-map.js`, and a test fails if any table has no capture path or system reason.
 
 ## Fields added for the care coordinator
 
@@ -30,6 +30,9 @@ This document maps every data element in the Einstein schema (118 tables) to the
 | Staff address, phones, personal and Anamora email | `hr.employee`, `hr.employee_phone` | Operations, Staff |
 | Veterinarian licensures by state and DEA control number | `hr.vet_licensure`, `hr.dea_registration` (encrypt at rest in production) | Operations, Staff |
 | Field team (one Guide, one Veterinarian, service areas) | `sched.service_team`, `sched.service_team_area` | Operations, Field teams |
+| Shift definitions by role (daily or Monday through Thursday) | `sched.shift` | Operations, Shifts |
+| Field teams and staff placed on a shift by date | `sched.shift_assignment` | Operations, Shifts |
+| Emergency visit marker | `sched.appointment.is_emergency` | Schedule, New inquiry |
 | Availability in half-hour intervals: available, scheduled, on-call, vacation, unavailable | `hr.availability` | Operations, Staff schedule |
 | Intake data points from the Intake Data Reference, in the Desktop Procedure sequence | `casework.intake_data_point` plus the case, client, patient and appointment tables | Customer care, New inquiry (7 windows) |
 
@@ -72,6 +75,7 @@ UI workflow states map to the schema `intake_state` enum through `UI_TO_SCHEMA` 
 | Customer care | Messages and requests | `comms.message`, `comms.complaint`, `platform.privacy_request` |
 | Operations | Inventory | `inv.stock_location`, `inv.kit`, `inv.kit_line`, `inv.purchase_order`, `inv.po_line`, `inv.receipt`, `inv.cycle_count`, `inv.cycle_count_line`, `party.supplier` |
 | Operations | Fleet and routes | `sched.vehicle`, `sched.team`, `sched.route`, `sched.route_stop`, `hr.availability` |
+| Operations | Shifts | `sched.shift`, `sched.shift_assignment` |
 | Operations | Storage and temperature | `cs.storage_area`, `cs.temperature_excursion` |
 | Guide | Visit follow-up | `visit.incident_report`, `visit.escalation` |
 | Guide | Device | `platform.device` |

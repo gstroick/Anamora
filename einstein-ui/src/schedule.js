@@ -1,15 +1,15 @@
 // Service schedule (Care Coordinator): list and table views, date navigation, calendar popup and the Add appointment popup.
 import { h, icon } from './util.js';
-import { btn, card, field, kv, modal, chip } from './ui.js';
+import { btn, card, check, field, kv, modal, chip } from './ui.js';
 import * as TB from './tables.js';
 import { actions, getCase, toast } from './store.js';
 import { appointments, apptView, teamName, teamColor } from './view.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { dayMap, fieldTeams, defaultOffice, slotStart, slotText, bookingProblems, isOpen, BOOKING_ROLE_CHOICES, SLOTS } from './availability.js';
+import { dayMap, fieldTeams, defaultOffice, slotStart, slotText, bookingProblems, isOpen, BOOKING_ROLE_CHOICES, teamDuty, SLOTS } from './availability.js';
 import { intakeForm, petSection } from './intakeform.js';
 import { DURATIONS, ymd, parseYmd, addDays, viewDays, onDay, mergeRuns, slotSpan, monthGrid, dayText, minutesOf, timeText } from './capture.js';
 
-const S = { date: ymd(new Date()), span: 'team', fmt: 'table', office: '', roles: new Set(['field_team']), start: '', length: 60 };   // view state survives navigation between screens
+const S = { date: ymd(new Date()), span: 'team', fmt: 'table', office: '', roles: new Set(['field_team']), start: '', length: 60, emergency: false };   // view state survives navigation between screens
 const ROW = 24;                                                    // pixels per half hour
 const textOn = (hex) => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? '#1b1b1b' : '#ffffff'; };
 const longDay = (d) => parseYmd(d).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -42,7 +42,7 @@ export function clockPopup(value, onPick) {
 
 function detailPopup(a, ctx) {
   const v = apptView(a), cs = TB.find('casework.case_file', a.case_id);
-  const body = h('div', {}, kv('Team', v.team), kv('Type', v.typeText), kv('Date', longDay(ymd(new Date(a.window_start)))), kv('Time', `${v.start} to ${v.end} (${a.duration_minutes} minutes)`), kv('Client', v.client), kv('Pet', v.pet), kv('Service address', v.address || 'Not recorded'),
+  const body = h('div', {}, kv('Team', v.team), kv('Type', a.is_emergency ? `${v.typeText} (emergency)` : v.typeText), kv('Date', longDay(ymd(new Date(a.window_start)))), kv('Time', `${v.start} to ${v.end} (${a.duration_minutes} minutes)`), kv('Client', v.client), kv('Pet', v.pet), kv('Service address', v.address || 'Not recorded'),
     h('div', { class: 'actions' }, cs ? btn('Open case', () => { ov.close(); ctx.go('case', { id: cs.case_number }); }, 'primary') : null, btn('Cancel appointment', async () => { await actions.cancelAppointment(a.appointment_id); ov.close(); toast('Appointment cancelled'); }, 'secondary')));
   const ov = modal('Appointment', body);
 }
@@ -78,24 +78,25 @@ const officeAppointments = () => { const ids = new Set(fieldTeams(office()).map(
 /** Slots of the visit time being booked, or null when no start time is chosen. */
 const wanted = () => (S.start === '' ? null : Array.from({ length: Math.ceil(S.length / 30) }, (_, k) => Number(S.start) + k));
 /** Only those who can still be booked are offered. With no time chosen, a team with visits that day stays so they can be opened. */
-function bookable(map, day, ids, teamId) {
-  const slots = wanted();
-  if (slots) return slots.every((i) => i < SLOTS) && isOpen(map, ids, slots);
-  return isOpen(map, ids) || (!!teamId && onDay(appointments(), day).some((a) => a.service_team_id === teamId));
+function bookable(map, day, ids, duty, teamId) {
+  const slots = wanted(), need = S.emergency ? null : duty;
+  if (slots) return slots.every((i) => i < SLOTS) && isOpen(map, ids, slots, need);
+  return isOpen(map, ids, null, need) || (!!teamId && onDay(appointments(), day).some((a) => a.service_team_id === teamId));
 }
 function timeFilter(re) {
   const start = field({ label: 'Visit start', name: 'care_start', options: [['', 'Any time'], ...Array.from({ length: SLOTS }, (_, i) => [i, slotText(i)])], value: S.start, mic: false, chars: 10, onInput: (e) => { S.start = e.target.value; re(); } });
   const length = field({ label: 'Visit length', name: 'care_length', options: DURATIONS.map((d) => [d, `${d} minutes`]), value: S.length, mic: false, chars: 12, onInput: (e) => { S.length = Number(e.target.value); re(); } });
-  return h('div', { class: 'toolbar wrap timefilter' }, start, length);
+  const kind = field({ label: 'Visit type', name: 'care_kind', options: [['', 'On shift'], ['emergency', 'Emergency, any time']], value: S.emergency ? 'emergency' : '', mic: false, chars: 18, onInput: (e) => { S.emergency = !!e.target.value; re(); } });
+  return h('div', { class: 'toolbar wrap timefilter' }, kind, start, length);
 }
 /** Availability by field team or staff member, midnight to midnight, with booked visits shown in place. */
 function availabilityView(day, ctx) {
   const map = dayMap(day), appts = onDay(appointments(), day);
-  const all = scheduleColumns(office(), S.roles.size ? S.roles : new Set(['field_team']), map);
-  const offered = all.filter((col) => bookable(map, day, col.ids, col.team?.service_team_id)), hidden = all.length - offered.length;
+  const all = scheduleColumns(office(), S.roles.size ? S.roles : new Set(['field_team']), map, day);
+  const offered = all.filter((col) => bookable(map, day, col.ids, col.duty, col.team?.service_team_id)), hidden = all.length - offered.length;
   const cols = offered.map((col) => {
     const at = (i) => appts.find((a) => (col.team ? a.service_team_id === col.team.service_team_id : (map.get(col.ids[0]) || [])[i]?.appt === a) && new Date(a.window_start) < slotStart(day, i + 1) && new Date(a.window_end) > slotStart(day, i));
-    const cell = (i) => { const a = at(i); if (!a) return col.cell(i); const v = apptView(a), first = i === 0 || at(i - 1) !== a; return { status: 'scheduled', appt: a, title: `${v.client}, ${v.pet}, ${v.start} to ${v.end}`, text: first ? `${v.client} · ${v.pet}` : '' }; };
+    const cell = (i) => { const a = at(i); if (!a) return col.cell(i) || (S.emergency || col.duty.has(i) ? null : { status: 'off_shift' }); const v = apptView(a), first = i === 0 || at(i - 1) !== a; return { status: 'scheduled', appt: a, title: `${a.is_emergency ? 'Emergency: ' : ''}${v.client}, ${v.pet}, ${v.start} to ${v.end}`, text: first ? `${v.client} · ${v.pet}` : '' }; };
     return { ...col, cell };
   });
   const note = hidden ? h('p', { class: 'hint', role: 'status' }, `${hidden} not shown because ${hidden === 1 ? 'it is' : 'they are'} not available ${S.start === '' ? 'on this day' : 'for this visit time'}.`) : null;
@@ -103,9 +104,10 @@ function availabilityView(day, ctx) {
   const table = dayGrid({ columns: cols, key: 'care', label: `Availability for ${longDay(day)}`, onCell: (c, i) => {
     const col = cols[c], v = col.cell(i);
     if (v && v.appt) return detailPopup(v.appt, ctx);
+    if (v && v.status === 'off_shift') return toast(`${col.label} is not on a shift then. Choose Emergency to book outside shifts.`, 'warn');
     if (v) return toast(`${col.label} is not available: ${v.title || v.status.replace('_', '-')}`, 'warn');
     if (!col.team) return toast('Appointments are booked with a field team. Select the Field Team role to book one.', 'warn');
-    addAppointment(ctx, { date: day, team: col.team.service_team_id, duration: S.start === '' ? undefined : S.length, time: `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}` });
+    addAppointment(ctx, { date: day, team: col.team.service_team_id, duration: S.start === '' ? undefined : S.length, emergency: S.emergency, time: `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}` });
   } });
   return h('div', {}, table, note);
 }
@@ -121,7 +123,7 @@ function listView(days, ctx) {
   const all = officeAppointments();
   if (S.span === 'team') {
     const day = days[0], appts = onDay(all, day);
-    return h('div', { class: 'slist' }, h('h3', {}, longDay(day)), fieldTeams(office()).filter((t) => bookable(dayMap(day), day, [t.guide_id, t.veterinarian_id], t.service_team_id)).map((t) => { const l = appts.filter((a) => a.service_team_id === t.service_team_id);
+    return h('div', { class: 'slist' }, h('h3', {}, longDay(day)), fieldTeams(office()).filter((t) => bookable(dayMap(day), day, [t.guide_id, t.veterinarian_id], teamDuty(day, t.service_team_id), t.service_team_id)).map((t) => { const l = appts.filter((a) => a.service_team_id === t.service_team_id);
       return h('section', {}, h('h4', {}, h('i', { class: 'dot', style: { background: t.color_hex } }), t.name), l.length ? h('ul', {}, l.map((a) => apptLine(a, ctx))) : h('p', { class: 'hint indent' }, 'No appointments')); }));
   }
   return h('div', { class: 'slist' }, days.map((d) => { const appts = onDay(all, d), teams = [...new Set(appts.map((a) => a.service_team_id))];
@@ -143,7 +145,7 @@ export function schedule(ctx) {
     S.span === 'team' && S.fmt === 'table' ? roleFilter(S.roles, re, BOOKING_ROLE_CHOICES) : null,
     S.span === 'team' ? timeFilter(re) : null,
     S.fmt === 'table' ? tableView(days, ctx) : listView(days, ctx),
-    S.span === 'team' && S.fmt === 'table' ? legend() : null);
+    S.span === 'team' && S.fmt === 'table' ? legend(['available', 'off_shift', 'scheduled', 'on_call', 'vacation', 'unavailable']) : null);
 }
 
 // ---------- Add appointment popup ----------
@@ -151,8 +153,8 @@ export function addAppointment(ctx, preset = {}) {
   const clients = () => TB.rows('party.client').sort((a, b) => a.display_name.localeCompare(b.display_name)).map((c) => [c.client_id, c.display_name]);
   const pets = (cid) => TB.where('party.patient', { client_id: cid }).map((p) => [p.patient_id, p.name]);
   const types = TB.rows('ref.appointment_type').sort((a, b) => a.sort_order - b.sort_order).map((t) => [t.appointment_type, t.label]);
-  const st = { date: preset.date || S.date, time: preset.time || '10:00', client: preset.client || '', patient: preset.patient || '', team: preset.team || '', duration: preset.duration };
-  const problems = (teamId) => { const s = new Date(`${st.date}T${st.time}`); return bookingProblems(teamId, s.toISOString(), new Date(s.getTime() + Number(st.duration || 60) * 60000).toISOString()); };
+  const st = { date: preset.date || S.date, time: preset.time || '10:00', client: preset.client || '', patient: preset.patient || '', team: preset.team || '', duration: preset.duration, emergency: preset.emergency ?? S.emergency };
+  const problems = (teamId) => { const s = new Date(`${st.date}T${st.time}`); return bookingProblems(teamId, s.toISOString(), new Date(s.getTime() + Number(st.duration || 60) * 60000).toISOString(), { emergency: st.emergency }); };
   const body = h('div', { class: 'addappt' }); let m;
   const err = h('p', { class: 'gate bad', role: 'alert', hidden: true });
   const draw = () => {
@@ -174,6 +176,7 @@ export function addAppointment(ctx, preset = {}) {
       h('div', { class: 'field' }, cl.querySelector('label'), h('div', { class: 'ctl' }, cl.querySelector('select'), btn('Add new client', newClient, 'ghost'))),
       h('div', { class: 'field' }, pt.querySelector('label'), h('div', { class: 'ctl' }, pt.querySelector('select'), btn('Add new patient', newPatient, 'ghost', { disabled: !st.client }))),
       type, team, dateIn, timeIn, dur),
+      check('Emergency visit (any time, inside or outside shifts)', st.emergency, (on) => { st.emergency = on; draw(); }),
       ...(lost ? [h('p', { class: 'gate bad', role: 'alert' }, lost)] : []),
       err, h('div', { class: 'actions' }, btn('Save appointment', save, 'primary', { 'data-primary': '' }), btn('Cancel', () => m.close(), 'ghost')));
   };
@@ -187,7 +190,7 @@ export function addAppointment(ctx, preset = {}) {
   async function save() {
     const miss = [!st.client && 'Select a client', !st.patient && 'Select a patient', !(st.team) && 'Select a field team'].filter(Boolean);
     if (miss.length) { err.hidden = false; err.textContent = miss.join('. ') + '.'; return; }
-    const r = await actions.addAppointment({ client_id: st.client, patient_id: st.patient, team_id: st.team, date: st.date, time: st.time, duration: st.duration || 60, type: st.type || types[0][0] });
+    const r = await actions.addAppointment({ client_id: st.client, patient_id: st.patient, team_id: st.team, date: st.date, time: st.time, duration: st.duration || 60, type: st.type || types[0][0], emergency: st.emergency });
     if (r && r.error) { err.hidden = false; err.textContent = r.error; return; }
     m.close(); S.date = st.date; toast('Appointment added'); ctx.go('schedule');
   }

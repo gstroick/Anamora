@@ -1,6 +1,6 @@
 # Einstein Data Dictionary
 
-Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 118 tables and 7 reporting views, listed with the schema as prefix.
+Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 120 tables and 7 reporting views, listed with the schema as prefix.
 
 
 
@@ -110,11 +110,13 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `ref.sex` | List of pet sex values (Female, Male). | 4 |
 | `ref.species` | List of species (Canine, Feline). | 4 |
 | `ref.tax_code` | Tax code and rate in basis points per jurisdiction with effective dates. | 8 |
-| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 13 |
+| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 14 |
 | `sched.route` | Daily route for a team with draft and approval and optimizer version. | 8 |
 | `sched.route_stop` | Ordered stop on a route with planned and actual times and override reason. | 9 |
 | `sched.service_team` | Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule. | 7 |
 | `sched.service_team_area` | Service area covered by a field team. | 2 |
+| `sched.shift` | Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday. | 8 |
+| `sched.shift_assignment` | A field team or staff member placed on a shift for one date. | 5 |
 | `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 6 |
 | `sched.vehicle` | Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags. | 6 |
 | `visit.consent_record` | Signed consent with template version, signer, authority check, signature image and witness. | 11 |
@@ -1354,7 +1356,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 - **Primary key:** `employee_id`  ·  **Columns:** 17
 - **References:** `hr.office`
-- **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.dea_registration`, `hr.employee_phone`, `hr.employee_role`, `hr.vet_licensure`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.route`, `sched.service_team`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
+- **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.dea_registration`, `hr.employee_phone`, `hr.employee_role`, `hr.vet_licensure`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.route`, `sched.service_team`, `sched.shift_assignment`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -1420,7 +1422,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 - **Primary key:** `office_id`  ·  **Columns:** 9
 - **References:** none outside itself
-- **Referenced by:** `hr.employee`, `hr.office_service_area`, `sched.service_team`
+- **Referenced by:** `hr.employee`, `hr.office_service_area`, `sched.service_team`, `sched.shift`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -2414,7 +2416,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Appointment window with status, hold expiry and conditions.
 
-- **Primary key:** `appointment_id`  ·  **Columns:** 13
+- **Primary key:** `appointment_id`  ·  **Columns:** 14
 - **References:** `casework.case_file`, `party.patient`, `ref.appointment_type`, `sched.service_team`, `sched.team`
 - **Referenced by:** `inv.kit`, `sched.route_stop`, `visit.visit`
 <!-- TABLE-ENTRY:END -->
@@ -2433,6 +2435,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | status | USER-DEFINED | no |  |
 | hold_expires_at | timestamp with time zone | yes |  |
 | conditions | text | yes |  |
+| is_emergency | boolean | no |  |
 | created_at | timestamp with time zone | no |  |
 
 ### sched.route
@@ -2485,7 +2488,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 
 - **Primary key:** `service_team_id`  ·  **Columns:** 7
 - **References:** `hr.employee`, `hr.office`
-- **Referenced by:** `casework.case_file`, `sched.appointment`, `sched.service_team_area`, `sched.team`
+- **Referenced by:** `casework.case_file`, `sched.appointment`, `sched.service_team_area`, `sched.shift_assignment`, `sched.team`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -2512,6 +2515,45 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 |---|---|---|---|
 | service_team_id | uuid | no | PK, FK to sched.service_team |
 | area_id | uuid | no | PK, FK to hr.office_service_area |
+
+### sched.shift
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday.
+
+- **Primary key:** `shift_id`  ·  **Columns:** 8
+- **References:** `hr.office`
+- **Referenced by:** `sched.shift_assignment`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| shift_id | uuid | no | PK |
+| office_id | uuid | no | FK to hr.office |
+| shift_role | text | no |  |
+| name | text | no |  |
+| start_time | time without time zone | no |  |
+| end_time | time without time zone | no |  |
+| day_pattern | text | no |  |
+| is_active | boolean | no |  |
+
+### sched.shift_assignment
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** A field team or staff member placed on a shift for one date.
+
+- **Primary key:** `assignment_id`  ·  **Columns:** 5
+- **References:** `hr.employee`, `sched.service_team`, `sched.shift`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| assignment_id | uuid | no | PK |
+| shift_id | uuid | no | FK to sched.shift |
+| service_date | date | no |  |
+| service_team_id | uuid | yes | FK to sched.service_team |
+| employee_id | uuid | yes | FK to hr.employee |
 
 ### sched.team
 

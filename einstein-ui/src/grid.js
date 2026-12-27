@@ -2,7 +2,7 @@
 import { h } from './util.js';
 import { check } from './ui.js';
 import * as TB from './tables.js';
-import { SLOTS, ROLE_CHOICES, STAFF_ROLES, slotText, statusLabel, fullName, rolesOf, fieldTeams, personSlot, teamSlot } from './availability.js';
+import { SLOTS, ROLE_CHOICES, STAFF_ROLES, slotText, statusLabel, fullName, rolesOf, fieldTeams, personSlot, teamSlot, teamDuty, personDuty } from './availability.js';
 
 export const ROW = 17;                 // pixels per half hour: 7 AM to 7 PM fits in one view
 const scroll = new Map();              // scroll position per screen, so a redraw does not jump
@@ -32,8 +32,9 @@ export function dayGrid({ columns, key, selection, onSelect, onCell, label }) {
     g.append(h('div', { class: 'dtime' + (i % 2 ? '' : ' hr'), style: { gridColumn: '1', gridRow: String(i + 2) } }, i % 2 ? '' : slotText(i)));
     columns.forEach((col, c) => {
       const v = col.cell(i), status = v ? v.status : 'available';
-      const el = h('button', { type: 'button', class: `dcell s-${status}${i % 2 ? '' : ' hr'}`, style: { gridColumn: String(c + 2), gridRow: String(i + 2) }, 'data-col': c, 'data-slot': i, tabIndex: c === 0 && i === 14 ? 0 : -1,
-        'aria-label': `${col.label}, ${slotText(i)}, ${statusLabel(status)}${v && v.title ? ', ' + v.title : ''}`, title: `${slotText(i)} ${col.label}: ${statusLabel(status)}${v && v.title ? ' (' + v.title + ')' : ''}`,
+      const duty = col.duty?.has(i);
+      const el = h('button', { type: 'button', class: `dcell s-${status}${duty ? ' onduty' : ''}${i % 2 ? '' : ' hr'}`, style: { gridColumn: String(c + 2), gridRow: String(i + 2) }, 'data-col': c, 'data-slot': i, tabIndex: c === 0 && i === 14 ? 0 : -1,
+        'aria-label': `${col.label}, ${slotText(i)}, ${statusLabel(status)}${duty ? ', on shift' : ''}${v && v.title ? ', ' + v.title : ''}`, title: `${slotText(i)} ${col.label}: ${statusLabel(status)}${v && v.title ? ' (' + v.title + ')' : ''}`,
         onClick: (e) => click(e, c, i), onPointerdown: (e) => down(e, c, i), onPointerenter: () => over(c, i) }, v && v.text ? h('span', { class: 'ctext' }, v.text) : v && v.status === 'vacation' ? 'V' : '');
       cells[c][i] = el; g.append(el);
     });
@@ -51,12 +52,12 @@ export function dayGrid({ columns, key, selection, onSelect, onCell, label }) {
 }
 
 /** Columns for the chosen office and roles: one per staff member, or one per field team when Field Team is selected. */
-export function scheduleColumns(officeId, roles, map) {
+export function scheduleColumns(officeId, roles, map, date) {
   const cols = [], all = !roles.size;
-  if (roles.has('field_team')) for (const t of fieldTeams(officeId)) cols.push({ label: t.name, sub: `${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)}`, team: t, ids: [t.guide_id, t.veterinarian_id], cell: (i) => { const v = teamSlot(map, t, i); return v ? { status: 'unavailable', title: v.why } : null; } });
+  if (roles.has('field_team')) for (const t of fieldTeams(officeId)) cols.push({ label: t.name, duty: date ? teamDuty(date, t.service_team_id) : null, sub: `${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)}`, team: t, ids: [t.guide_id, t.veterinarian_id], cell: (i) => { const v = teamSlot(map, t, i); return v ? { status: 'unavailable', title: v.why } : null; } });
   const people = TB.rows('hr.employee').filter((e) => e.is_active !== false && (!officeId || e.office_id === officeId) && (all || rolesOf(e.employee_id).some((r) => roles.has(r))) && (!all || rolesOf(e.employee_id).some((r) => STAFF_ROLES.some(([k]) => k === r))))
     .sort((a, b) => { const rank = (x) => STAFF_ROLES.findIndex(([k]) => rolesOf(x.employee_id).includes(k)); return rank(a) - rank(b) || a.first_name.localeCompare(b.first_name); });
-  for (const e of people) cols.push({ label: `${e.first_name} ${e.last_name}`, sub: STAFF_ROLES.filter(([k]) => rolesOf(e.employee_id).includes(k)).map(([, l]) => l).join(', '), ids: [e.employee_id], person: e, cell: (i) => { const v = personSlot(map, e.employee_id, i); return v ? { status: v.status, title: v.appt ? 'booked appointment' : '' } : null; } });
+  for (const e of people) cols.push({ duty: date ? personDuty(date, e.employee_id) : null, label: `${e.first_name} ${e.last_name}`, sub: STAFF_ROLES.filter(([k]) => rolesOf(e.employee_id).includes(k)).map(([, l]) => l).join(', '), ids: [e.employee_id], person: e, cell: (i) => { const v = personSlot(map, e.employee_id, i); return v ? { status: v.status, title: v.appt ? 'booked appointment' : '' } : null; } });
   return cols;
 }
 export function roleFilter(selected, onChange, choices = ROLE_CHOICES) {

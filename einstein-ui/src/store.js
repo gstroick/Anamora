@@ -5,12 +5,13 @@ import { INTAKE_STATES, aftercareGuard, nextIntake, intakeGuard, nextAftercare, 
 import { record, seal } from './pqc.js';
 import * as TB from './tables.js';
 import { seedAll } from './seed.js';
-import { pointValues, pointRows, openingProblems, visitAddress, coverageText } from './intake-logic.js';
-import { bookingProblems, membersOf, setSlots, isFieldStaff, officeAreas, defaultOffice, fullName } from './availability.js';
+import { pointValues, pointRows, openingProblems, visitAddress, coverageText, byCode, openItems } from './intake-logic.js';
+import { bookingProblems, membersOf, setSlots, isFieldStaff, assignShift, unassignShift, ensureDefaultShifts, officeAreas, defaultOffice, fullName } from './availability.js';
 import { guessJurisdiction, COUNTIES } from './taxrates.js';
 import { saveIntake, writePatient, nextCaseNumber, resolveVet, resolveVetClinic } from './intake.js';
 import { me, employeeFor, session } from './session.js';
 import { caseDetails, apptView, addr } from './view.js';
+import { money } from './util.js';
 import { ymd, addDays, addMinutes, conflicts, formatPhone, weightToKg, toE164 } from './capture.js';
 import { quoteTotals, taxLine } from './domain.js';
 import { caseRate } from './taxrates.js';
@@ -84,6 +85,41 @@ export const notify = () => subs.forEach((f) => f());
 function upsertPoint(caseId, row) {
   const ex = TB.one('casework.intake_data_point', { case_id: caseId, point_code: row.point_code });
   if (ex) TB.upd('casework.intake_data_point', ex.data_point_id, row); else TB.ins('casework.intake_data_point', { case_id: caseId, reported_on: ymd(new Date()), ...row });
+}
+/** Re-derive the calculated and system-recorded intake values from the case records, so the stored register stays current after intake. */
+export function syncRegister(caseId) {
+  const points = TB.where('casework.intake_data_point', { case_id: caseId }), c = getCase(caseId); if (!points.length || !c) return;
+  const at = (t) => new Date(t).toLocaleString(), set = (code, text) => {
+    const row = points.find((p) => p.point_code === code), p = byCode[code]; if (!row) return;
+    const v = String(text || '') || null;
+    TB.upd('casework.intake_data_point', row.data_point_id, { value_text: v, status: v ? 'known' : p.cls === 'D' || p.cls === 'G' ? 'not_applicable' : p.cls === 'C' ? 'pending_family' : 'unknown', blocks_progress: p.cls === 'C' && !v });
+    row.value_text = v;
+  };
+  const appt = TB.rows('sched.appointment').find((x) => x.case_id === caseId && x.status !== 'cancelled');
+  if (appt) { const view = apptView(appt); set('D41', ymd(new Date(appt.window_start))); set('D42', `${view.start} to ${view.end}`); set('D43', (TB.find('sched.service_team', appt.service_team_id) || {}).name); }
+  set('D71', c.id); set('D75', c.state.replace(/_/g, ' '));
+  set('D76', TB.where('casework.contact_log', { case_id: caseId }).map((l) => at(l.attempted_at)).join('; '));
+  const task = TB.where('casework.case_task', { case_id: caseId }).find((t) => t.status !== 'done');
+  if (task) { set('D79', fullName(task.owner_id)); set('D80', task.due_at ? at(task.due_at) : ''); }
+  else if (TB.where('casework.case_task', { case_id: caseId }).length) { set('D79', ''); set('D80', ''); }
+  const invoice = TB.one('fin.invoice', { case_id: caseId }), paid = invoice ? TB.where('fin.payment', { invoice_id: invoice.invoice_id }).filter((p) => p.status === 'succeeded') : [];
+  const quote = TB.one('fin.quote', { case_id: caseId }), sum = paid.reduce((n, p) => n + p.amount_cents, 0);
+  if (quote && c.quote.length) {
+    const items = QUOTE_CATALOG.filter((i) => c.quote.includes(i.id)), list = (f) => items.filter(f).map((i) => `${i.label} ${money(i.cents)}`).join(', ');
+    set('D59', `${money(quote.total_cents)} including ${money(quote.tax_cents)} sales tax`); set('D60', list((i) => i.id === 'visit') || 'None selected'); set('D61', list((i) => i.id !== 'visit') || 'No optional items'); if (paid.length || !points.find((r) => r.point_code === 'D66')?.value_text) set('D65', money(Math.max(0, quote.total_cents - sum)));
+  }
+  if (paid.length) { const p = paid[paid.length - 1]; set('D66', money(sum)); set('D67', `${at(p.paid_at)}, reference ${p.idempotency_key}`); set('D68', p.method_category); }
+  if (c.state === 'ready_for_service' && c.row.ready_for_service_at) set('D83', `Ready for Service. Approved by ${fullName(c.row.ready_for_service_by)} on ${at(c.row.ready_for_service_at)}`);
+  set('D78', openItems(Object.fromEntries(points.map((p) => [p.point_code, p.value_text]))).map((p) => p.title).join(', ') || 'No critical items open');
+}
+/** After the last visit is cancelled, the confirmed date, window and team are no longer true. */
+function releaseVisit(caseId) {
+  if (TB.rows('sched.appointment').some((x) => x.case_id === caseId && x.status !== 'cancelled')) return syncRegister(caseId);
+  for (const p of TB.where('casework.intake_data_point', { case_id: caseId })) {
+    if (['D41', 'D42', 'D43'].includes(p.point_code)) TB.upd('casework.intake_data_point', p.data_point_id, { value_text: null, status: 'not_applicable' });
+    if (p.point_code === 'INTAKE.DRAFT') TB.upd('casework.intake_data_point', p.data_point_id, { value_text: JSON.stringify({ ...JSON.parse(p.value_text), visit_date: '', visit_time: '', book: false, emergency: false }) });
+  }
+  syncRegister(caseId);
 }
 /** Display values for all 102 data requirements, including those only the application knows (case ID, price, team, and so on). */
 export function guidedValues(d, c, extras = {}) {
@@ -167,7 +203,7 @@ export const actions = {
     const existing = TB.rows('sched.appointment').find((x) => x.case_id === c.caseId && x.status !== 'cancelled');
     if (d.book && !existing) {
       if (!ids.patientId || !d.team_id || !d.visit_date || !d.visit_time) bookingError = 'To book the visit, record the pet name and species, the field team, the visit date and the arrival time.';
-      else { const r = await actions.addAppointment({ client_id: ids.clientId, patient_id: ids.patientId, team_id: d.team_id, date: d.visit_date, time: d.visit_time, duration: d.duration || 60, type: a.D51 === 'aftercare_only' ? 'aftercare_delivery' : 'euthanasia' }); if (r.error) bookingError = r.error; }
+      else { const r = await actions.addAppointment({ client_id: ids.clientId, patient_id: ids.patientId, team_id: d.team_id, date: d.visit_date, time: d.visit_time, duration: d.duration || 60, emergency: d.emergency, type: a.D51 === 'aftercare_only' ? 'aftercare_delivery' : 'euthanasia' }); if (r.error) bookingError = r.error; }
     }
     if (d.team_id) TB.upd('casework.case_file', c.caseId, { preferred_service_team_id: d.team_id });
 
@@ -201,7 +237,7 @@ export const actions = {
       keep.add((ex || TB.ins('hr.office_service_area', v)).area_id);
     }
     for (const r of TB.where('hr.office_service_area', { office_id: id })) if (!keep.has(r.area_id)) { if (used.has(r.area_id)) TB.replaceWhere('sched.service_team_area', { area_id: r.area_id }, []); TB.del('hr.office_service_area', r.area_id); }
-    await signed('office_save', id, {}); notify(); return { id };
+    ensureDefaultShifts(id); await signed('office_save', id, {}); notify(); return { id };
   },
   async saveStaff(employeeId, s) {
     const vals = { first_name: s.first_name.trim(), last_name: s.last_name.trim(), email: s.email.trim(), personal_email: s.personal_email.trim() || null, office_id: s.office_id || null, street_address: s.street_address.trim() || null, apt_suite: s.apt_suite.trim() || null, city: s.city.trim() || null, state_code: s.state_code.trim().toUpperCase() || null, zip5: s.zip5.trim() || null };
@@ -229,37 +265,46 @@ export const actions = {
     await signed('field_team_save', id, {}); notify(); return { id };
   },
   async setSchedule(employeeIds, dates, slots, status) { if (status === 'scheduled' && employeeIds.some(isFieldStaff)) return { error: 'Guides and veterinarians are scheduled only by booking their field team.' }; setSlots(employeeIds, dates, slots, status); await signed('staff_schedule', employeeIds[0], { people: employeeIds.length, days: dates.length, status }); notify(); },
+  async saveShift(shiftId, v) {
+    if (!v.name.trim() || !v.start_time || !v.end_time) return { error: 'Enter the shift name, start and end.' };
+    if (v.end_time <= v.start_time) return { error: 'The end time must be after the start time.' };
+    if ([v.start_time, v.end_time].some((t) => !['00', '30'].includes(t.slice(3, 5)))) return { error: 'Shifts start and end on the hour or half hour.' };
+    const vals = { ...v, name: v.name.trim() }; const id = shiftId ? (TB.upd('sched.shift', shiftId, vals), shiftId) : TB.ins('sched.shift', { ...vals, is_active: true }).shift_id;
+    await signed('shift_save', id, { role: v.shift_role }); notify(); return { id };
+  },
+  async removeShift(shiftId) { TB.upd('sched.shift', shiftId, { is_active: false }); await signed('shift_remove', shiftId, {}); notify(); },
+  async scheduleShift(shiftId, ids, from, until, pattern, remove = false) { const n = (remove ? unassignShift : assignShift)(shiftId, ids, from, until, pattern); await signed(remove ? 'shift_unassign' : 'shift_assign', shiftId, { n }); notify(); return { n }; },
   async newPatient(clientId, d) { const p = writePatient(clientId, d, null, resolveVet(d.primary_vet), null); await signed('patient_create', p.patient_id, { client: clientId }); notify(); return p.patient_id; },
   async advanceCase(id) {
     const c = getCase(id), to = nextIntake(c.state); if (!to) return toast('No further step', 'warn');
     const why = intakeGuard(c, to); if (why) return toast(why, 'bad');
     const from = c.state; c.history.push({ to, at: Date.now() }); c.state = to; mirrorCase(c);
     TB.ins('casework.case_state_history', { case_id: c.caseId, from_state: UI_TO_SCHEMA[from], to_state: UI_TO_SCHEMA[to], changed_by: me() });
-    await signed('case_state', id, { to }); toast(`${id} moved to ${to.replace(/_/g, ' ')}`); notify();
+    syncRegister(c.caseId); await signed('case_state', id, { to }); toast(`${id} moved to ${to.replace(/_/g, ' ')}`); notify();
   },
-  async setFlag(id, k, v) { const c = getCase(id); c.flags[k] = v; mirrorCase(c); await signed('rfs_flag', id, { k, v }); notify(); },
+  async setFlag(id, k, v) { const c = getCase(id); c.flags[k] = v; mirrorCase(c); syncRegister(c.caseId); await signed('rfs_flag', id, { k, v }); notify(); },
   async addLog(id, text, channel = 'phone', direction = 'outbound', connected = true) {
     const c = getCase(id); c.log.unshift({ at: Date.now(), text, channel });
     TB.ins('casework.contact_log', { case_id: c.caseId, channel, direction, attempted_at: iso(), connected, summary: text, employee_id: me() });
     TB.upd('casework.case_file', c.caseId, { last_family_contact_at: connected ? iso() : c.row.last_family_contact_at });
-    await signed('contact_log', id, { channel }); notify();
+    syncRegister(c.caseId); await signed('contact_log', id, { channel }); notify();
   },
-  async addTask(id, title, blocking, dueH = 24) { const c = getCase(id); const t = { t: title, blocking: !!blocking, done: false }; c.tasks.push(t); mirrorTask(c, t); await signed('task_add', id, {}); notify(); },
-  async toggleTask(id, i) { const c = getCase(id), t = c.tasks[i]; t.done = !t.done; mirrorTask(c, t); await signed('task', id, { i, done: t.done }); notify(); },
+  async addTask(id, title, blocking, dueH = 24) { const c = getCase(id); const t = { t: title, blocking: !!blocking, done: false }; c.tasks.push(t); mirrorTask(c, t); syncRegister(c.caseId); await signed('task_add', id, {}); notify(); },
+  async toggleTask(id, i) { const c = getCase(id), t = c.tasks[i]; t.done = !t.done; mirrorTask(c, t); syncRegister(c.caseId); await signed('task', id, { i, done: t.done }); notify(); },
   async setTaxJ(id, county, city) { const c = getCase(id); c.taxJ = county === 'auto' ? null : { county, city }; await signed('tax_jurisdiction', id, { county, city }); notify(); },
-  async setQuote(id, ids, bundled) { const c = getCase(id); c.quote = ids; c.bundled = bundled; mirrorQuote(c); await signed('quote', id, { ids }); notify(); },
+  async setQuote(id, ids, bundled) { const c = getCase(id); c.quote = ids; c.bundled = bundled; mirrorQuote(c); syncRegister(c.caseId); await signed('quote', id, { ids }); notify(); },
   async addAppointment(d) {
     const day = d.date, start = new Date(`${d.date}T${d.time}`).toISOString(), end = addMinutes(start, Number(d.duration));
     const cs = caseForPatient(d.client_id, d.patient_id); const cand = { service_team_id: d.team_id, window_start: start, window_end: end, status: 'scheduled' };
     const clash = conflicts(TB.rows('sched.appointment'), cand); if (clash.length) return { error: 'That team already has an appointment in this time range.' };
-    const busy = bookingProblems(d.team_id, start, end); if (busy.length) return { error: `That team is unavailable: ${busy.join('; ')}.` };
+    const busy = bookingProblems(d.team_id, start, end, { emergency: !!d.emergency }); if (busy.length) return { error: `That team is unavailable: ${busy.join('; ')}.` };
     const tm = ensureTeam(d.team_id, day);
-    const a = TB.ins('sched.appointment', { case_id: cs.case_id, patient_id: d.patient_id, service_team_id: d.team_id, team_id: tm ? tm.team_id : null, window_start: start, window_end: end, duration_minutes: Number(d.duration), appointment_type: d.type, status: 'scheduled', conditions: d.conditions || null });
+    const a = TB.ins('sched.appointment', { case_id: cs.case_id, patient_id: d.patient_id, service_team_id: d.team_id, team_id: tm ? tm.team_id : null, window_start: start, window_end: end, duration_minutes: Number(d.duration), appointment_type: d.type, status: 'scheduled', conditions: d.conditions || null, is_emergency: !!d.emergency });
     const c = ensureOverlay(cs.case_id); if (!c.appointmentId) { c.appointmentId = a.appointment_id; c.stop = db.cases.length + 1; }
     if (d.type === 'euthanasia' && !db.visits[c.id]) db.visits[c.id] = newVisit();
-    await signed('appointment_add', a.appointment_id, { case: c.id }); notify(); return { id: a.appointment_id };
+    syncRegister(cs.case_id); await signed('appointment_add', a.appointment_id, { case: c.id }); notify(); return { id: a.appointment_id };
   },
-  async cancelAppointment(id) { TB.upd('sched.appointment', id, { status: 'cancelled' }); await signed('appointment_cancel', id, {}); notify(); },
+  async cancelAppointment(id) { const a = TB.upd('sched.appointment', id, { status: 'cancelled' }) && TB.find('sched.appointment', id); if (a) releaseVisit(a.case_id); await signed('appointment_cancel', id, {}); notify(); },
   async advanceAftercare(id) {
     const a = db.aftercare.find((x) => x.id === id), to = nextAftercare(a.state); if (!to) return toast('Case is complete', 'warn');
     const why = aftercareGuard(a, to); if (why) return toast(why, 'bad');
@@ -310,7 +355,7 @@ export const actions = {
     const c = getCase(id), v = db.visits[id]; const q = TB.one('fin.quote', { case_id: c.caseId }); const rate = caseRate(c).total, t = quoteTotals(c.quote, c.bundled, rate);
     let inv = TB.one('fin.invoice', { case_id: c.caseId }); if (!inv) { inv = TB.ins('fin.invoice', { case_id: c.caseId, quote_id: q ? q.quote_id : null, invoice_number: 'INV-' + c.id, issued_at: iso(), subtotal_cents: t.sub, tax_cents: t.tax, adjustments_cents: 0, amount_due_cents: t.total }); for (const i of t.items) { const p = TB.one('fin.price_item', { sku: i.id }); TB.ins('fin.invoice_line', { invoice_id: inv.invoice_id, price_item_id: p.price_item_id, description: i.label, quantity: 1, unit_price_cents: i.cents, tax_code: p.tax_code, tax_cents: taxLine(i.cents, c.bundled && i.kind === 'cremation' && c.quote.includes('urn_standard') ? 'urn' : i.kind, rate) }); } }
     TB.ins('fin.payment', { invoice_id: inv.invoice_id, amount_cents: t.total, status: 'succeeded', method_category: method || 'card', collected_by: me(), paid_at: iso(), idempotency_key: 'pay-' + c.id + '-' + Date.now() });
-    c.flags.payment = true; mirrorCase(c); v.paid = true; await signed('payment_received', id, {}); notify();
+    c.flags.payment = true; mirrorCase(c); v.paid = true; syncRegister(c.caseId); await signed('payment_received', id, {}); notify();
   },
   async custody(id, tag, tag2, f = {}) {
     const c = getCase(id), v = db.visits[id];

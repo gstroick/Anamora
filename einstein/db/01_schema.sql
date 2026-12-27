@@ -535,6 +535,25 @@ CREATE TABLE sched.service_team_area (         -- geographic service areas a fie
   area_id         uuid NOT NULL REFERENCES hr.office_service_area(area_id),
   PRIMARY KEY (service_team_id, area_id)
 );
+CREATE TABLE sched.shift (                     -- working shifts Operations defines for each role
+  shift_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  office_id    uuid NOT NULL REFERENCES hr.office(office_id),
+  shift_role   text NOT NULL CHECK (shift_role IN ('field_team','care_coordinator','operations','aftercare')),
+  name         text NOT NULL,
+  start_time   time NOT NULL,
+  end_time     time NOT NULL CHECK (end_time > start_time),
+  day_pattern  text NOT NULL DEFAULT 'daily' CHECK (day_pattern IN ('daily','mon_thu')),
+  is_active    boolean NOT NULL DEFAULT true
+);
+CREATE TABLE sched.shift_assignment (          -- one field team or one staff member on a shift on one date
+  assignment_id   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  shift_id        uuid NOT NULL REFERENCES sched.shift(shift_id),
+  service_date    date NOT NULL,
+  service_team_id uuid REFERENCES sched.service_team(service_team_id),
+  employee_id     uuid REFERENCES hr.employee(employee_id),
+  CHECK (num_nonnulls(service_team_id, employee_id) = 1),
+  UNIQUE NULLS NOT DISTINCT (shift_id, service_date, service_team_id, employee_id)
+);
 CREATE TABLE sched.team (
   team_id      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   service_date date NOT NULL,
@@ -557,6 +576,7 @@ CREATE TABLE sched.appointment (
   status       sched.appointment_status NOT NULL DEFAULT 'offered',
   hold_expires_at timestamptz,
   conditions   text,
+  is_emergency boolean NOT NULL DEFAULT false,   -- emergency visits may fall outside shifts
   created_at   timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_appt_window ON sched.appointment(window_start);

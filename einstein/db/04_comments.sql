@@ -102,6 +102,8 @@ COMMENT ON TABLE ref.tax_code IS 'Module ref: tax code records. Reference data: 
 COMMENT ON TABLE sched.appointment IS 'Module sched: appointment records. Appointments, routes, vehicles and kits.';
 COMMENT ON TABLE sched.route IS 'Module sched: route records. Appointments, routes, vehicles and kits.';
 COMMENT ON TABLE sched.route_stop IS 'Module sched: route stop records. Appointments, routes, vehicles and kits.';
+COMMENT ON TABLE sched.shift IS 'Module sched: shift records. Working shifts for each staff role, daily or Monday through Thursday.';
+COMMENT ON TABLE sched.shift_assignment IS 'Module sched: shift_assignment records. Field teams and staff placed on a shift by date.';
 COMMENT ON TABLE sched.team IS 'Module sched: team records. Appointments, routes, vehicles and kits.';
 COMMENT ON TABLE sched.vehicle IS 'Module sched: vehicle records. Appointments, routes, vehicles and kits.';
 COMMENT ON TABLE visit.consent_record IS 'Module visit: consent record records. In-home visits, consent and medical records.';

@@ -92,6 +92,8 @@ export function guidedIntake(ctx) {
   const duration = field({ label: 'Visit length', name: 'duration', options: DURATIONS.map((x) => [x, `${x} minutes`]), value: appt ? appt.row.duration_minutes : draft.duration || 60, mic: false });
   const book = check(appt ? 'This visit is on the team schedule' : 'The family accepted: book this visit on the team schedule', !!appt, () => {}, !!appt);
   const teamNote = h('p', { class: 'warn', role: 'alert', hidden: true });
+  const emergency = check('Emergency visit (book at any time, inside or outside shifts)', appt ? !!appt.row.is_emergency : !!draft.emergency, () => {}, !!appt);
+  emergency.querySelector('input').dataset.emergency = '1';
   let dropped = '';   // why the last chosen team was removed from the list
   for (const x of [visitDate, prefDate]) { const i = x.querySelector('input'); i.min = ymd(new Date()); i.max = lastSchedulable(); i.dataset.check = 'date'; }
 
@@ -125,7 +127,7 @@ export function guidedIntake(ctx) {
     [step(2, 0, ownBox('D20', home.el, same, svcWrap), wrap(point('D22'), point('D23'), point('D24'), point('D26'), point('D25')), ownBox('D14', wrap(weight, unit, h('div', { class: 'field wb' }, basis.el))), wrap(b1, b2, tagged(age, 'D12'), tagged(sex, 'D13')), wrap(point('D17'), tagged(behavior, 'D18'), point('D19'), point('D30'), point('D32'), point('D33'))),
       step(2, 1, h('p', { class: 'hint' }, 'Let the family name the open question and choose the pace.'), enhanced('E01', 'E03', 'E04', 'E06', 'E07', 'E19'))],
     [step(3, 0, wrap(point('D51'), point('D53'), point('D54'), point('D55')), ownBox('D56', memorials), wrap(point('D57'), point('D45'), point('D46'), point('D47'), point('D50')), enhanced('E08', 'E09', 'E10', 'E11', 'E13', 'E14', 'E15')),
-      step(3, 1, wrap(auto('D21'), point('D35'), tagged(prefDate, 'D38'), prefTime, point('D40'), tagged(teamSel, 'D43')), teamNote, wrap(auto('D44'), support, auto('D52'), point('D58')))],
+      step(3, 1, wrap(auto('D21'), point('D35'), tagged(prefDate, 'D38'), prefTime, point('D40'), tagged(teamSel, 'D43')), emergency, teamNote, wrap(auto('D44'), support, auto('D52'), point('D58')))],
     [step(4, 0, quoteBox, wrap(auto('D59'), auto('D60'), auto('D61'), point('D62'), point('D63'), auto('D65'), point('D66'), point('D67'), point('D68'), point('D69'), point('D70'))),
       step(4, 1, wrap(tagged(visitDate, 'D41'), tagged(visitTime, 'D42'), duration, point('D64')), book)],
     [step(5, 0, readBack, wrap(point('D82')), enhanced('E17')),
@@ -161,7 +163,7 @@ export function guidedIntake(ctx) {
     return { answers: ans, first_name: val(el, 'first_name'), last_name: val(el, 'last_name'), email: val(el, 'email'), phones: phones.get(), comm, reps: reps.get(), primary_vet: primary.get(), referring_same: sameRef.querySelector('input').checked, referring_vet: sameRef.querySelector('input').checked ? null : referring.get(),
       pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), age_years: val(el, 'age_years'), behavior: CHECKS.card(val(el, 'behavior')) ? '' : val(el, 'behavior'),
       home: home.get(), serviceSame: same.querySelector('input').checked, service: service.get(), memorials: Array.from(el.querySelectorAll('[data-memorial]')).filter((x) => x.checked).map((x) => x.dataset.memorial),
-      pref_date: val(el, 'pref_date'), pref_time: val(el, 'pref_time'), team_id: val(el, 'team_id'), visit_date: val(el, 'visit_date'), visit_time: val(el, 'visit_time'), duration: Number(val(el, 'duration')) || 60, book: book.querySelector('input').checked, support_override: val(el, 'support_override'),
+      pref_date: val(el, 'pref_date'), pref_time: val(el, 'pref_time'), team_id: val(el, 'team_id'), visit_date: val(el, 'visit_date'), visit_time: val(el, 'visit_time'), duration: Number(val(el, 'duration')) || 60, emergency: emergency.querySelector('input').checked, book: book.querySelector('input').checked, support_override: val(el, 'support_override'),
       next_action: val(el, 'next_action'), task_owner: val(el, 'task_owner'), task_due: val(el, 'task_due'), exception: val(el, 'exception'), exception_note: val(el, 'exception_note'), rfs: rfsState, accepted_by: val(el, 'accepted_by'), log_contact: logContact.querySelector('input').checked,
       rfsFlags: RFS_CHECKS.filter(([k]) => rfsState[k]).flatMap(([, , flags]) => flags) };
   }
@@ -193,7 +195,7 @@ export function guidedIntake(ctx) {
     // immediate availability warning for the chosen team and time
     const day = d.visit_date || d.pref_date, time = d.visit_time || d.pref_time;
     const sel = teamSel.querySelector('select'), s = !appt && day && time ? new Date(`${day}T${time}`).toISOString() : null;
-    const problems = (id) => (s ? bookingProblems(id, s, addMinutes(s, d.duration)) : []);
+    const problems = (id) => (s ? bookingProblems(id, s, addMinutes(s, d.duration), { emergency: d.emergency }) : []);
     const free = teams.filter((t) => !problems(t.service_team_id).length), chosen = sel.value;
     if (chosen && !appt && problems(chosen).length) dropped = `${teams.find((t) => t.service_team_id === chosen)?.name} is not available then: ${problems(chosen).join('; ')}. Only available teams are listed.`;
     else if (chosen) dropped = '';
