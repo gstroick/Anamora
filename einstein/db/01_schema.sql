@@ -122,7 +122,7 @@ CREATE TABLE ref.breed (                       -- breed tables supplied by Anamo
 CREATE TABLE ref.appointment_type (            -- stored list of services (Euthanasia, Aftercare Delivery)
   type_code    text PRIMARY KEY,
   label        text NOT NULL UNIQUE,
-  default_minutes int CHECK (default_minutes IN (15,30,45,60)),
+  default_minutes int CHECK (default_minutes IN (10,15,30,45,60)),
   is_active    boolean NOT NULL DEFAULT true
 );
 CREATE TABLE ref.tax_code (                    -- PAY-7
@@ -572,12 +572,15 @@ CREATE TABLE sched.appointment (
   service_team_id uuid REFERENCES sched.service_team(service_team_id),
   patient_id   uuid REFERENCES party.patient(patient_id),
   appointment_type text REFERENCES ref.appointment_type(type_code),
-  duration_minutes int CHECK (duration_minutes IN (15,30,45,60)),
+  duration_minutes int CHECK (duration_minutes IN (10,15,30,45,60)),
+  travel_minutes int NOT NULL DEFAULT 30 CHECK (travel_minutes BETWEEN 0 AND 240),   -- drive to the client before arrival
+  employee_id  uuid REFERENCES hr.employee(employee_id),   -- Aftercare Coordinator visits; field visits use the team
   status       sched.appointment_status NOT NULL DEFAULT 'offered',
   hold_expires_at timestamptz,
   conditions   text,
   is_emergency boolean NOT NULL DEFAULT false,   -- emergency visits may fall outside shifts
-  created_at   timestamptz NOT NULL DEFAULT now()
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  CHECK (service_team_id IS NULL OR employee_id IS NULL)
 );
 CREATE INDEX ix_appt_window ON sched.appointment(window_start);
 CREATE TABLE sched.route (

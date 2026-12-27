@@ -33,6 +33,8 @@ This document maps every data element in the Einstein schema (120 tables) to the
 | Shift definitions by role (daily or Monday through Thursday) | `sched.shift` | Operations, Shifts |
 | Field teams and staff placed on a shift by date | `sched.shift_assignment` | Operations, Shifts |
 | Emergency visit marker | `sched.appointment.is_emergency` | Schedule, New inquiry |
+| Travel time before a visit (default 30 minutes, adjustable) | `sched.appointment.travel_minutes` | Schedule, New inquiry, Aftercare visits |
+| Aftercare Coordinator visit to a family (up to 10 minutes) | `sched.appointment.employee_id` | Schedule, Aftercare: Visits |
 | Availability in half-hour intervals: available, scheduled, on-call, vacation, unavailable | `hr.availability` | Operations, Staff schedule |
 | Intake data points from the Intake Data Reference, in the Desktop Procedure sequence | `casework.intake_data_point` plus the case, client, patient and appointment tables | Customer care, New inquiry (7 windows) |
 

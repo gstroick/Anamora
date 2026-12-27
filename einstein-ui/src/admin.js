@@ -6,7 +6,7 @@ import { actions, toast } from './store.js';
 import { phoneRows } from './intakeform.js';
 import { calendarPopup } from './schedule.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, SHIFT_ROLES, DAY_PATTERNS, shiftsFor, runsOn, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
+import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, shiftLoad, SHIFT_ROLES, DAY_PATTERNS, shiftsFor, runsOn, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
 import { ymd, addDays, parseYmd, toE164, formatPhone, dayText } from './capture.js';
 
 const val = (el, n) => (el.querySelector(`[name="${n}"]`) || {}).value || '';
@@ -262,7 +262,11 @@ export function shiftScreen(ctx) {
   // who is on each shift on one day
   const day = field({ label: 'Show date', name: 'sh_day', type: 'date', value: W.date, mic: false });
   const di = day.querySelector('input'); di.addEventListener('change', () => { if (di.value) { W.date = di.value; re(); } });
-  const who = (s) => TB.rows('sched.shift_assignment').filter((a) => a.shift_id === s.shift_id && a.service_date === W.date).map((a) => (a.service_team_id ? TB.find('sched.service_team', a.service_team_id)?.name : fullName(a.employee_id))).sort().join(', ');
+  const who = (s) => TB.rows('sched.shift_assignment').filter((a) => a.shift_id === s.shift_id && a.service_date === W.date).map((a) => {
+    const name = a.service_team_id ? TB.find('sched.service_team', a.service_team_id)?.name : fullName(a.employee_id);
+    if (s.shift_role !== 'field_team' && s.shift_role !== 'aftercare') return name;
+    const load = shiftLoad(s, W.date, a.service_team_id || a.employee_id); return `${name} (${load.booked} of about ${load.capacity} visits)`;
+  }).sort().join(', ');
   const roster = card(`On shift ${dayText(W.date)}`, h('div', {}, day, list.map((s) => kv(`${roleName(s.shift_role)}, ${hours(s)}`, !runsOn(s.day_pattern, W.date) ? 'Shift does not run this day' : who(s) || 'No one scheduled'))));
 
   return h('div', { class: 'stack' }, officeSel, card('Schedule teams and staff', assign), roster, defs);

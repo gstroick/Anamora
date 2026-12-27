@@ -26,7 +26,14 @@ export const rolesOf = (id) => where('hr.employee_role', (r) => r.employee_id ==
 export const staffWithRole = (role, officeId) => rows('hr.employee').filter((e) => e.is_active !== false && (!officeId || e.office_id === officeId) && rolesOf(e.employee_id).includes(role));
 export const fieldTeams = (officeId) => rows('sched.service_team').filter((t) => t.is_active !== false && t.guide_id && t.veterinarian_id && (!officeId || t.office_id === officeId)).sort((a, b) => a.name.localeCompare(b.name));
 export const membersOf = (teamId) => { const t = find('sched.service_team', teamId); return t ? [t.guide_id, t.veterinarian_id].filter(Boolean) : []; };
-const apptMembers = (a) => { const dated = a.team_id && find('sched.team', a.team_id); return dated ? [dated.guide_id, dated.veterinarian_id] : membersOf(a.service_team_id); };
+// Every visit keeps its team busy for the drive to the client as well as the time there.
+export const TRAVEL_DEFAULT = 30;
+export const TRAVEL_CHOICES = [0, 15, 30, 45, 60, 75, 90, 120];
+export const FIELD_VISIT_MINUTES = 60, AFTERCARE_VISIT_MINUTES = 10;
+export const travelOf = (a) => a.travel_minutes ?? TRAVEL_DEFAULT;
+/** When the drive to this visit starts. */
+export const blockStart = (a) => new Date(new Date(a.window_start).getTime() - travelOf(a) * 60000).toISOString();
+const apptMembers = (a) => { if (a.employee_id) return [a.employee_id]; const dated = a.team_id && find('sched.team', a.team_id); return dated ? [dated.guide_id, dated.veterinarian_id] : membersOf(a.service_team_id); };
 
 /** employeeId -> 48 entries of null (available) or { status, appt }. Booked appointments count as scheduled for both team members. */
 export function dayMap(date) {
@@ -34,7 +41,7 @@ export function dayMap(date) {
   const col = (id) => { if (!m.has(id)) m.set(id, new Array(SLOTS).fill(null)); return m.get(id); };
   const hits = (s, e) => new Date(s).getTime() < to && new Date(e).getTime() > from;
   for (const r of rows('hr.availability')) if (hits(r.starts_at, r.ends_at)) for (const i of span(date, r.starts_at, r.ends_at)) col(r.employee_id)[i] = r.kind === 'available' ? null : { status: r.kind === 'time_off' ? 'vacation' : r.kind };
-  for (const a of rows('sched.appointment')) if (a.status !== 'cancelled' && hits(a.window_start, a.window_end)) for (const id of apptMembers(a)) for (const i of span(date, a.window_start, a.window_end)) col(id)[i] = { status: 'scheduled', appt: a };
+  for (const a of rows('sched.appointment')) if (a.status !== 'cancelled' && hits(blockStart(a), a.window_end)) for (const id of apptMembers(a)) for (const i of span(date, blockStart(a), a.window_end)) col(id)[i] = { status: 'scheduled', appt: a };
   return m;
 }
 export const personSlot = (map, id, i) => (map.get(id) || [])[i] || null;
@@ -43,11 +50,55 @@ export function teamSlot(map, team, i) {
   const busy = [team.guide_id, team.veterinarian_id].map((id) => [id, personSlot(map, id, i)]).filter(([, v]) => v);
   return busy.length ? { status: 'unavailable', why: busy.map(([id, v]) => `${fullName(id)} ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`).join(', ') } : null;
 }
-/** Plain-language reasons a team cannot be booked for [start, end). Empty when both members are free. */
-export function bookingProblems(teamId, start, end, { emergency = false } = {}) {
-  const out = new Set(); let d = ymd(new Date(start)); const last = ymd(new Date(new Date(end).getTime() - 1));
-  for (; d <= last; d = addDays(d, 1)) { const map = dayMap(d), duty = teamDuty(d, teamId); if (!emergency && span(d, start, end).some((i) => !duty.has(i))) out.add(`${find('sched.service_team', teamId)?.name || 'The team'} is not on a shift for the whole visit`); for (const i of span(d, start, end)) for (const id of membersOf(teamId)) { const v = personSlot(map, id, i); if (v) out.add(`${fullName(id)} is ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`); } }
-  return [...out];
+/** True when [from, to) lies inside the shifts that match, to the minute. Back-to-back shifts count as one. */
+function onShift(from, to, match) {
+  for (let t = from; t < to;) {
+    const date = ymd(new Date(t)), at = (hm) => new Date(`${date}T${hm.slice(0, 5)}`).getTime();
+    let next = t;
+    for (const a of rows('sched.shift_assignment')) if (a.service_date === date && match(a)) {
+      const s = find('sched.shift', a.shift_id); if (!s || s.is_active === false || !runsOn(s.day_pattern, date)) continue;
+      if (at(s.start_time) <= t && at(s.end_time) > next) next = at(s.end_time);
+    }
+    if (next === t) return false; t = next;
+  }
+  return true;
+}
+/** Plain-language reasons these people cannot make a visit that arrives at `start`, counting the drive there. */
+function visitProblems(ids, start, end, travel) {
+  const out = new Set(), from = new Date(start).getTime() - travel * 60000, to = new Date(end).getTime();
+  const overlaps = (s, e) => new Date(s).getTime() < to && new Date(e).getTime() > from;
+  for (const id of ids) {
+    for (const r of rows('hr.availability')) if (r.employee_id === id && r.kind !== 'available' && overlaps(r.starts_at, r.ends_at)) out.add(`${fullName(id)} is ${statusLabel(r.kind === 'time_off' ? 'vacation' : r.kind).toLowerCase()}`);
+    for (const a of rows('sched.appointment')) if (a.status !== 'cancelled' && apptMembers(a).includes(id) && overlaps(blockStart(a), a.window_end)) out.add(`${fullName(id)} is booked`);
+  }
+  return { out: [...out], from, to };
+}
+/** Reasons a field team cannot be booked for a visit. Empty when it can. */
+export function bookingProblems(teamId, start, end, { emergency = false, travel = TRAVEL_DEFAULT } = {}) {
+  const { out, from, to } = visitProblems(membersOf(teamId), start, end, travel);
+  if (!emergency && !onShift(from, to, (a) => a.service_team_id === teamId)) out.unshift(`${find('sched.service_team', teamId)?.name || 'The team'} is not on a shift for the whole visit and the drive there`);
+  return out;
+}
+/** The same checks for an Aftercare Coordinator's visit to a family. */
+export function aftercareProblems(employeeId, start, end, { emergency = false, travel = TRAVEL_DEFAULT } = {}) {
+  const { out, from, to } = visitProblems([employeeId], start, end, travel);
+  if (!emergency && !onShift(from, to, (a) => a.employee_id === employeeId)) out.unshift(`${fullName(employeeId)} is not on a shift for the whole visit and the drive there`);
+  return out;
+}
+/** First arrival time (HH:MM, 5-minute steps) on `date` for which `problems(start, end)` is empty. */
+export function nextArrival(date, duration, problems) {
+  for (let m = 0; m < 1440; m += 5) {
+    const s = new Date(`${date}T00:00`); s.setHours(0, m, 0, 0); if (s.getTime() < Date.now()) continue;
+    if (!problems(s.toISOString(), new Date(s.getTime() + duration * 60000).toISOString()).length) return `${String(s.getHours()).padStart(2, '0')}:${String(s.getMinutes()).padStart(2, '0')}`;
+  }
+  return '';
+}
+/** How many visits of this kind fit in a shift, and how many are already on it that day. */
+export function shiftLoad(shift, date, id) {
+  const at = (hm) => new Date(`${date}T${hm.slice(0, 5)}`).getTime(), from = at(shift.start_time), to = at(shift.end_time);
+  const each = (shift.shift_role === 'aftercare' ? AFTERCARE_VISIT_MINUTES : FIELD_VISIT_MINUTES) + TRAVEL_DEFAULT;
+  const booked = rows('sched.appointment').filter((a) => a.status !== 'cancelled' && (shift.shift_role === 'aftercare' ? a.employee_id : a.service_team_id) === id && new Date(blockStart(a)).getTime() >= from && new Date(blockStart(a)).getTime() < to).length;
+  return { booked, capacity: Math.floor((to - from) / 60000 / each) };
 }
 /** Dates for a weekly repeat: the same weekday from `date` through `until`, never more than two years ahead. */
 export function weeklyDates(date, until) {

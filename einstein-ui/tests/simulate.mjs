@@ -23,7 +23,7 @@ export async function simulate() {
   const team = TB.rows('sched.service_team')[0].service_team_id, day = ymd(new Date(Date.now() + 3 * 864e5));
   const r1 = await actions.addAppointment({ client_id: c.clientId, patient_id: c.patientId, team_id: team, date: day, time: '09:00', duration: 60, type: 'euthanasia' });
   const clash = await actions.addAppointment({ client_id: c.clientId, patient_id: pid, team_id: team, date: day, time: '09:30', duration: 30, type: 'aftercare_delivery' });
-  const r3 = await actions.addAppointment({ client_id: c.clientId, patient_id: pid, team_id: team, date: day, time: '10:00', duration: 30, type: 'aftercare_delivery' });
+  const r3 = await actions.addAppointment({ client_id: c.clientId, patient_id: pid, team_id: team, date: day, time: '10:30', duration: 30, type: 'aftercare_delivery' });
   await actions.addLog(id, 'Left voicemail', 'phone', 'outbound', false);
   const locs = TB.rows('inv.stock_location')[0];
   const supply = await actions.addItem({ sku: 'SIM-1', name: 'Gloves', category: 'ppe', unit: 'box', qty: 3, reorder: 1, location_id: locs.stock_location_id });

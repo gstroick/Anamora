@@ -21,7 +21,7 @@ export function seedReference() {
   const clinicIds = {}; for (const c of REF.clinics) clinicIds[c.name + '|' + c.street_address] = ins('party.referring_clinic', { name: c.name, street_address: c.street_address || null, suite: c.suite || null, city: c.city || null, state: c.state || 'MN', zip_code: c.zip_code || null, phone_e164: c.phone_e164 || null, website: c.website || null, source_note: c.source_note, is_active: true }).clinic_id;
   for (const v of REF.vets || []) ins('party.veterinarian', { clinic_id: clinicIds[v.clinic + '|' + v.street_address], first_name: v.first_name, last_name: v.last_name, notes: v.source_note, is_active: true });
   ins('ref.appointment_type', { type_code: 'euthanasia', label: 'Euthanasia', default_minutes: 60, is_active: true });
-  ins('ref.appointment_type', { type_code: 'aftercare_delivery', label: 'Aftercare Delivery', default_minutes: 30, is_active: true });
+  ins('ref.appointment_type', { type_code: 'aftercare_delivery', label: 'Aftercare Delivery', default_minutes: 10, is_active: true });
   const tx = { cremation: 'NONTAX_CREMATION', service: 'NONTAX_VET_SERVICE', urn: 'TAX_URN', memorial: 'TAX_GOODS' };
   for (const i of QUOTE_CATALOG) ins('fin.price_item', { jurisdiction_id: tc.jurisdiction_id, sku: i.id, description: i.label, is_mandatory: i.id === 'visit', unit_price_cents: i.cents, tax_code: tx[i.kind], effective_from: '2026-01-01' });
 }
@@ -87,7 +87,7 @@ const CASES = [
   ['AN-1045', 'Karl', 'Haugen', 'Bella', 'canine', 'female', 'Golden Retriever', 12, 53, addr('905 W 50th St', '', 'Minneapolis', '55419'), 'Lindgren', 'scheduled', 7, { team: 'Team Aster', day: 0, h: 14, m: 0, min: 60, type: 'euthanasia' }, { next: 'Visit 2:00 PM', dueH: 2, urg: 'today' }],
   ['AN-1046', 'Soo-jin', 'Park', 'Ginger', 'feline', 'female', 'Domestic Longhair', 14, 10.1, addr('1730 Randolph Ave', '', 'St. Paul', '55105'), 'Alvarez', 'scheduled', 7, { team: 'Team Birch', day: 0, h: 16, m: 30, min: 60, type: 'euthanasia' }, { next: 'Visit 4:30 PM', dueH: 4, urg: 'today' }],
   ['AN-1047', 'Luis', 'Moreno', 'Duke', 'canine', 'male', 'German Shepherd', 11, 90, addr('312 Oak Grove St', '', 'Bloomington', '55420'), 'Whitfield', 'scheduled', 7, { team: 'Team Aster', day: 1, h: 10, m: 0, min: 60, type: 'euthanasia' }, { next: 'Visit tomorrow 10:00 AM', dueH: 20, urg: 'tomorrow' }],
-  ['AN-1048', 'Grace', 'Nguyen', 'Pepper', 'feline', 'male', 'Domestic Shorthair', 16, 9.8, addr('77 Cedar Ave', '', 'Richfield', '55423'), 'Nair', 'scheduled', 7, { team: 'Team Cedar', day: 0, h: 11, m: 0, min: 30, type: 'aftercare_delivery' }, { next: 'Aftercare delivery 11:00 AM', dueH: 3, urg: 'today' }],
+  ['AN-1048', 'Grace', 'Nguyen', 'Pepper', 'feline', 'male', 'Domestic Shorthair', 16, 9.8, addr('77 Cedar Ave', '', 'Richfield', '55423'), 'Nair', 'scheduled', 7, { who: 'Alma', day: 0, h: 11, m: 0, min: 10, type: 'aftercare_delivery' }, { next: 'Aftercare delivery 11:00 AM', dueH: 3, urg: 'today' }],
   ['AN-1049', 'Noah', 'Berg', 'Willow', 'canine', 'female', 'Border Collie', 10, 44, addr('640 Grand Ave', '', 'St. Paul', '55105'), 'Bell', 'scheduled', 7, { team: 'Team Cedar', day: 0, h: 10, m: 0, min: 60, type: 'euthanasia' }, { next: 'Visit 10:00 AM', dueH: 1, urg: 'today' }],
   ['AN-1050', 'Fatima', 'Abdi', 'Luna', 'feline', 'female', 'Siamese', 13, 8.1, addr('2900 Cedar Lake Rd', 'Apt 12', 'St. Louis Park', '55416'), 'Ostrander', 'scheduled', 7, { team: 'Team Birch', day: 2, h: 13, m: 0, min: 45, type: 'euthanasia' }, { next: 'Visit in two days', dueH: 40, urg: 'week' }],
 ];
@@ -109,8 +109,8 @@ export function seedCases() {
     bumpCaseNumber(Number(no.slice(3)));
     const o = { id: no, ...ids, ui, nflags, tasks: x.tasks || [], next: x.next, dueH: x.dueH };
     if (appt) {
-      const day = addDays(today, appt.day), a = ins('sched.appointment', { case_id: ids.caseId, patient_id: ids.patientId, service_team_id: teamId(appt.team), window_start: at(day, appt.h, appt.m), window_end: at(day, appt.h, appt.m + appt.min), duration_minutes: appt.min, appointment_type: appt.type, status: 'scheduled' });
-      const tm = one('sched.team', (t) => t.service_date === day && t.service_team_id === a.service_team_id); a.team_id = tm ? tm.team_id : null; o.appointmentId = a.appointment_id; o.stop = k;
+      const day = addDays(today, appt.day), a = ins('sched.appointment', { case_id: ids.caseId, patient_id: ids.patientId, service_team_id: appt.who ? null : teamId(appt.team), employee_id: appt.who ? one('hr.employee', (e) => e.first_name === appt.who).employee_id : null, travel_minutes: 30, window_start: at(day, appt.h, appt.m), window_end: at(day, appt.h, appt.m + appt.min), duration_minutes: appt.min, appointment_type: appt.type, status: 'scheduled' });
+      const tm = one('sched.team', (t) => t.service_date === day && t.service_team_id === a.service_team_id); a.team_id = tm ? tm.team_id : null; if (!appt.who) { o.appointmentId = a.appointment_id; o.stop = k; }
     }
     out.cases.push(o);
   }

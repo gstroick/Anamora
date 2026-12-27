@@ -3,7 +3,7 @@ import { actions, TB, session, getCase } from '../src/store.js';
 import { startSession } from '../src/pqc.js';
 import { seedAll } from '../src/seed.js';
 import { ymd, addDays } from '../src/capture.js';
-import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf, isOpen, BOOKING_ROLE_CHOICES, shiftsFor, teamDuty } from '../src/availability.js';
+import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf, isOpen, BOOKING_ROLE_CHOICES, shiftsFor, teamDuty, aftercareProblems, nextArrival, shiftLoad } from '../src/availability.js';
 import { POINTS } from '../src/intake-spec.js';
 import { scheduleColumns } from '../src/grid.js';
 import { addOperations } from './simulate.mjs';
@@ -86,5 +86,15 @@ await t('the stored intake record follows later booking, contact and cancellatio
   await actions.addLog(c.id, 'Called back'); assert.ok(val('D76'));
   await actions.editCase(c.id, { ...form, last_name: 'Renamed', pet_name: 'Scout' }); assert.equal(val('D01'), 'Test Renamed'); assert.equal(val('D09'), 'Scout');
   await actions.cancelAppointment(a.id); for (const code of ['D41', 'D42', 'D43']) assert.ok(!val(code), code);
+});
+await t('travel counts: about three field visits and seven aftercare visits fit a shift', async () => {
+  let d = addDays(day, 100);
+  const [am] = shiftsFor(office, 'field_team'), [acm] = shiftsFor(office, 'aftercare'), birch = team('Team Birch').service_team_id, alma = who('Alma');
+  await actions.scheduleShift(am.shift_id, [birch], d, d, 'daily'); await actions.scheduleShift(acm.shift_id, [alma], d, d, 'daily');
+  const c = TB.rows('casework.case_file').find((x) => x.patient_id), fits = async (dur, problems, book) => { const times = []; for (let time; times.length < 20 && (time = nextArrival(d, dur, problems));) { const r = await book(time); assert.ok(r.id, r.error); times.push(time); } return times; };
+  assert.deepEqual(await fits(60, (s, e) => bookingProblems(birch, s, e), (time) => actions.addAppointment({ client_id: c.client_id, patient_id: c.patient_id, team_id: birch, date: d, time, duration: 60, type: 'euthanasia' })), ['08:30', '10:00', '11:30']);
+  const ac = await fits(10, (s, e) => aftercareProblems(alma, s, e), (time) => actions.addAftercareVisit({ case_id: c.case_id, employee_id: alma, date: d, time }));
+  assert.equal(ac.length, 7); assert.equal(ac[0], '08:30'); assert.equal(ac[1], '09:10');
+  assert.deepEqual(shiftLoad(acm, d, alma), { booked: 7, capacity: 7 }); assert.equal(shiftLoad(am, d, birch).capacity, 3);
 });
 console.log(`${n} passed`);

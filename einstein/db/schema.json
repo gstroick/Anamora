@@ -7115,10 +7115,26 @@
   {
    "s": "sched",
    "t": "appointment",
+   "c": "travel_minutes",
+   "d": "integer",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
    "c": "status",
    "d": "USER-DEFINED",
    "n": "NO",
-   "o": 10
+   "o": 12
   },
   {
    "s": "sched",
@@ -7126,7 +7142,7 @@
    "c": "hold_expires_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 11
+   "o": 13
   },
   {
    "s": "sched",
@@ -7134,7 +7150,7 @@
    "c": "conditions",
    "d": "text",
    "n": "YES",
-   "o": 12
+   "o": 14
   },
   {
    "s": "sched",
@@ -7142,7 +7158,7 @@
    "c": "is_emergency",
    "d": "boolean",
    "n": "NO",
-   "o": 13
+   "o": 15
   },
   {
    "s": "sched",
@@ -7150,7 +7166,7 @@
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 14
+   "o": 16
   },
   {
    "s": "sched",
@@ -8724,19 +8740,19 @@
   },
   {
    "s": "sched",
-   "t": "appointment",
-   "c": "case_id",
-   "rs": "casework",
-   "rt": "case_file",
-   "rc": "case_id"
+   "t": "route_stop",
+   "c": "route_id",
+   "rs": "sched",
+   "rt": "route",
+   "rc": "route_id"
   },
   {
    "s": "sched",
-   "t": "appointment",
-   "c": "team_id",
+   "t": "route_stop",
+   "c": "appointment_id",
    "rs": "sched",
-   "rt": "team",
-   "rc": "team_id"
+   "rt": "appointment",
+   "rc": "appointment_id"
   },
   {
    "s": "sched",
@@ -8797,6 +8813,22 @@
   {
    "s": "sched",
    "t": "appointment",
+   "c": "case_id",
+   "rs": "casework",
+   "rt": "case_file",
+   "rc": "case_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "team_id",
+   "rs": "sched",
+   "rt": "team",
+   "rc": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
    "c": "service_team_id",
    "rs": "sched",
    "rt": "service_team",
@@ -8817,6 +8849,14 @@
    "rs": "ref",
    "rt": "appointment_type",
    "rc": "type_code"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
   },
   {
    "s": "sched",
@@ -8841,22 +8881,6 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
-  },
-  {
-   "s": "sched",
-   "t": "route_stop",
-   "c": "route_id",
-   "rs": "sched",
-   "rt": "route",
-   "rc": "route_id"
-  },
-  {
-   "s": "sched",
-   "t": "route_stop",
-   "c": "appointment_id",
-   "rs": "sched",
-   "rt": "appointment",
-   "rc": "appointment_id"
   },
   {
    "s": "fin",
@@ -9244,6 +9268,14 @@
   },
   {
    "s": "cs",
+   "t": "reconciliation",
+   "c": "reconciled_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "cs",
    "t": "use_entry",
    "c": "transfer_id",
    "rs": "cs",
@@ -9313,14 +9345,6 @@
    "rs": "cs",
    "rt": "field_transfer",
    "rc": "transfer_id"
-  },
-  {
-   "s": "cs",
-   "t": "reconciliation",
-   "c": "reconciled_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
   },
   {
    "s": "cs",
@@ -9652,11 +9676,11 @@
   },
   {
    "s": "custody",
-   "t": "release_record",
-   "c": "return_id",
+   "t": "return_appointment",
+   "c": "aftercare_id",
    "rs": "custody",
-   "rt": "return_appointment",
-   "rc": "return_id"
+   "rt": "aftercare_case",
+   "rc": "aftercare_id"
   },
   {
    "s": "custody",
@@ -9685,14 +9709,6 @@
   {
    "s": "custody",
    "t": "return_appointment",
-   "c": "aftercare_id",
-   "rs": "custody",
-   "rt": "aftercare_case",
-   "rc": "aftercare_id"
-  },
-  {
-   "s": "custody",
-   "t": "return_appointment",
    "c": "assigned_to",
    "rs": "hr",
    "rt": "employee",
@@ -9705,6 +9721,14 @@
    "rs": "sched",
    "rt": "route_stop",
    "rc": "route_stop_id"
+  },
+  {
+   "s": "custody",
+   "t": "release_record",
+   "c": "return_id",
+   "rs": "custody",
+   "rt": "return_appointment",
+   "rc": "return_id"
   },
   {
    "s": "custody",
@@ -9729,6 +9753,14 @@
    "rs": "party",
    "rt": "referring_clinic",
    "rc": "clinic_id"
+  },
+  {
+   "s": "inv",
+   "t": "stock_balance",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
   },
   {
    "s": "inv",
@@ -9765,14 +9797,6 @@
   {
    "s": "inv",
    "t": "lot",
-   "c": "item_id",
-   "rs": "inv",
-   "rt": "item",
-   "rc": "item_id"
-  },
-  {
-   "s": "inv",
-   "t": "stock_balance",
    "c": "item_id",
    "rs": "inv",
    "rt": "item",
@@ -9868,6 +9892,14 @@
   },
   {
    "s": "inv",
+   "t": "cycle_count_line",
+   "c": "cycle_count_id",
+   "rs": "inv",
+   "rt": "cycle_count",
+   "rc": "cycle_count_id"
+  },
+  {
+   "s": "inv",
    "t": "po_line",
    "c": "po_id",
    "rs": "inv",
@@ -9937,14 +9969,6 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
-  },
-  {
-   "s": "inv",
-   "t": "cycle_count_line",
-   "c": "cycle_count_id",
-   "rs": "inv",
-   "rt": "cycle_count",
-   "rc": "cycle_count_id"
   },
   {
    "s": "inv",
@@ -10743,11 +10767,6 @@
   },
   {
    "s": "party",
-   "t": "authorized_representative",
-   "c": "representative_id"
-  },
-  {
-   "s": "party",
    "t": "client_phone",
    "c": "client_phone_id"
   },
@@ -10765,6 +10784,11 @@
    "s": "party",
    "t": "client_comm_pref",
    "c": "topic"
+  },
+  {
+   "s": "party",
+   "t": "authorized_representative",
+   "c": "representative_id"
   },
   {
    "s": "party",
@@ -10793,11 +10817,6 @@
   },
   {
    "s": "casework",
-   "t": "intake_data_point",
-   "c": "data_point_id"
-  },
-  {
-   "s": "casework",
    "t": "case_file",
    "c": "case_id"
   },
@@ -10805,6 +10824,11 @@
    "s": "casework",
    "t": "case_state_history",
    "c": "history_id"
+  },
+  {
+   "s": "casework",
+   "t": "intake_data_point",
+   "c": "data_point_id"
   },
   {
    "s": "casework",
@@ -10868,11 +10892,6 @@
   },
   {
    "s": "sched",
-   "t": "appointment",
-   "c": "appointment_id"
-  },
-  {
-   "s": "sched",
    "t": "shift_assignment",
    "c": "assignment_id"
   },
@@ -10880,6 +10899,11 @@
    "s": "sched",
    "t": "team",
    "c": "team_id"
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "appointment_id"
   },
   {
    "s": "sched",
@@ -10908,11 +10932,6 @@
   },
   {
    "s": "fin",
-   "t": "payment",
-   "c": "payment_id"
-  },
-  {
-   "s": "fin",
    "t": "invoice",
    "c": "invoice_id"
   },
@@ -10920,6 +10939,11 @@
    "s": "fin",
    "t": "invoice_line",
    "c": "invoice_line_id"
+  },
+  {
+   "s": "fin",
+   "t": "payment",
+   "c": "payment_id"
   },
   {
    "s": "fin",
@@ -11052,11 +11076,6 @@
    "c": "reading_id"
   },
   {
-   "s": "custody",
-   "t": "aftercare_case",
-   "c": "aftercare_id"
-  },
-  {
    "s": "cs",
    "t": "temperature_excursion",
    "c": "excursion_id"
@@ -11093,6 +11112,11 @@
   },
   {
    "s": "custody",
+   "t": "aftercare_case",
+   "c": "aftercare_id"
+  },
+  {
+   "s": "custody",
    "t": "aftercare_state_history",
    "c": "history_id"
   },
@@ -11108,8 +11132,8 @@
   },
   {
    "s": "custody",
-   "t": "release_record",
-   "c": "release_id"
+   "t": "return_appointment",
+   "c": "return_id"
   },
   {
    "s": "custody",
@@ -11118,8 +11142,8 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "return_id"
+   "t": "release_record",
+   "c": "release_id"
   },
   {
    "s": "custody",
@@ -11258,6 +11282,11 @@
   },
   {
    "s": "platform",
+   "t": "sync_conflict",
+   "c": "conflict_id"
+  },
+  {
+   "s": "platform",
    "t": "integration_log",
    "c": "log_id"
   },
@@ -11275,11 +11304,6 @@
    "s": "platform",
    "t": "privacy_request",
    "c": "request_id"
-  },
-  {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "conflict_id"
   },
   {
    "s": "platform",
