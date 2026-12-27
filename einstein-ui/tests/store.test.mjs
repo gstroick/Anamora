@@ -9,7 +9,7 @@ import { saveIntake } from '../src/intake.js';
 import { validateIntake } from '../src/capture.js';
 let n = 0; const t = async (name, f) => { try { await f(); n++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + e.message); process.exitCode = 1; } };
 
-await t('all 112 tables are captured by a role or written by the system', () => { const c = coverage(), names = Object.keys(META); assert.equal(names.length, 112); assert.deepEqual(names.filter((x) => !c[x]), []); assert.deepEqual(Object.keys(c).filter((x) => !META[x]), []); });
+await t('all 118 tables are captured by a role or written by the system', () => { const c = coverage(), names = Object.keys(META); assert.equal(names.length, 118); assert.deepEqual(names.filter((x) => !c[x]), []); assert.deepEqual(Object.keys(c).filter((x) => !META[x]), []); });
 await t('every role owns at least one Records table and one screen', () => { const c = coverage(); for (const r of ['care', 'ops', 'guide', 'vet', 'aftercare', 'mgmt']) assert.ok(Object.values(c).some((l) => l.some((x) => x.role === r && /Records/.test(x.via))), r); });
 const r = await simulate(); const c = getCase(r.id), D = caseDetails(c.caseId);
 await t('client name is stored as first and last name', () => { assert.equal(D.client.first_name, 'Test'); assert.equal(D.client.last_name, 'Family'); assert.equal(D.client.display_name, 'Test Family'); });

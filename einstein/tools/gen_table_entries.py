@@ -63,6 +63,12 @@ P = {
 "fin.quote":"Versioned quote for a case with total, tax, mandatory-fee disclosure and acceptance.",
 "fin.quote_line":"Quote line, optional or bundled, with price and tax.",
 "fin.refund":"Refund against a payment, with approver and Stripe reference.",
+"hr.office":"Anamora office address and phone number.",
+"hr.office_service_area":"County, city or neighborhood an office supports.",
+"hr.employee_phone":"Staff phone numbers.",
+"hr.vet_licensure":"Veterinary credential and the state it is licensed in.",
+"hr.dea_registration":"DEA license control number for a veterinarian.",
+"sched.service_team_area":"Service area covered by a field team.",
 "hr.availability":"Employee availability or time-off window.",
 "hr.credential":"Employee license or registration (type, jurisdiction, encrypted identifier, expiry, verification).",
 "hr.employee":"Employee record linked to the identity provider; contact details and employment dates.",
@@ -129,7 +135,7 @@ sql=open('db/02_integrity.sql').read()
 appendonly={m for m in re.findall(r"ON ([a-z_]+\.[a-z_]+) FOR EACH ROW EXECUTE FUNCTION platform.forbid_mutation",sql)}
 special={"visit.medical_record":"Locked once signed (trigger `trg_med_record_lock`); later changes are addenda.","casework.case_file":"State changes are written to `casework.case_state_history` by trigger `trg_case_state`."}
 tabs=[k for k in P]
-assert len(tabs)==112 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
+assert len(tabs)==118 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
 md=open('docs/Data-Dictionary.md').read()
 md=re.sub(r"\n<!-- TABLE-ENTRY:BEGIN -->.*?<!-- TABLE-ENTRY:END -->\n","\n",md,flags=re.S)
 def entry(k):

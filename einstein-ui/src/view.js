@@ -26,7 +26,7 @@ export function breedsOf(patientId) {
 export function petOf(patientId) {
   const p = find('party.patient', patientId); if (!p) return null;
   const sp = find('ref.species', p.species_code), sx = find('ref.sex', p.sex_code);
-  return { ...p, species: sp ? sp.label : p.species_code, sex: sx ? sx.label : p.sex_code, breeds: breedsOf(patientId), breed: breedsOf(patientId).join(' / ') || 'Unknown', age: ageText(p), weight: weightText(p.weight_kg), weightBasis: p.weight_basis ? (p.weight_basis === 'actual' ? 'Actual' : 'Estimated') : '' };
+  return { ...p, species: sp ? sp.label : p.species_code, sex: sx ? sx.label : p.sex_code || 'Sex not recorded', breeds: breedsOf(patientId), breed: breedsOf(patientId).join(' / ') || 'Unknown', age: ageText(p), weight: weightText(p.weight_kg), weightBasis: p.weight_basis ? (p.weight_basis === 'actual' ? 'Actual' : 'Estimated') : '' };
 }
 export const addr = (id) => { const a = id && find('party.address', id); return a ? { ...a, text: addressLine(a) } : null; };
 /** Everything about one case in one object. */

@@ -1,7 +1,7 @@
 // Client, address, phone, communication, representative, veterinarian and pet capture (Care Coordinator).
 // Repeating entries show every saved entry plus exactly one blank entry, and a button adds another blank only when the last one is in use.
 import { h } from './util.js';
-import { field, check, btn, card, radios, modal } from './ui.js';
+import { field, check, btn, card, radios, modal, liveWarnings } from './ui.js';
 import * as TB from './tables.js';
 import { PHONE_LABELS, REP_ROLES, EMAIL_TOPICS, SMS_TOPICS, WEIGHT_UNITS, withOneBlank, isBlank, validateIntake, emptyAddress, kgToLbs, weightToKg, weightRangeCheck, ymd, formatPhone } from './capture.js';
 import { caseDetails, petOf } from './view.js';
@@ -33,7 +33,7 @@ export function phoneRows(saved, { label = 'phone' } = {}) {
   return { el: host, get: () => { sync(); return list.map((r) => ({ ...r })); } };
 }
 
-function addressBlock(name, a = {}, opts = {}) {
+export function addressBlock(name, a = {}, opts = {}) {
   const v = { ...emptyAddress(), ...a };
   const el = h('div', { class: 'addr', 'data-addr': name }, grid(
     field({ label: `${opts.title || name} street address`, name: `${name}_line1`, value: v.line1, required: opts.required, chars: 24, placeholder: '2214 Lyndale Ave S' }),
@@ -41,7 +41,7 @@ function addressBlock(name, a = {}, opts = {}) {
     field({ label: `${opts.title || name} city`, name: `${name}_city`, value: v.city, required: opts.required, chars: 13 }),
     field({ label: `${opts.title || name} state`, name: `${name}_state`, value: v.state, required: opts.required, mic: false, placeholder: 'MN', chars: 3 }),
     field({ label: `${opts.title || name} ZIP code`, name: `${name}_zip`, value: v.zip, required: opts.required, inputmode: 'numeric', mic: false, placeholder: '55405', chars: 6 })),
-  h('details', {}, h('summary', {}, 'Access and safety notes for the Guide'), grid(
+  opts.notes === false ? null : h('details', {}, h('summary', {}, 'Access and safety notes for the Guide'), grid(
     field({ label: `${opts.title || name} residence type`, chars: 14, mic: false, name: `${name}_residence_type`, options: [['', 'Not recorded'], ['house', 'House'], ['apartment', 'Apartment'], ['condo', 'Condo or townhome'], ['care_facility', 'Care facility'], ['other', 'Other']], value: a.residence_type || '' }),
     field({ label: `${opts.title || name} access obstacles`, name: `${name}_access_obstacles`, value: a.access_obstacles || '', placeholder: 'Stairs, gate code, parking', chars: 30 }),
     field({ label: `${opts.title || name} where the pet is resting`, name: `${name}_pet_location_notes`, value: a.pet_location_notes || '', chars: 30 }),
@@ -59,7 +59,7 @@ function repBlock(r, i) {
   el.querySelector('.check input').name = 'rp_sms';
   return { el, get: () => ({ first_name: val(el, 'rp_first'), last_name: val(el, 'rp_last'), email: val(el, 'rp_email'), role: val(el, 'rp_role'), notes: val(el, 'rp_notes'), sms_ok: el.querySelector('[name=rp_sms]').checked, phones: phones.get() }) };
 }
-function repeater(saved) {
+export function repeater(saved) {
   let blocks = []; const host = h('div', { class: 'repeat' });
   const add = btn('Add another authorized representative', () => { push(); draw(); }, 'secondary');
   const push = () => blocks.push(repBlock({}, blocks.length));
@@ -102,7 +102,7 @@ function combo({ label, name, getItems, value = '', onChange, chars = 40 }) {
   return { el: h('div', { class: 'combo-wrap' }, el, hidden), get value() { return selected; }, set, input };
 }
 
-function vetPicker(title, initialVetId, { initialClinicId } = {}) {
+export function vetPicker(title, initialVetId, { initialClinicId } = {}) {
   const iv = initialVetId && TB.find('party.veterinarian', initialVetId);
   const startClinic = (iv && iv.clinic_id) || initialClinicId || '';
   const clinicLabel = (c) => `${c.name}${c.city ? ' · ' + c.city : ''}${c.street_address ? ' · ' + c.street_address : ''}`;
@@ -153,9 +153,16 @@ export function petSection(p = {}, { team = true } = {}) {
     b1, b2, field({ label: 'Weight', name: 'weight', type: 'number', inputmode: 'decimal', step: '0.1', min: 0, value: weightVal, chars: 6 }), unit, h('div', { class: 'field wb' }, basis.el), ay,
     field({ label: 'Behavior history and mobility notes', name: 'behavior', rows: 2, value: behaviorVal, full: true, hint: 'Aggressive, Biting (last time and severity), or New people anxiety.' }),
     team ? field({ label: 'Preferred Anamora team', name: 'preferred_team', options: teamOpts, value: p.preferred_team || '', mic: false, hint: 'Only if the family has a preference', chars: 18 }) : null));
+  const confirmWeight = weightGuard(el, () => ({ weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex'), species: val(el, 'species') }));
+  return { el, confirmWeight, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
+    age_years: val(el, 'age_years'), behavior: val(el, 'behavior'), mobility: '', preferred_team: val(el, 'preferred_team') || null }) };
+}
+
+/** Warns as soon as a weight outside the breed range is entered. Returns a confirm function that resolves false when the user chooses to change it. */
+export function weightGuard(el, getData) {
   let acked = '', asking = false;
   const confirmWeight = () => new Promise((resolve) => {
-    const d = { weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), sex: val(el, 'sex'), species: val(el, 'species') };
+    const d = getData();
     const r = weightRangeCheck(d, TB.rows('ref.breed')); if (!r) return resolve(true);
     const key = [d.weight, d.weight_unit, d.breed1, d.breed2, d.species].join('|'); if (key === acked) return resolve(true);
     let done = false; const fin = (v) => { if (done) return; done = true; if (v) acked = key; asking = false; m.close(); resolve(v); };
@@ -167,8 +174,7 @@ export function petSection(p = {}, { team = true } = {}) {
   });
   // Warn as soon as the weight, unit or breed is entered, not only when the case is created.
   el.addEventListener('change', (ev) => { const n = ev.target && ev.target.name; if (['weight', 'weight_unit', 'breed1', 'breed2'].includes(n) && !asking && val(el, 'weight')) confirmWeight(); });
-  return { el, confirmWeight, get: () => ({ pet_name: val(el, 'pet_name'), species: val(el, 'species'), sex: val(el, 'sex'), breed1: val(el, 'breed1'), breed2: val(el, 'breed2'), weight: val(el, 'weight'), weight_unit: val(el, 'weight_unit'), weight_basis: basis.get(),
-    age_years: val(el, 'age_years'), behavior: val(el, 'behavior'), mobility: '', preferred_team: val(el, 'preferred_team') || null }) };
+  return confirmWeight;
 }
 
 /** Full intake form. `caseId` switches to edit mode. onSubmit(data) receives validated data. */
@@ -214,5 +220,6 @@ export function intakeForm({ caseId, onSubmit, submitLabel = 'Create case' }) {
     return { first_name: val(el, 'first_name'), last_name: val(el, 'last_name'), email: val(el, 'email'), accommodations: val(el, 'accommodations'), phones: phones.get(), comm, home: home.get(), serviceSame: sameSvc, service: service.get(), reps: reps.get(),
       primary_vet: pv, referring_same: sameRef.querySelector('input').checked, referring_vet: rv, ...p, inquiry_source: val(el, 'inquiry_source'), reason: val(el, 'reason') };
   }
+  liveWarnings(el);
   return el;
 }

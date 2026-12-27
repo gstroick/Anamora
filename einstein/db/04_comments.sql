@@ -126,3 +126,9 @@ COMMENT ON TABLE party.authorized_representative IS 'Module party: co-owners and
 COMMENT ON TABLE party.authorized_representative_phone IS 'Module party: representative phone numbers with label and primary flag.';
 COMMENT ON TABLE party.patient_breed IS 'Module party: patient breed selections (primary plus optional second breed).';
 COMMENT ON TABLE sched.service_team IS 'Module sched: named Anamora service teams used for scheduling and client preference.';
+COMMENT ON TABLE hr.office IS 'Module hr: Anamora offices.';
+COMMENT ON TABLE hr.office_service_area IS 'Module hr: counties, cities and neighborhoods supported by an office.';
+COMMENT ON TABLE hr.employee_phone IS 'Module hr: staff phone numbers.';
+COMMENT ON TABLE hr.vet_licensure IS 'Module hr: veterinary credentials by state.';
+COMMENT ON TABLE hr.dea_registration IS 'Module hr: DEA license control numbers.';
+COMMENT ON TABLE sched.service_team_area IS 'Module sched: service areas covered by a field team.';

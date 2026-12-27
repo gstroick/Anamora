@@ -1,13 +1,15 @@
 // Service schedule (Care Coordinator): list and table views, date navigation, calendar popup and the Add appointment popup.
 import { h, icon } from './util.js';
-import { btn, card, empty, field, kv, modal, chip } from './ui.js';
+import { btn, card, field, kv, modal, chip } from './ui.js';
 import * as TB from './tables.js';
 import { actions, getCase, toast } from './store.js';
 import { appointments, apptView, teamName, teamColor } from './view.js';
+import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
+import { dayMap, fieldTeams, defaultOffice, slotStart, bookingProblems, SLOTS } from './availability.js';
 import { intakeForm, petSection } from './intakeform.js';
 import { DURATIONS, ymd, parseYmd, addDays, viewDays, onDay, mergeRuns, slotSpan, monthGrid, dayText, minutesOf, timeText } from './capture.js';
 
-const S = { date: ymd(new Date()), span: 'day', fmt: 'table' };   // view state survives navigation between screens
+const S = { date: ymd(new Date()), span: 'team', fmt: 'table', office: '', roles: new Set(['field_team']) };   // view state survives navigation between screens
 const ROW = 24;                                                    // pixels per half hour
 const textOn = (hex) => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? '#1b1b1b' : '#ffffff'; };
 const longDay = (d) => parseYmd(d).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -46,7 +48,7 @@ function detailPopup(a, ctx) {
 }
 
 // ---------- table views ----------
-function hourRange(list) { let lo = 7, hi = 20; for (const a of list) { lo = Math.min(lo, Math.floor(minutesOf(a.window_start) / 60)); hi = Math.max(hi, Math.ceil((minutesOf(a.window_end) || 1440) / 60)); } return [lo, Math.min(hi, 24)]; }
+const hourRange = () => [0, 24];   // midnight to midnight; the view opens at 7 AM
 function lanes(runs) {   // side-by-side lanes for overlapping runs of different teams in one column
   const out = []; const sorted = [...runs].sort((a, b) => new Date(a.start) - new Date(b.start)); const ends = [];
   for (const r of sorted) { let i = ends.findIndex((e) => e <= new Date(r.start)); if (i < 0) { i = ends.length; ends.push(0); } ends[i] = new Date(r.end); out.push({ r, lane: i }); }
@@ -62,27 +64,46 @@ function column(runs, lo, hi, ctx) {
   }
   return col;
 }
+const scrollAt = { top: 14 * ROW, left: 0 };
 function grid(cols, lo, hi) {   // cols: [{label, el}]
   const hours = []; for (let t = lo; t < hi; t++) hours.push(h('div', { class: 'hour', style: { height: `${2 * ROW}px` } }, new Date(2000, 0, 1, t).toLocaleTimeString([], { hour: 'numeric' })));
-  return h('div', { class: 'tablewrap sched' }, h('div', { class: 'sgrid', style: { gridTemplateColumns: `56px repeat(${cols.length}, minmax(${cols.length > 3 ? 120 : 160}px, 1fr))` } },
+  const box = h('div', { class: 'tablewrap sched' }, h('div', { class: 'sgrid', style: { gridTemplateColumns: `56px repeat(${cols.length}, minmax(${cols.length > 3 ? 120 : 160}px, 1fr))` } },
     h('div', { class: 'corner' }), cols.map((c) => h('div', { class: 'chead' }, c.label)), h('div', { class: 'hours' }, hours), cols.map((c) => c.el)));
+  box.addEventListener('scroll', () => { scrollAt.top = box.scrollTop; scrollAt.left = box.scrollLeft; });
+  requestAnimationFrame(() => { box.scrollTop = scrollAt.top; box.scrollLeft = scrollAt.left; });
+  return box;
+}
+const office = () => S.office || defaultOffice();
+const officeAppointments = () => { const ids = new Set(fieldTeams(office()).map((t) => t.service_team_id)); return appointments().filter((a) => ids.has(a.service_team_id)); };
+/** Availability by field team or staff member, midnight to midnight, with booked visits shown in place. */
+function availabilityView(day, ctx) {
+  const map = dayMap(day), appts = onDay(appointments(), day);
+  const cols = scheduleColumns(office(), S.roles, map).map((col) => {
+    const at = (i) => appts.find((a) => (col.team ? a.service_team_id === col.team.service_team_id : (map.get(col.ids[0]) || [])[i]?.appt === a) && new Date(a.window_start) < slotStart(day, i + 1) && new Date(a.window_end) > slotStart(day, i));
+    const cell = (i) => { const a = at(i); if (!a) return col.cell(i); const v = apptView(a), first = i === 0 || at(i - 1) !== a; return { status: 'scheduled', appt: a, title: `${v.client}, ${v.pet}, ${v.start} to ${v.end}`, text: first ? `${v.client} · ${v.pet}` : '' }; };
+    return { ...col, cell };
+  });
+  return dayGrid({ columns: cols, key: 'care', label: `Availability for ${longDay(day)}`, onCell: (c, i) => {
+    const col = cols[c], v = col.cell(i);
+    if (v && v.appt) return detailPopup(v.appt, ctx);
+    if (v) return toast(`${col.label} is not available: ${v.title || v.status.replace('_', '-')}`, 'warn');
+    if (!col.team) return toast('Appointments are booked with a field team. Select the Field Team role to book one.', 'warn');
+    addAppointment(ctx, { date: day, team: col.team.service_team_id, time: `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}` });
+  } });
 }
 function tableView(days, ctx) {
-  const all = appointments(), list = days.flatMap((d) => onDay(all, d)), [lo, hi] = hourRange(list);
-  if (S.span === 'team') {
-    const day = days[0], appts = onDay(all, day), teams = TB.rows('sched.service_team').sort((a, b) => a.name.localeCompare(b.name));
-    return grid(teams.map((t) => ({ label: h('span', {}, h('i', { class: 'dot', style: { background: t.color_hex } }), t.name), el: column(mergeRuns(appts.filter((a) => a.service_team_id === t.service_team_id)), lo, hi, ctx) })), lo, hi);
-  }
-  return grid(days.map((d) => ({ label: days.length === 1 ? shortDay(d) : shortDay(d), el: column(mergeRuns(onDay(all, d)), lo, hi, ctx) })), lo, hi);
+  if (S.span === 'team') return availabilityView(days[0], ctx);
+  const all = officeAppointments(), [lo, hi] = hourRange();
+  return grid(days.map((d) => ({ label: shortDay(d), el: column(mergeRuns(onDay(all, d)), lo, hi, ctx) })), lo, hi);
 }
 
 // ---------- list views ----------
 function apptLine(a, ctx) { const v = apptView(a); return h('li', {}, h('button', { type: 'button', class: 'linkrow', onClick: () => detailPopup(a, ctx) }, h('strong', {}, `${v.start} to ${v.end}`), ` · ${v.client} · ${v.pet} · ${v.address || 'No service address'}`)); }
 function listView(days, ctx) {
-  const all = appointments();
+  const all = officeAppointments();
   if (S.span === 'team') {
     const day = days[0], appts = onDay(all, day);
-    return h('div', { class: 'slist' }, h('h3', {}, longDay(day)), TB.rows('sched.service_team').sort((a, b) => a.name.localeCompare(b.name)).map((t) => { const l = appts.filter((a) => a.service_team_id === t.service_team_id);
+    return h('div', { class: 'slist' }, h('h3', {}, longDay(day)), fieldTeams(office()).map((t) => { const l = appts.filter((a) => a.service_team_id === t.service_team_id);
       return h('section', {}, h('h4', {}, h('i', { class: 'dot', style: { background: t.color_hex } }), t.name), l.length ? h('ul', {}, l.map((a) => apptLine(a, ctx))) : h('p', { class: 'hint indent' }, 'No appointments')); }));
   }
   return h('div', { class: 'slist' }, days.map((d) => { const appts = onDay(all, d), teams = [...new Set(appts.map((a) => a.service_team_id))];
@@ -95,13 +116,15 @@ export function schedule(ctx) {
   const days = S.span === 'five' ? viewDays(S.date, 'five') : [S.date], re = () => ctx.go('schedule'), set = (k, v) => { S[k] = v; re(); }, nav = (n) => set('date', addDays(S.date, n));
   const seg = (key, items, label) => h('div', { class: 'seg', role: 'group', 'aria-label': label }, items.map(([k, l]) => h('button', { type: 'button', class: S[key] === k ? 'on' : '', 'aria-pressed': String(S[key] === k), onClick: () => set(key, k) }, l)));
   const heading = S.span === 'five' ? `${shortDay(days[0])} to ${shortDay(days[4])}` : longDay(S.date);
-  return h('div', { class: 'stack' },
-    h('div', { class: 'toolbar wrap' }, seg('span', [['day', 'Single day'], ['five', 'Next 5 days'], ['team', 'By team']], 'Schedule range'), seg('fmt', [['list', 'List'], ['table', 'Table']], 'Display format'), h('div', { class: 'grow' }),
+  return h('div', { class: 'stack tight' },
+    h('div', { class: 'toolbar wrap' }, seg('span', [['team', 'By team or staff'], ['day', 'Single day'], ['five', 'Next 5 days']], 'Schedule range'), seg('fmt', [['list', 'List'], ['table', 'Table']], 'Display format'), field({ label: 'Anamora office', name: 'care_office', options: TB.rows('hr.office').map((o) => [o.office_id, o.name]), value: office(), mic: false, chars: 14, onInput: (e) => set('office', e.target.value) }), h('div', { class: 'grow' }),
       h('button', { type: 'button', class: 'btn secondary', 'aria-label': 'Open calendar', onClick: () => calendarPopup(S.date, (d) => set('date', d)) }, icon('calendar', 20)),
       btn('Add appointment', () => addAppointment(ctx), 'primary', { 'data-primary': '' })),
     h('div', { class: 'datebar' }, h('button', { type: 'button', class: 'btn ghost', 'aria-label': 'One week earlier', onClick: () => nav(-7) }, '«'), h('button', { type: 'button', class: 'btn ghost', 'aria-label': 'One day earlier', onClick: () => nav(-1) }, '‹'),
       h('h2', { class: 'curdate', 'aria-live': 'polite' }, heading), h('button', { type: 'button', class: 'btn ghost', 'aria-label': 'One day later', onClick: () => nav(1) }, '›'), h('button', { type: 'button', class: 'btn ghost', 'aria-label': 'One week later', onClick: () => nav(7) }, '»')),
-    appointments().some((a) => days.includes(ymd(new Date(a.window_start)))) || S.fmt === 'table' || true ? (S.fmt === 'table' ? tableView(days, ctx) : listView(days, ctx)) : empty('No appointments.'));
+    S.span === 'team' && S.fmt === 'table' ? roleFilter(S.roles, re) : null,
+    S.fmt === 'table' ? tableView(days, ctx) : listView(days, ctx),
+    S.span === 'team' && S.fmt === 'table' ? legend() : null);
 }
 
 // ---------- Add appointment popup ----------
@@ -109,7 +132,8 @@ export function addAppointment(ctx, preset = {}) {
   const clients = () => TB.rows('party.client').sort((a, b) => a.display_name.localeCompare(b.display_name)).map((c) => [c.client_id, c.display_name]);
   const pets = (cid) => TB.where('party.patient', { client_id: cid }).map((p) => [p.patient_id, p.name]);
   const types = TB.rows('ref.appointment_type').sort((a, b) => a.sort_order - b.sort_order).map((t) => [t.appointment_type, t.label]);
-  const st = { date: preset.date || S.date, time: preset.time || '10:00', client: preset.client || '', patient: preset.patient || '' };
+  const st = { date: preset.date || S.date, time: preset.time || '10:00', client: preset.client || '', patient: preset.patient || '', team: preset.team || '' };
+  const problems = (teamId) => { const s = new Date(`${st.date}T${st.time}`); return bookingProblems(teamId, s.toISOString(), new Date(s.getTime() + Number(st.duration || 60) * 60000).toISOString()); };
   const body = h('div', { class: 'addappt' }); let m;
   const err = h('p', { class: 'gate bad', role: 'alert', hidden: true });
   const draw = () => {
@@ -117,8 +141,9 @@ export function addAppointment(ctx, preset = {}) {
     const pl = pets(st.client), pt = field({ label: 'Patient', name: 'patient', options: [['', st.client ? 'Select a pet' : 'Choose a client first'], ...pl], value: st.patient || (pl.length === 1 ? pl[0][0] : ''), required: true, mic: false, onInput: (e) => { st.patient = e.target.value; } });
     if (!st.patient && pl.length === 1) st.patient = pl[0][0];
     const type = field({ label: 'Appointment type', name: 'type', options: types, value: st.type || types[0][0], mic: false, onInput: (e) => { st.type = e.target.value; } });
-    const team = field({ label: 'Service team', name: 'team', options: [['', 'Select a team'], ...TB.options('sched.service_team')], value: st.team || '', required: true, mic: false, onInput: (e) => { st.team = e.target.value; } });
-    const dur = field({ label: 'Service duration', name: 'duration', options: DURATIONS.map((d) => [d, `${d} minutes`]), value: st.duration || 60, mic: false, onInput: (e) => { st.duration = e.target.value; } });
+    const team = field({ label: 'Field team', name: 'team', options: [['', 'Select a team'], ...fieldTeams(office()).map((t) => [t.service_team_id, t.name + (problems(t.service_team_id).length ? ' (unavailable)' : '')])], value: st.team || '', required: true, mic: false, onInput: (e) => { st.team = e.target.value; draw(); } });
+    const dur = field({ label: 'Service duration', name: 'duration', options: DURATIONS.map((d) => [d, `${d} minutes`]), value: st.duration || 60, mic: false, onInput: (e) => { st.duration = e.target.value; draw(); } });
+    const busy = st.team ? problems(st.team) : [];
     const dateIn = field({ label: 'Date', name: 'date', value: longDay(st.date), mic: false }); dateIn.querySelector('input').readOnly = true;
     const timeIn = field({ label: 'Start time', name: 'time', value: timeText(new Date(`${st.date}T${st.time}`).toISOString()), mic: false }); timeIn.querySelector('input').readOnly = true;
     const pick = (inp, fn, ic, lab) => { const c = inp.querySelector('.ctl'); c.append(h('button', { type: 'button', class: 'dict', 'aria-label': lab, onClick: fn }, icon(ic, 18))); inp.querySelector('input').addEventListener('click', fn); };
@@ -128,6 +153,7 @@ export function addAppointment(ctx, preset = {}) {
       h('div', { class: 'field' }, cl.querySelector('label'), h('div', { class: 'ctl' }, cl.querySelector('select'), btn('Add new client', newClient, 'ghost'))),
       h('div', { class: 'field' }, pt.querySelector('label'), h('div', { class: 'ctl' }, pt.querySelector('select'), btn('Add new patient', newPatient, 'ghost', { disabled: !st.client }))),
       type, team, dateIn, timeIn, dur),
+      ...(busy.length ? [h('p', { class: 'gate bad', role: 'alert' }, `This team is not available then: ${busy.join(', ')}.`)] : []),
       err, h('div', { class: 'actions' }, btn('Save appointment', save, 'primary', { 'data-primary': '' }), btn('Cancel', () => m.close(), 'ghost')));
   };
   function newClient() {
@@ -138,7 +164,7 @@ export function addAppointment(ctx, preset = {}) {
     const sub = modal('New patient', h('form', { class: 'intake', noValidate: true, onSubmit: async (ev) => { ev.preventDefault(); const d = ps.get(); if (!d.pet_name.trim()) { e2.replaceChildren(h('li', {}, 'Pet name is required')); return; } if (!(await ps.confirmWeight())) return; st.patient = await actions.newPatient(st.client, d); sub.close(); draw(); toast('Patient added'); } }, ps.el, e2, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'submit' }, 'Save patient'))), { wide: true });
   }
   async function save() {
-    const miss = [!st.client && 'Select a client', !st.patient && 'Select a patient', !(st.team) && 'Select a service team'].filter(Boolean);
+    const miss = [!st.client && 'Select a client', !st.patient && 'Select a patient', !(st.team) && 'Select a field team'].filter(Boolean);
     if (miss.length) { err.hidden = false; err.textContent = miss.join('. ') + '.'; return; }
     const r = await actions.addAppointment({ client_id: st.client, patient_id: st.patient, team_id: st.team, date: st.date, time: st.time, duration: st.duration || 60, type: st.type || types[0][0] });
     if (r && r.error) { err.hidden = false; err.textContent = r.error; return; }

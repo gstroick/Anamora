@@ -31,6 +31,7 @@ export function seedPeople() {
   const guides = ['Gina', 'Gabe', 'Gwen'].map((f) => emp(f, 'Guide', ['guide']));
   const vets = ['Vera', 'Vic', 'Val'].map((f, i) => emp(f, 'Vet', i === 0 ? ['veterinarian', 'dea_registrant', 'medical_director'] : ['veterinarian']));
   const teams = [['Team Aster', '#7b2fbf'], ['Team Birch', '#2e8b6f'], ['Team Cedar', '#c0762b']].map(([n, c]) => ins('sched.service_team', { name: n, color_hex: c, is_active: true }));
+  seedOffice(teams, guides, vets);
   const vehicles = ['Vehicle 1', 'Vehicle 2', 'Vehicle 3'].map((u, i) => ins('sched.vehicle', { unit_code: u, has_locked_cs_storage: true, has_temp_logger: true, is_active: true }));
   const today = ymd(new Date());
   for (let d = -1; d <= 8; d++) teams.forEach((t, i) => ins('sched.team', { service_date: addDays(today, d), guide_id: guides[i].employee_id, veterinarian_id: vets[i].employee_id, vehicle_id: vehicles[i].vehicle_id, service_team_id: t.service_team_id }));
@@ -40,6 +41,29 @@ export function seedPeople() {
   ins('party.supplier', { name: 'North Star Vet Supply', dea_registered: true, lead_time_days: 3 }); ins('party.supplier', { name: 'Memorial Goods Co.', dea_registered: false, lead_time_days: 7 });
   ins('party.crematory_partner', { name: 'Lakeside Pet Crematory', license_ref: 'MN-CR-0000', integration_mode: 'email', is_active: true });
   return { teams, guides, vets, vehicles };
+}
+
+// Placeholder office, staff profiles and availability: addresses, phone numbers, license and DEA numbers are invented.
+function seedOffice(teams, guides, vets) {
+  const office = ins('hr.office', { name: 'Twin Cities', street_address: '100 Example Ave S', suite: 'Suite 100', city: 'Minneapolis', state_code: 'MN', zip5: '55400', phone_e164: '+1' + P(100), is_active: true });
+  const areas = [['county', ['Hennepin', 'Ramsey', 'Dakota', 'Anoka', 'Washington', 'Scott', 'Carver']], ['city', ['Minneapolis', 'St. Paul', 'Edina', 'St. Louis Park', 'Bloomington', 'Richfield', 'Roseville']], ['neighborhood', ['Uptown', 'Linden Hills', 'Highland Park', 'Como Park']]]
+    .flatMap(([kind, names]) => names.map((name) => ins('hr.office_service_area', { office_id: office.office_id, kind, name, state_code: 'MN' })));
+  const staff = rows('hr.employee'), by = (first) => staff.find((e) => e.first_name === first);
+  staff.forEach((e, i) => { const phone = '+1' + P(800 + i);
+    Object.assign(e, { office_id: office.office_id, street_address: `${200 + i} Sample St`, apt_suite: null, city: 'Minneapolis', state_code: 'MN', zip5: '55400', personal_email: `${e.first_name}.${e.last_name}@example.test`.toLowerCase(), mobile_e164: phone });
+    ins('hr.employee_phone', { employee_id: e.employee_id, phone_e164: phone, label: 'mobile', is_primary: true }); });
+  for (const [v, states, control] of [[vets[0], ['MN', 'WI'], 'DEMO-0000001'], [vets[1], ['MN'], 'DEMO-0000002'], [vets[2], ['MN'], null]]) {
+    for (const s of states) ins('hr.vet_licensure', { employee_id: v.employee_id, credential: 'DVM', state_code: s });
+    if (control) ins('hr.dea_registration', { employee_id: v.employee_id, control_number: control });
+  }
+  teams.forEach((t, i) => Object.assign(t, { office_id: office.office_id, guide_id: guides[i].employee_id, veterinarian_id: vets[i].employee_id }));
+  // Gina also pairs with Vic, so a second team shares members with two others
+  const extra = ins('sched.service_team', { name: 'Team Dogwood', color_hex: '#2f6fb0', office_id: office.office_id, guide_id: guides[0].employee_id, veterinarian_id: vets[1].employee_id, is_active: true });
+  [...teams, extra].forEach((t, i) => areas.filter((a, k) => k % 4 === i || a.kind === 'county' && k < 2).forEach((a) => ins('sched.service_team_area', { service_team_id: t.service_team_id, area_id: a.area_id })));
+  const today = ymd(new Date()), block = (e, day, from, to, kind) => ins('hr.availability', { employee_id: e.employee_id, starts_at: at(addDays(today, day), from, 0), ends_at: at(addDays(today, day), to, 0), kind });
+  for (let d = 0; d < 5; d++) { block(by('Dana'), d, 8, 17, 'scheduled'); block(by('Owen'), d, 7, 16, 'scheduled'); }
+  block(guides[1], 0, 19, 24, 'on_call'); block(guides[2], 1, 0, 24, 'unavailable');
+  for (let d = 5; d <= 9; d++) { block(vets[2], d, 0, 24, 'vacation'); block(by('Alma'), d + 2, 0, 24, 'vacation'); }
 }
 
 const vetId = (last) => (one('party.veterinarian', (v) => v.last_name === last) || {}).veterinarian_id;

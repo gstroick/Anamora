@@ -30,6 +30,18 @@ export async function simulate() {
   const drugBad = await actions.addItem({ sku: 'SIM-2', name: 'Drug', category: 'controlled_substance', unit: 'mL', qty: 1, location_id: locs.stock_location_id });
   await actions.importList('ref.breed', 'Canine, Simulated Breed\nFeline, Simulated Cat');
   await actions.importList('party.veterinarian', 'Sam,Import,Import Clinic,612-555-0100,sam@example.com');
+  await addOperations();
   return { id, r1, clash, r3, supply, drugBad };
+}
+/** The Operations windows: an added office, a veterinarian profile, a field team, a schedule and a guided intake. */
+export async function addOperations() {
+  const office = await actions.saveOffice(null, { name: 'Test Office', street_address: '1 Test Way', suite: '', city: 'Duluth', state_code: 'mn', zip5: '55802', phone: '218-555-0100' }, [{ kind: 'county', name: 'St. Louis', state_code: 'MN' }]);
+  const person = (first, roles) => actions.saveStaff(null, { first_name: first, last_name: 'Tester', email: `${first}.tester@anamora.example`, personal_email: '', office_id: office.id, street_address: '2 Test Way', apt_suite: '', city: 'Duluth', state_code: 'MN', zip5: '55802',
+    phones: [{ number: '218-555-0111', label: 'mobile', primary: true }], roles, licensures: roles.includes('veterinarian') ? [{ credential: 'DVM', state_code: 'MN' }, { credential: 'DVM', state_code: 'wi' }] : [], has_dea: roles.includes('veterinarian'), dea_number: 'DEMO-TEST-1' });
+  const guide = await person('Gail', ['guide']), vet = await person('Vaughn', ['veterinarian']);
+  const area = TB.where('hr.office_service_area', { office_id: office.id })[0].area_id;
+  const team = await actions.saveFieldTeam(null, { name: 'Team North', office_id: office.id, guide_id: guide.id, veterinarian_id: vet.id, areas: [area] });
+  await actions.setSchedule([guide.id, vet.id], [ymd(new Date(Date.now() + 20 * 864e5))], [18, 19, 20], 'on_call');
+  return { office: office.id, guide: guide.id, vet: vet.id, team: team.id, area };
 }
 if (process.argv[1] && process.argv[1].endsWith('simulate.mjs')) { const r = await simulate(); console.log(JSON.stringify(r)); }
