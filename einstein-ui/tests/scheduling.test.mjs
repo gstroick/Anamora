@@ -3,7 +3,7 @@ import { actions, TB, session } from '../src/store.js';
 import { startSession } from '../src/pqc.js';
 import { seedAll } from '../src/seed.js';
 import { ymd, addDays } from '../src/capture.js';
-import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf } from '../src/availability.js';
+import { SLOTS, dayMap, personSlot, teamSlot, setSlots, fieldTeams, defaultOffice, bookingProblems, slotStart, weeklyDates, lastSchedulable, officeAreas, rolesOf, isOpen, BOOKING_ROLE_CHOICES } from '../src/availability.js';
 import { POINTS } from '../src/intake-spec.js';
 import { scheduleColumns } from '../src/grid.js';
 import { addOperations } from './simulate.mjs';
@@ -46,5 +46,15 @@ await t('a new field team can be booked', async () => {
   const r = await actions.addAppointment({ client_id: c.client_id, patient_id: p.patient_id, team_id: team('Team Dogwood').service_team_id, date: addDays(day, 3), time: '09:00', duration: 60, type: 'euthanasia' });
   assert.ok(r.id, r.error); assert.ok(TB.find('sched.appointment', r.id).team_id);
   const m = dayMap(addDays(day, 3)); assert.equal(personSlot(m, who('Gina'), 18).status, 'scheduled'); assert.equal(teamSlot(m, team('Team Aster'), 18).status, 'unavailable');
+});
+await t('guides and veterinarians are scheduled only through a team booking', async () => {
+  const r = await actions.setSchedule([who('Gina')], [addDays(day, 5)], [20], 'scheduled');
+  assert.ok(r.error); assert.equal(personSlot(dayMap(addDays(day, 5)), who('Gina'), 20), null);
+});
+await t('only a team whose members are both free for the whole visit is offered', () => {
+  const d = addDays(day, 6); setSlots([who('Gina')], [d], [19], 'vacation'); const m = dayMap(d);
+  const ids = (n) => [team(n).guide_id, team(n).veterinarian_id];
+  assert.equal(isOpen(m, ids('Team Aster'), [18, 19]), false); assert.equal(isOpen(m, ids('Team Aster'), [20, 21]), true); assert.equal(isOpen(m, ids('Team Birch'), [18, 19]), true);
+  assert.ok(!BOOKING_ROLE_CHOICES.some(([k]) => k === 'guide' || k === 'veterinarian'));
 });
 console.log(`${n} passed`);

@@ -59,7 +59,7 @@ export function scheduleColumns(officeId, roles, map) {
   for (const e of people) cols.push({ label: `${e.first_name} ${e.last_name}`, sub: STAFF_ROLES.filter(([k]) => rolesOf(e.employee_id).includes(k)).map(([, l]) => l).join(', '), ids: [e.employee_id], person: e, cell: (i) => { const v = personSlot(map, e.employee_id, i); return v ? { status: v.status, title: v.appt ? 'booked appointment' : '' } : null; } });
   return cols;
 }
-export function roleFilter(selected, onChange) {
-  return h('fieldset', { class: 'rolefilter' }, h('legend', {}, 'Roles to schedule'), h('div', { class: 'checks row' }, ROLE_CHOICES.map(([k, l]) => { const c = check(l, selected.has(k), (on) => { on ? selected.add(k) : selected.delete(k); onChange(); }); c.querySelector('input').dataset.rolefilter = k; return c; })));
+export function roleFilter(selected, onChange, choices = ROLE_CHOICES) {
+  return h('fieldset', { class: 'rolefilter' }, h('legend', {}, 'Roles to schedule'), h('div', { class: 'checks row' }, choices.map(([k, l]) => { const c = check(l, selected.has(k), (on) => { on ? selected.add(k) : selected.delete(k); onChange(); }); c.querySelector('input').dataset.rolefilter = k; return c; })));
 }
 

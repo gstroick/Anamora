@@ -92,6 +92,7 @@ export function guidedIntake(ctx) {
   const duration = field({ label: 'Visit length', name: 'duration', options: DURATIONS.map((x) => [x, `${x} minutes`]), value: appt ? appt.row.duration_minutes : draft.duration || 60, mic: false });
   const book = check(appt ? 'This visit is on the team schedule' : 'The family accepted: book this visit on the team schedule', !!appt, () => {}, !!appt);
   const teamNote = h('p', { class: 'warn', role: 'alert', hidden: true });
+  let dropped = '';   // why the last chosen team was removed from the list
   for (const x of [visitDate, prefDate]) { const i = x.querySelector('input'); i.min = ymd(new Date()); i.max = lastSchedulable(); i.dataset.check = 'date'; }
 
   const support = field({ label: 'Extra support (change the calculated value)', name: 'support_override', value: draft.support_override || '', chars: 44 });
@@ -191,8 +192,14 @@ export function guidedIntake(ctx) {
     brief.textContent = `${v.D09 || '[Pet]'} is ${v.D41 ? `scheduled for ${v.D41} ${v.D42}` : 'not yet scheduled'} at ${v.D20 || '[address]'}. Call ${v.D01 || '[contact]'} ${v.D03}. What matters most to the family: ${v.E06 || v.E05 || '[priority]'}. Clinical and handling: ${[v.D16, v.D18, v.D44].filter(Boolean).join('; ') || '[summary]'}. Access and transport: ${[v.D23, v.D52].filter(Boolean).join('; ') || '[details]'}. Aftercare: ${v.D53 || '[choice]'}. Remaining: ${d.next_action || '[task]'}${d.task_due ? ' by ' + new Date(d.task_due).toLocaleString() : ''}. Can you accept the case?`;
     // immediate availability warning for the chosen team and time
     const day = d.visit_date || d.pref_date, time = d.visit_time || d.pref_time;
-    let msg = '';
-    if (!appt && d.team_id && day && time) { const s = new Date(`${day}T${time}`).toISOString(), bad = bookingProblems(d.team_id, s, addMinutes(s, d.duration)); if (bad.length) msg = `This team is unavailable then: ${bad.join('; ')}.`; }
+    const sel = teamSel.querySelector('select'), s = !appt && day && time ? new Date(`${day}T${time}`).toISOString() : null;
+    const problems = (id) => (s ? bookingProblems(id, s, addMinutes(s, d.duration)) : []);
+    const free = teams.filter((t) => !problems(t.service_team_id).length), chosen = sel.value;
+    if (chosen && !appt && problems(chosen).length) dropped = `${teams.find((t) => t.service_team_id === chosen)?.name} is not available then: ${problems(chosen).join('; ')}. Only available teams are listed.`;
+    else if (chosen) dropped = '';
+    sel.replaceChildren(new Option(free.length ? 'Not assigned' : 'No team is available then', ''), ...free.map((t) => new Option(t.name, t.service_team_id)));
+    sel.value = free.some((t) => t.service_team_id === chosen) ? chosen : '';
+    const msg = s ? dropped || (free.length ? '' : 'No field team is available then. Choose another date or time.') : '';
     teamNote.hidden = !msg; teamNote.textContent = msg;
     setWarning(visitTime.querySelector('input'), msg);
     if (x.quoteIds.length === 0) setWarning(el.querySelector('[name=pt_D66]'), '');

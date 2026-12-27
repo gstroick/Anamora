@@ -6,7 +6,7 @@ import { record, seal } from './pqc.js';
 import * as TB from './tables.js';
 import { seedAll } from './seed.js';
 import { pointValues, pointRows, openingProblems, visitAddress, coverageText } from './intake-logic.js';
-import { bookingProblems, membersOf, setSlots, officeAreas, defaultOffice, fullName } from './availability.js';
+import { bookingProblems, membersOf, setSlots, isFieldStaff, officeAreas, defaultOffice, fullName } from './availability.js';
 import { guessJurisdiction, COUNTIES } from './taxrates.js';
 import { saveIntake, writePatient, nextCaseNumber, resolveVet, resolveVetClinic } from './intake.js';
 import { me, employeeFor, session } from './session.js';
@@ -228,7 +228,7 @@ export const actions = {
     for (const x of TB.where('sched.team', (x) => x.service_team_id === id && x.service_date >= today)) Object.assign(x, { guide_id: t.guide_id, veterinarian_id: t.veterinarian_id });
     await signed('field_team_save', id, {}); notify(); return { id };
   },
-  async setSchedule(employeeIds, dates, slots, status) { setSlots(employeeIds, dates, slots, status); await signed('staff_schedule', employeeIds[0], { people: employeeIds.length, days: dates.length, status }); notify(); },
+  async setSchedule(employeeIds, dates, slots, status) { if (status === 'scheduled' && employeeIds.some(isFieldStaff)) return { error: 'Guides and veterinarians are scheduled only by booking their field team.' }; setSlots(employeeIds, dates, slots, status); await signed('staff_schedule', employeeIds[0], { people: employeeIds.length, days: dates.length, status }); notify(); },
   async newPatient(clientId, d) { const p = writePatient(clientId, d, null, resolveVet(d.primary_vet), null); await signed('patient_create', p.patient_id, { client: clientId }); notify(); return p.patient_id; },
   async advanceCase(id) {
     const c = getCase(id), to = nextIntake(c.state); if (!to) return toast('No further step', 'warn');

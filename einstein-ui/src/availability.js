@@ -8,6 +8,9 @@ export const statusLabel = (k) => (STATUSES.find(([v]) => v === k) || [k, k])[1]
 export const STAFF_ROLES = [['care_coordinator', 'Care Coordinator'], ['guide', 'Guide'], ['veterinarian', 'Veterinarian'], ['aftercare', 'Aftercare Coordinator'], ['operations', 'Operations']];
 export const ROLE_CHOICES = [...STAFF_ROLES, ['field_team', 'Field Team']];
 export const MAX_DAYS_AHEAD = 730;
+// Guides and veterinarians are booked only as a field team, so the booking screens never offer them one at a time.
+export const FIELD_ROLES = ['guide', 'veterinarian'];
+export const BOOKING_ROLE_CHOICES = ROLE_CHOICES.filter(([k]) => !FIELD_ROLES.includes(k));
 export const lastSchedulable = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 2); return ymd(d); };
 
 export const slotStart = (date, i) => { const d = parseYmd(date); d.setHours(0, i * 30, 0, 0); return d; };
@@ -38,12 +41,12 @@ export const personSlot = (map, id, i) => (map.get(id) || [])[i] || null;
 /** A field team is available only when both members are. */
 export function teamSlot(map, team, i) {
   const busy = [team.guide_id, team.veterinarian_id].map((id) => [id, personSlot(map, id, i)]).filter(([, v]) => v);
-  return busy.length ? { status: 'unavailable', why: busy.map(([id, v]) => `${fullName(id)} ${statusLabel(v.status).toLowerCase()}`).join(', ') } : null;
+  return busy.length ? { status: 'unavailable', why: busy.map(([id, v]) => `${fullName(id)} ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`).join(', ') } : null;
 }
 /** Plain-language reasons a team cannot be booked for [start, end). Empty when both members are free. */
 export function bookingProblems(teamId, start, end) {
   const out = new Set(); let d = ymd(new Date(start)); const last = ymd(new Date(new Date(end).getTime() - 1));
-  for (; d <= last; d = addDays(d, 1)) { const map = dayMap(d); for (const i of span(d, start, end)) for (const id of membersOf(teamId)) { const v = personSlot(map, id, i); if (v) out.add(`${fullName(id)} is ${statusLabel(v.status).toLowerCase()}`); } }
+  for (; d <= last; d = addDays(d, 1)) { const map = dayMap(d); for (const i of span(d, start, end)) for (const id of membersOf(teamId)) { const v = personSlot(map, id, i); if (v) out.add(`${fullName(id)} is ${v.appt ? 'booked' : statusLabel(v.status).toLowerCase()}`); } }
   return [...out];
 }
 /** Dates for a weekly repeat: the same weekday from `date` through `until`, never more than two years ahead. */
@@ -66,6 +69,12 @@ export function setSlots(employeeIds, dates, slots, status) {
     for (const r of keep) ins('hr.availability', r);
     for (const [s, e] of targets) ins('hr.availability', { employee_id: id, starts_at: new Date(s).toISOString(), ends_at: new Date(e).toISOString(), kind: status });
   }
+}
+export const isFieldStaff = (id) => rolesOf(id).some((r) => FIELD_ROLES.includes(r));
+/** True when every listed person is free in every listed slot. With no slots given: free for at least one half hour of the day. */
+export function isOpen(map, ids, slots) {
+  const free = (i) => ids.every((id) => !personSlot(map, id, i));
+  return slots ? slots.every(free) : Array.from({ length: SLOTS }, (_, i) => i).some(free);
 }
 export const officeAreas = (officeId) => where('hr.office_service_area', (a) => !officeId || a.office_id === officeId);
 export const defaultOffice = () => (one('hr.office', (o) => o.is_active !== false) || {}).office_id || '';

@@ -6,7 +6,7 @@ import { actions, toast } from './store.js';
 import { phoneRows } from './intakeform.js';
 import { calendarPopup } from './schedule.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
+import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
 import { ymd, addDays, parseYmd, toE164, formatPhone, dayText } from './capture.js';
 
 const val = (el, n) => (el.querySelector(`[name="${n}"]`) || {}).value || '';
@@ -188,9 +188,10 @@ export function staffScheduleScreen(ctx) {
   const picked = () => [...V.selection].map((k) => k.split(':').map(Number));
   function update() {
     const list = picked(); count.textContent = list.length ? `${list.length} time period${list.length > 1 ? 's' : ''} selected` : 'Select time periods in the grid';
-    buttons.forEach((b) => (b.disabled = !list.length || past)); clear.disabled = !list.length;
+    const fieldStaff = list.some(([c]) => cols[c]?.ids.some(isFieldStaff));
+    buttons.forEach((b) => (b.disabled = !list.length || past || (fieldStaff && b.dataset.status === 'scheduled'))); clear.disabled = !list.length;
     bar.classList.toggle('active', list.length > 0);
-    note.textContent = past ? 'Past dates are read only.' : list.some(([c]) => cols[c]?.team) ? 'A field team selection updates both team members.' : 'Click or drag to select. On a touch screen, tap each half hour.';
+    note.textContent = past ? 'Past dates are read only.' : fieldStaff ? 'Guides and veterinarians show as scheduled only when their field team is booked. A team selection updates both members.' : 'Click or drag to select. On a touch screen, tap each half hour.';
   }
   async function apply(status) {
     const dates = V.repeat === 'weekly' ? weeklyDates(V.date, ui.value) : [V.date];
