@@ -122,7 +122,7 @@ CREATE TABLE ref.breed (                       -- breed tables supplied by Anamo
 CREATE TABLE ref.appointment_type (            -- stored list of services (Euthanasia, Aftercare Delivery)
   type_code    text PRIMARY KEY,
   label        text NOT NULL UNIQUE,
-  default_minutes int CHECK (default_minutes IN (15,30,45,60)),
+  default_minutes int CHECK (default_minutes IN (10,15,30,45,60)),
   is_active    boolean NOT NULL DEFAULT true
 );
 CREATE TABLE ref.tax_code (                    -- PAY-7
@@ -140,17 +140,61 @@ CREATE TABLE ref.tax_code (                    -- PAY-7
 -- ---------------------------------------------------------------------
 -- HR: employees and credentials (integration target INT-A3)
 -- ---------------------------------------------------------------------
+CREATE TABLE hr.office (                       -- Anamora office and the phone families can call
+  office_id      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name           text NOT NULL UNIQUE,
+  street_address text NOT NULL,
+  suite          text,
+  city           text NOT NULL,
+  state_code     char(2) NOT NULL,
+  zip5           char(5) NOT NULL CHECK (zip5 ~ '^[0-9]{5}$'),
+  phone_e164     text CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  is_active      boolean NOT NULL DEFAULT true
+);
+CREATE TABLE hr.office_service_area (          -- counties, cities and neighborhoods an office supports
+  area_id    uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  office_id  uuid NOT NULL REFERENCES hr.office(office_id),
+  kind       text NOT NULL CHECK (kind IN ('county','city','neighborhood')),
+  name       text NOT NULL,
+  state_code char(2) NOT NULL DEFAULT 'MN',
+  UNIQUE (office_id, kind, name, state_code)
+);
 CREATE TABLE hr.employee (
   employee_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   hr_external_id  text UNIQUE,                 -- id in HR system
   idp_subject     text UNIQUE,                 -- SSO subject (SEC-1)
   first_name      text NOT NULL,
   last_name       text NOT NULL,
-  email           text NOT NULL UNIQUE,
+  email           text NOT NULL UNIQUE,      -- Anamora email
+  personal_email  text,
+  office_id       uuid REFERENCES hr.office(office_id),
+  street_address  text,
+  apt_suite       text,
+  city            text,
+  state_code      char(2),
+  zip5            char(5) CHECK (zip5 ~ '^[0-9]{5}$'),
   mobile_e164     text CHECK (mobile_e164 ~ '^\+[1-9][0-9]{7,14}$'),
   is_active       boolean NOT NULL DEFAULT true,
   hired_on        date,
   terminated_on   date
+);
+CREATE TABLE hr.employee_phone (
+  employee_phone_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  employee_id uuid NOT NULL REFERENCES hr.employee(employee_id),
+  phone_e164  text NOT NULL CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
+  label       text NOT NULL CHECK (label IN ('home','mobile','work','other')),
+  is_primary  boolean NOT NULL DEFAULT false
+);
+CREATE TABLE hr.vet_licensure (                -- one row per credential and licensing state
+  licensure_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  employee_id  uuid NOT NULL REFERENCES hr.employee(employee_id),
+  credential   text NOT NULL CHECK (credential IN ('DVM','VMD','LVT','RVT','CVT')),
+  state_code   char(2) NOT NULL,
+  UNIQUE (employee_id, credential, state_code)
+);
+CREATE TABLE hr.dea_registration (             -- present only for veterinarians who hold a DEA license
+  employee_id    uuid PRIMARY KEY REFERENCES hr.employee(employee_id),
+  control_number text NOT NULL                 -- production: encrypt at rest (SEC-3)
 );
 CREATE TABLE hr.employee_role (
   employee_id uuid NOT NULL REFERENCES hr.employee(employee_id),
@@ -175,7 +219,7 @@ CREATE TABLE hr.availability (
   employee_id     uuid NOT NULL REFERENCES hr.employee(employee_id),
   starts_at       timestamptz NOT NULL,
   ends_at         timestamptz NOT NULL CHECK (ends_at > starts_at),
-  kind            text NOT NULL CHECK (kind IN ('available','time_off','unavailable'))
+  kind            text NOT NULL CHECK (kind IN ('available','scheduled','on_call','vacation','time_off','unavailable'))
 );
 ALTER TABLE ref.policy ADD CONSTRAINT fk_policy_approver FOREIGN KEY (approved_by) REFERENCES hr.employee(employee_id);
 
@@ -246,7 +290,7 @@ CREATE TABLE party.patient (
   client_id    uuid NOT NULL REFERENCES party.client(client_id),
   name         text NOT NULL,
   species_code text NOT NULL REFERENCES ref.species(species_code),
-  sex_code     text NOT NULL REFERENCES ref.sex(sex_code),
+  sex_code     text REFERENCES ref.sex(sex_code),            -- may be unknown on a first call
   is_neutered  boolean,
   birth_date   date,
   age_years_est numeric(4,1),
@@ -479,7 +523,36 @@ CREATE TABLE sched.service_team (              -- named Anamora service teams (c
   service_team_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name         text NOT NULL UNIQUE,
   color_hex    text CHECK (color_hex ~ '^#[0-9A-Fa-f]{6}$'),
+  is_active    boolean NOT NULL DEFAULT true,
+  office_id    uuid REFERENCES hr.office(office_id),
+  guide_id     uuid REFERENCES hr.employee(employee_id),
+  veterinarian_id uuid REFERENCES hr.employee(employee_id),
+  CHECK (guide_id <> veterinarian_id),
+  UNIQUE (guide_id, veterinarian_id)
+);
+CREATE TABLE sched.service_team_area (         -- geographic service areas a field team covers
+  service_team_id uuid NOT NULL REFERENCES sched.service_team(service_team_id),
+  area_id         uuid NOT NULL REFERENCES hr.office_service_area(area_id),
+  PRIMARY KEY (service_team_id, area_id)
+);
+CREATE TABLE sched.shift (                     -- working shifts Operations defines for each role
+  shift_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  office_id    uuid NOT NULL REFERENCES hr.office(office_id),
+  shift_role   text NOT NULL CHECK (shift_role IN ('field_team','care_coordinator','operations','aftercare')),
+  name         text NOT NULL,
+  start_time   time NOT NULL,
+  end_time     time NOT NULL CHECK (end_time > start_time),
+  day_pattern  text NOT NULL DEFAULT 'daily' CHECK (day_pattern IN ('daily','mon_thu')),
   is_active    boolean NOT NULL DEFAULT true
+);
+CREATE TABLE sched.shift_assignment (          -- one field team or one staff member on a shift on one date
+  assignment_id   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  shift_id        uuid NOT NULL REFERENCES sched.shift(shift_id),
+  service_date    date NOT NULL,
+  service_team_id uuid REFERENCES sched.service_team(service_team_id),
+  employee_id     uuid REFERENCES hr.employee(employee_id),
+  CHECK (num_nonnulls(service_team_id, employee_id) = 1),
+  UNIQUE NULLS NOT DISTINCT (shift_id, service_date, service_team_id, employee_id)
 );
 CREATE TABLE sched.team (
   team_id      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -488,9 +561,7 @@ CREATE TABLE sched.team (
   veterinarian_id uuid NOT NULL REFERENCES hr.employee(employee_id),
   vehicle_id   uuid REFERENCES sched.vehicle(vehicle_id),
   service_team_id uuid REFERENCES sched.service_team(service_team_id),
-  CHECK (guide_id <> veterinarian_id),
-  UNIQUE (service_date, guide_id),
-  UNIQUE (service_date, veterinarian_id)
+  CHECK (guide_id <> veterinarian_id)          -- a person may be on several field teams; booking checks prevent overlap
 );
 CREATE TABLE sched.appointment (
   appointment_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -501,11 +572,15 @@ CREATE TABLE sched.appointment (
   service_team_id uuid REFERENCES sched.service_team(service_team_id),
   patient_id   uuid REFERENCES party.patient(patient_id),
   appointment_type text REFERENCES ref.appointment_type(type_code),
-  duration_minutes int CHECK (duration_minutes IN (15,30,45,60)),
+  duration_minutes int CHECK (duration_minutes IN (10,15,30,45,60)),
+  travel_minutes int NOT NULL DEFAULT 30 CHECK (travel_minutes BETWEEN 0 AND 240),   -- drive to the client before arrival
+  employee_id  uuid REFERENCES hr.employee(employee_id),   -- Aftercare Coordinator visits; field visits use the team
   status       sched.appointment_status NOT NULL DEFAULT 'offered',
   hold_expires_at timestamptz,
   conditions   text,
-  created_at   timestamptz NOT NULL DEFAULT now()
+  is_emergency boolean NOT NULL DEFAULT false,   -- emergency visits may fall outside shifts
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  CHECK (service_team_id IS NULL OR employee_id IS NULL)
 );
 CREATE INDEX ix_appt_window ON sched.appointment(window_start);
 CREATE TABLE sched.route (

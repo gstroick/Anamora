@@ -129,9 +129,9 @@ export const onDay = (appts, day) => appts.filter((a) => ymd(new Date(a.window_s
 export function mergeRuns(appts) {
   const runs = [];
   for (const a of [...appts].sort((x, y) => new Date(x.window_start) - new Date(y.window_start))) {
-    const last = runs.filter((r) => r.team === a.service_team_id).pop();
+    const last = runs.filter((r) => r.team === (a.service_team_id || a.employee_id)).pop();
     if (last && new Date(last.end) >= new Date(a.window_start)) { last.end = new Date(a.window_end) > new Date(last.end) ? a.window_end : last.end; last.items.push(a); }
-    else runs.push({ team: a.service_team_id, start: a.window_start, end: a.window_end, items: [a] });
+    else runs.push({ team: a.service_team_id || a.employee_id, start: a.window_start, end: a.window_end, items: [a] });
   }
   return runs;
 }
@@ -146,7 +146,7 @@ export function monthGrid(year, month) {
   for (let i = 0; i < first.getDay(); i++) cells.push(null); for (let d = 1; d <= n; d++) cells.push(ymd(new Date(year, month, d)));
   while (cells.length % 7) cells.push(null); const weeks = []; for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7)); return weeks;
 }
-/** True when an appointment would overlap another appointment of the same service team. */
+/** Appointments of the same service team that overlap the candidate, counting the drive before each arrival. */
 export function conflicts(appts, cand) {
-  return appts.filter((a) => a.appointment_id !== cand.appointment_id && a.status !== 'cancelled' && cand.service_team_id && a.service_team_id === cand.service_team_id && new Date(a.window_start) < new Date(cand.window_end) && new Date(cand.window_start) < new Date(a.window_end));
+  return appts.filter((a) => a.appointment_id !== cand.appointment_id && a.status !== 'cancelled' && cand.service_team_id && a.service_team_id === cand.service_team_id && new Date(a.window_start) - (a.travel_minutes || 0) * 60000 < new Date(cand.window_end) && new Date(cand.window_start) - (cand.travel_minutes || 0) * 60000 < new Date(a.window_end));
 }

@@ -26,7 +26,7 @@ export function breedsOf(patientId) {
 export function petOf(patientId) {
   const p = find('party.patient', patientId); if (!p) return null;
   const sp = find('ref.species', p.species_code), sx = find('ref.sex', p.sex_code);
-  return { ...p, species: sp ? sp.label : p.species_code, sex: sx ? sx.label : p.sex_code, breeds: breedsOf(patientId), breed: breedsOf(patientId).join(' / ') || 'Unknown', age: ageText(p), weight: weightText(p.weight_kg), weightBasis: p.weight_basis ? (p.weight_basis === 'actual' ? 'Actual' : 'Estimated') : '' };
+  return { ...p, species: sp ? sp.label : p.species_code, sex: sx ? sx.label : p.sex_code || 'Sex not recorded', breeds: breedsOf(patientId), breed: breedsOf(patientId).join(' / ') || 'Unknown', age: ageText(p), weight: weightText(p.weight_kg), weightBasis: p.weight_basis ? (p.weight_basis === 'actual' ? 'Actual' : 'Estimated') : '' };
 }
 export const addr = (id) => { const a = id && find('party.address', id); return a ? { ...a, text: addressLine(a) } : null; };
 /** Everything about one case in one object. */
@@ -38,13 +38,14 @@ export function caseDetails(caseId) {
     pet: petOf(c.patient_id), primaryVet: vetText(find('party.patient', c.patient_id)?.primary_veterinarian_id, find('party.patient', c.patient_id)?.regular_clinic_id), referringVet: vetText(c.referring_veterinarian_id, c.referring_clinic_id), referringSame: (c.referring_veterinarian_id || null) === (find('party.patient', c.patient_id)?.primary_veterinarian_id || null) && (c.referring_clinic_id || null) === (find('party.patient', c.patient_id)?.regular_clinic_id || null), preferredTeam: team ? team.name : '',
     urgency: urgencyLabel(c.urgency_start, c.urgency_end), bucket: urgencyBucket(c.urgency_start), reason: (one('casework.intake_data_point', { case_id: caseId, point_code: 'reason_for_call' }) || {}).value_text || '' };
 }
-export const teamName = (id) => (id && find('sched.service_team', id) ? find('sched.service_team', id).name : 'Unassigned');
+const personName = (id) => { const e = id && find('hr.employee', id); return e ? `${e.first_name} ${e.last_name}` : ''; };
+export const teamName = (id) => (id && find('sched.service_team', id) ? find('sched.service_team', id).name : personName(id) || 'Unassigned');
 export const teamColor = (id) => (id && find('sched.service_team', id) ? find('sched.service_team', id).color_hex : '#888888');
 /** One-line description of an appointment for lists. */
 export function apptView(a) {
   const c = find('casework.case_file', a.case_id), cl = c && find('party.client', c.client_id), p = a.patient_id ? find('party.patient', a.patient_id) : c && find('party.patient', c.patient_id), ad = c && addr(c.service_address_id);
   const t = a.appointment_type && find('ref.appointment_type', a.appointment_type);
-  return { ...a, client: cl ? cl.display_name : '', pet: p ? p.name : '', address: ad ? ad.text : '', team: teamName(a.service_team_id), typeText: t ? t.label : '', start: timeText(a.window_start), end: timeText(a.window_end), caseNo: c ? c.case_number : '' };
+  return { ...a, client: cl ? cl.display_name : '', pet: p ? p.name : '', address: ad ? ad.text : '', team: teamName(a.service_team_id || a.employee_id), typeText: t ? t.label : '', start: timeText(a.window_start), end: timeText(a.window_end), caseNo: c ? c.case_number : '' };
 }
 export const appointments = () => rows('sched.appointment').filter((a) => a.status !== 'cancelled');
 export { ymd };

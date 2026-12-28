@@ -3,6 +3,7 @@ import { h, pretty, money, hhmm } from './util.js';
 import { field, check, chip, btn, card, kv, empty, form } from './ui.js';
 import { db, getCase, actions, toast } from './store.js';
 import { intakeForm } from './intakeform.js';
+import { guidedIntake } from './wizard.js';
 import { caseDetails, petOf, appointments, apptView } from './view.js';
 import { weightText, ageText, labelOf, PHONE_LABELS } from './capture.js';
 import { RFS_ITEMS, rfsMissing, intakeGuard, nextIntake, QUOTE_CATALOG, quoteTotals } from './domain.js';
@@ -22,7 +23,8 @@ export function queue(ctx) {
 }
 
 export function newCase(ctx) {
-  return card('New inquiry', intakeForm({ submitLabel: 'Create case', onSubmit: async (d) => { const id = await actions.newCase(d); toast(`Case ${id} created`); ctx.go('case', { id }); } }));
+  const c = ctx.id && getCase(ctx.id);
+  return h('div', { class: 'stack' }, c ? h('div', { class: 'toolbar' }, btn('Back to case', () => ctx.go('case', { id: c.id }), 'ghost'), btn('Start a new inquiry', () => ctx.go('new'), 'ghost')) : null, card(c ? `Guided intake · ${c.patient.name} · ${c.client}` : 'Guided intake', guidedIntake(ctx)));
 }
 export function editCase(ctx) {
   const c = getCase(ctx.id); if (!c) return empty('Case not found.');
@@ -31,7 +33,7 @@ export function editCase(ctx) {
 }
 
 function profile(c) {
-  const D = caseDetails(c.caseId), p = D.pet, v = (x) => (x ? `${x.name}${x.clinic ? `, ${x.clinic}` : ''}${x.phone ? ` · ${x.phone}` : ''}` : 'None');
+  const D = caseDetails(c.caseId), p = D.pet || { name: 'Not yet recorded', species: 'Not recorded', sex: 'Not recorded', breed: 'Unknown', weight: 'Not recorded', age: 'Not recorded' }, v = (x) => (x ? `${x.name}${x.clinic ? `, ${x.clinic}` : ''}${x.phone ? ` · ${x.phone}` : ''}` : 'None');
   const A = (a) => (a ? a.text : 'Not recorded'), notes = (a) => (a ? [a.residence_type && `Residence: ${pretty(a.residence_type)}`, a.access_obstacles && `Access: ${a.access_obstacles}`, a.pet_location_notes && `Pet location: ${a.pet_location_notes}`, a.safety_notes && `Safety: ${a.safety_notes}`].filter(Boolean).join(' · ') : '');
   const appts = appointments().filter((a) => a.case_id === c.caseId).map(apptView);
   return h('div', { class: 'two' },
@@ -54,7 +56,7 @@ export function detail(ctx) {
     h('div', { class: 'toolbar' }, btn('Back to queue', () => ctx.go('queue'), 'ghost'), h('div', { class: 'grow' }),
       to ? btn(`Move to ${pretty(to)}`, () => actions.advanceCase(c.id), why ? 'secondary' : 'primary', { 'data-primary': '' }) : null),
     h('div', { class: 'two' },
-      card(`${c.patient.name} · ${c.client}`, h('div', {}, chip(pretty(c.state), stateKind(c.state)), kv('Case', c.id), kv('Next action', c.next), btn('Edit client and pet', () => ctx.go('edit', { id: c.id }), 'secondary'))),
+      card(`${c.patient.name} · ${c.client}`, h('div', {}, chip(pretty(c.state), stateKind(c.state)), kv('Case', c.id), kv('Next action', c.next), h('div', { class: 'actions' }, btn('Continue guided intake', () => ctx.go('new', { id: c.id }), 'secondary'), btn('Edit client and pet', () => ctx.go('edit', { id: c.id }), 'secondary')))),
       card('Ready for Service gate', h('div', {}, h('p', { class: 'gate ' + (miss.length ? 'bad' : 'good') }, miss.length ? `Blocked: ${miss.length} item${miss.length > 1 ? 's' : ''} open` : 'All gate items complete'),
         RFS_ITEMS.map(([k, l]) => check(l, !!c.flags[k], (v) => actions.setFlag(c.id, k, v))),
         c.tasks.length ? h('div', { class: 'sublist' }, h('h4', {}, 'Tasks'), c.tasks.map((tk, i) => check(tk.t + (tk.blocking ? ' (blocking)' : ''), tk.done, () => actions.toggleTask(c.id, i)))) : null))),

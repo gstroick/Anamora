@@ -1,5 +1,6 @@
 // Shared UI components. Every input has a visible label (also used by voice commands) and 44px+ touch targets.
 import { h, icon, pretty } from './util.js';
+import { CHECKS } from './intake-logic.js';
 let uid = 0;
 export function field({ label, name, type = 'text', value = '', options, hint, required, rows, inputmode, step, min, placeholder, mic = true, onInput, full, chars }) {
   const id = `f${++uid}`; let ctl;
@@ -13,6 +14,21 @@ export function field({ label, name, type = 'text', value = '', options, hint, r
     hint ? h('p', { class: 'hint' }, hint) : null);
 }
 export const check = (label, checked, onChange, disabled) => { const id = `c${++uid}`; return h('div', { class: 'check' }, h('input', { id, type: 'checkbox', checked, disabled, onChange: (e) => onChange(e.target.checked) }), h('label', { for: id }, label)); };
+/** Show a data-entry warning under a field as soon as the value is entered, for every field inside `root`. */
+export function liveWarnings(root) {
+  const kind = (t) => (t.type === 'tel' ? 'phone' : t.type === 'email' ? 'email' : /(_zip|^zip|zip5)$/.test(t.name || '') ? 'zip' : /(_state|^state|state_code)$/.test(t.name || '') ? 'state' : t.dataset && t.dataset.check);
+  root.addEventListener('change', (e) => {
+    const t = e.target; if (!t.matches || !t.matches('input:not([type=checkbox]):not([type=radio]),textarea')) return;
+    const k = kind(t); setWarning(t, CHECKS.card(t.value) || (k && CHECKS[k] ? CHECKS[k](t.value) : ''));
+  });
+}
+export function setWarning(control, message) {
+  const host = control.closest('.field'); if (!host) return;
+  let w = host.querySelector(':scope > .warn');
+  if (!message) { if (w) w.remove(); control.removeAttribute('aria-invalid'); return; }
+  if (!w) { w = h('p', { class: 'warn', role: 'alert' }); host.append(w); }
+  w.textContent = message; control.setAttribute('aria-invalid', 'true');
+}
 export const chip = (text, kind = '') => h('span', { class: 'chip ' + kind }, text);
 export const btn = (text, onClick, kind = 'secondary', extra = {}) => h('button', { type: 'button', class: 'btn ' + kind, onClick, ...extra }, text);
 export const card = (title, body, actions) => h('section', { class: 'card' }, title ? h('header', {}, h('h3', {}, title), actions || null) : null, body);

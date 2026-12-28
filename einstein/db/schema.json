@@ -3898,6 +3898,22 @@
   },
   {
    "s": "hr",
+   "t": "dea_registration",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "dea_registration",
+   "c": "control_number",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
    "t": "employee",
    "c": "employee_id",
    "d": "uuid",
@@ -3947,7 +3963,7 @@
   {
    "s": "hr",
    "t": "employee",
-   "c": "mobile_e164",
+   "c": "personal_email",
    "d": "text",
    "n": "YES",
    "o": 7
@@ -3955,10 +3971,66 @@
   {
    "s": "hr",
    "t": "employee",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "street_address",
+   "d": "text",
+   "n": "YES",
+   "o": 9
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "apt_suite",
+   "d": "text",
+   "n": "YES",
+   "o": 10
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "city",
+   "d": "text",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "state_code",
+   "d": "character",
+   "n": "YES",
+   "o": 12
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "zip5",
+   "d": "character",
+   "n": "YES",
+   "o": 13
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "mobile_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 14
+  },
+  {
+   "s": "hr",
+   "t": "employee",
    "c": "is_active",
    "d": "boolean",
    "n": "NO",
-   "o": 8
+   "o": 15
   },
   {
    "s": "hr",
@@ -3966,7 +4038,7 @@
    "c": "hired_on",
    "d": "date",
    "n": "YES",
-   "o": 9
+   "o": 16
   },
   {
    "s": "hr",
@@ -3974,7 +4046,47 @@
    "c": "terminated_on",
    "d": "date",
    "n": "YES",
-   "o": 10
+   "o": 17
+  },
+  {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "employee_phone_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "label",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "is_primary",
+   "d": "boolean",
+   "n": "NO",
+   "o": 5
   },
   {
    "s": "hr",
@@ -4015,6 +4127,150 @@
    "d": "timestamp with time zone",
    "n": "YES",
    "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "street_address",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "suite",
+   "d": "text",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "city",
+   "d": "text",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "state_code",
+   "d": "character",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "zip5",
+   "d": "character",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "phone_e164",
+   "d": "text",
+   "n": "YES",
+   "o": 8
+  },
+  {
+   "s": "hr",
+   "t": "office",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 9
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "area_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "kind",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "state_code",
+   "d": "character",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "licensure_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "credential",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "state_code",
+   "d": "character",
+   "n": "NO",
+   "o": 4
   },
   {
    "s": "inv",
@@ -5389,7 +5645,7 @@
    "t": "patient",
    "c": "sex_code",
    "d": "text",
-   "n": "NO",
+   "n": "YES",
    "o": 5
   },
   {
@@ -6859,10 +7115,26 @@
   {
    "s": "sched",
    "t": "appointment",
+   "c": "travel_minutes",
+   "d": "integer",
+   "n": "NO",
+   "o": 10
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 11
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
    "c": "status",
    "d": "USER-DEFINED",
    "n": "NO",
-   "o": 10
+   "o": 12
   },
   {
    "s": "sched",
@@ -6870,7 +7142,7 @@
    "c": "hold_expires_at",
    "d": "timestamp with time zone",
    "n": "YES",
-   "o": 11
+   "o": 13
   },
   {
    "s": "sched",
@@ -6878,7 +7150,15 @@
    "c": "conditions",
    "d": "text",
    "n": "YES",
-   "o": 12
+   "o": 14
+  },
+  {
+   "s": "sched",
+   "t": "appointment",
+   "c": "is_emergency",
+   "d": "boolean",
+   "n": "NO",
+   "o": 15
   },
   {
    "s": "sched",
@@ -6886,7 +7166,7 @@
    "c": "created_at",
    "d": "timestamp with time zone",
    "n": "NO",
-   "o": 13
+   "o": 16
   },
   {
    "s": "sched",
@@ -7055,6 +7335,150 @@
    "d": "boolean",
    "n": "NO",
    "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "guide_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "veterinarian_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "area_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "shift_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "office_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "shift_role",
+   "d": "text",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "name",
+   "d": "text",
+   "n": "NO",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "start_time",
+   "d": "time without time zone",
+   "n": "NO",
+   "o": 5
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "end_time",
+   "d": "time without time zone",
+   "n": "NO",
+   "o": 6
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "day_pattern",
+   "d": "text",
+   "n": "NO",
+   "o": 7
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "is_active",
+   "d": "boolean",
+   "n": "NO",
+   "o": 8
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "assignment_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 1
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "shift_id",
+   "d": "uuid",
+   "n": "NO",
+   "o": 2
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_date",
+   "d": "date",
+   "n": "NO",
+   "o": 3
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_team_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 4
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "employee_id",
+   "d": "uuid",
+   "n": "YES",
+   "o": 5
   },
   {
    "s": "sched",
@@ -7867,14 +8291,6 @@
    "rc": "species_code"
   },
   {
-   "s": "hr",
-   "t": "employee_role",
-   "c": "granted_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
    "s": "ref",
    "t": "tax_code",
    "c": "jurisdiction_id",
@@ -7884,8 +8300,56 @@
   },
   {
    "s": "hr",
+   "t": "employee_phone",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "office_id",
+   "rs": "hr",
+   "rt": "office",
+   "rc": "office_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee",
+   "c": "office_id",
+   "rs": "hr",
+   "rt": "office",
+   "rc": "office_id"
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "dea_registration",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
    "t": "employee_role",
    "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "employee_role",
+   "c": "granted_by",
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
@@ -8228,6 +8692,94 @@
   },
   {
    "s": "sched",
+   "t": "service_team",
+   "c": "office_id",
+   "rs": "hr",
+   "rt": "office",
+   "rc": "office_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "guide_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team",
+   "c": "veterinarian_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "area_id",
+   "rs": "hr",
+   "rt": "office_service_area",
+   "rc": "area_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "office_id",
+   "rs": "hr",
+   "rt": "office",
+   "rc": "office_id"
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "route_id",
+   "rs": "sched",
+   "rt": "route",
+   "rc": "route_id"
+  },
+  {
+   "s": "sched",
+   "t": "route_stop",
+   "c": "appointment_id",
+   "rs": "sched",
+   "rt": "appointment",
+   "rc": "appointment_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "shift_id",
+   "rs": "sched",
+   "rt": "shift",
+   "rc": "shift_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "service_team_id",
+   "rs": "sched",
+   "rt": "service_team",
+   "rc": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
    "t": "team",
    "c": "guide_id",
    "rs": "hr",
@@ -8300,6 +8852,14 @@
   },
   {
    "s": "sched",
+   "t": "appointment",
+   "c": "employee_id",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "sched",
    "t": "route",
    "c": "team_id",
    "rs": "sched",
@@ -8321,22 +8881,6 @@
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
-  },
-  {
-   "s": "sched",
-   "t": "route_stop",
-   "c": "route_id",
-   "rs": "sched",
-   "rt": "route",
-   "rc": "route_id"
-  },
-  {
-   "s": "sched",
-   "t": "route_stop",
-   "c": "appointment_id",
-   "rs": "sched",
-   "rt": "appointment",
-   "rc": "appointment_id"
   },
   {
    "s": "fin",
@@ -9140,14 +9684,6 @@
   },
   {
    "s": "custody",
-   "t": "return_appointment",
-   "c": "assigned_to",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
-   "s": "custody",
    "t": "memorial_item",
    "c": "aftercare_id",
    "rs": "custody",
@@ -9166,6 +9702,14 @@
    "s": "custody",
    "t": "memorial_item",
    "c": "qc_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
+  },
+  {
+   "s": "custody",
+   "t": "return_appointment",
+   "c": "assigned_to",
    "rs": "hr",
    "rt": "employee",
    "rc": "employee_id"
@@ -9212,6 +9756,14 @@
   },
   {
    "s": "inv",
+   "t": "stock_balance",
+   "c": "item_id",
+   "rs": "inv",
+   "rt": "item",
+   "rc": "item_id"
+  },
+  {
+   "s": "inv",
    "t": "item",
    "c": "default_supplier_id",
    "rs": "party",
@@ -9253,14 +9805,6 @@
   {
    "s": "inv",
    "t": "stock_balance",
-   "c": "item_id",
-   "rs": "inv",
-   "rt": "item",
-   "rc": "item_id"
-  },
-  {
-   "s": "inv",
-   "t": "stock_balance",
    "c": "stock_location_id",
    "rs": "inv",
    "rt": "stock_location",
@@ -9269,14 +9813,6 @@
   {
    "s": "inv",
    "t": "stock_balance",
-   "c": "lot_id",
-   "rs": "inv",
-   "rt": "lot",
-   "rc": "lot_id"
-  },
-  {
-   "s": "inv",
-   "t": "cycle_count_line",
    "c": "lot_id",
    "rs": "inv",
    "rt": "lot",
@@ -9356,6 +9892,14 @@
   },
   {
    "s": "inv",
+   "t": "cycle_count_line",
+   "c": "cycle_count_id",
+   "rs": "inv",
+   "rt": "cycle_count",
+   "rc": "cycle_count_id"
+  },
+  {
+   "s": "inv",
    "t": "po_line",
    "c": "po_id",
    "rs": "inv",
@@ -9429,18 +9973,18 @@
   {
    "s": "inv",
    "t": "cycle_count_line",
-   "c": "cycle_count_id",
-   "rs": "inv",
-   "rt": "cycle_count",
-   "rc": "cycle_count_id"
-  },
-  {
-   "s": "inv",
-   "t": "cycle_count_line",
    "c": "item_id",
    "rs": "inv",
    "rt": "item",
    "rc": "item_id"
+  },
+  {
+   "s": "inv",
+   "t": "cycle_count_line",
+   "c": "lot_id",
+   "rs": "inv",
+   "rt": "lot",
+   "rc": "lot_id"
   },
   {
    "s": "inv",
@@ -9563,22 +10107,6 @@
    "rc": "clinic_id"
   },
   {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "device_id",
-   "rs": "platform",
-   "rt": "device",
-   "rc": "device_id"
-  },
-  {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "resolved_by",
-   "rs": "hr",
-   "rt": "employee",
-   "rc": "employee_id"
-  },
-  {
    "s": "comms",
    "t": "survey_response",
    "c": "survey_id",
@@ -9641,6 +10169,22 @@
    "rs": "party",
    "rt": "client",
    "rc": "client_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "device_id",
+   "rs": "platform",
+   "rt": "device",
+   "rc": "device_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "resolved_by",
+   "rs": "hr",
+   "rt": "employee",
+   "rc": "employee_id"
   },
   {
    "s": "platform",
@@ -10127,6 +10671,11 @@
    "c": "breed_id"
   },
   {
+   "s": "hr",
+   "t": "employee_phone",
+   "c": "employee_phone_id"
+  },
+  {
    "s": "ref",
    "t": "appointment_type",
    "c": "type_code"
@@ -10138,7 +10687,27 @@
   },
   {
    "s": "hr",
+   "t": "office",
+   "c": "office_id"
+  },
+  {
+   "s": "hr",
+   "t": "office_service_area",
+   "c": "area_id"
+  },
+  {
+   "s": "hr",
    "t": "employee",
+   "c": "employee_id"
+  },
+  {
+   "s": "hr",
+   "t": "vet_licensure",
+   "c": "licensure_id"
+  },
+  {
+   "s": "hr",
+   "t": "dea_registration",
    "c": "employee_id"
   },
   {
@@ -10173,11 +10742,6 @@
   },
   {
    "s": "party",
-   "t": "patient",
-   "c": "patient_id"
-  },
-  {
-   "s": "party",
    "t": "address",
    "c": "address_id"
   },
@@ -10190,6 +10754,11 @@
    "s": "party",
    "t": "clinic_contact",
    "c": "clinic_contact_id"
+  },
+  {
+   "s": "party",
+   "t": "patient",
+   "c": "patient_id"
   },
   {
    "s": "party",
@@ -10305,6 +10874,26 @@
    "s": "sched",
    "t": "service_team",
    "c": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "service_team_id"
+  },
+  {
+   "s": "sched",
+   "t": "service_team_area",
+   "c": "area_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift",
+   "c": "shift_id"
+  },
+  {
+   "s": "sched",
+   "t": "shift_assignment",
+   "c": "assignment_id"
   },
   {
    "s": "sched",
@@ -10438,11 +11027,6 @@
   },
   {
    "s": "cs",
-   "t": "discrepancy",
-   "c": "discrepancy_id"
-  },
-  {
-   "s": "cs",
    "t": "use_entry",
    "c": "use_id"
   },
@@ -10453,6 +11037,11 @@
   },
   {
    "s": "cs",
+   "t": "discrepancy",
+   "c": "discrepancy_id"
+  },
+  {
+   "s": "cs",
    "t": "loss_report",
    "c": "loss_report_id"
   },
@@ -10460,11 +11049,6 @@
    "s": "cs",
    "t": "destruction",
    "c": "destruction_id"
-  },
-  {
-   "s": "cs",
-   "t": "temperature_reading",
-   "c": "reading_id"
   },
   {
    "s": "cs",
@@ -10485,6 +11069,11 @@
    "s": "cs",
    "t": "storage_area",
    "c": "storage_area_id"
+  },
+  {
+   "s": "cs",
+   "t": "temperature_reading",
+   "c": "reading_id"
   },
   {
    "s": "cs",
@@ -10652,11 +11241,6 @@
    "c": "message_id"
   },
   {
-   "s": "platform",
-   "t": "sync_conflict",
-   "c": "conflict_id"
-  },
-  {
    "s": "comms",
    "t": "survey_template",
    "c": "template_id"
@@ -10695,6 +11279,11 @@
    "s": "platform",
    "t": "outbox_event",
    "c": "event_id"
+  },
+  {
+   "s": "platform",
+   "t": "sync_conflict",
+   "c": "conflict_id"
   },
   {
    "s": "platform",

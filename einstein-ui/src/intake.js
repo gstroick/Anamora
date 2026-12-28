@@ -40,7 +40,7 @@ export function resolveVet(v, clinicId) {
 /** Create or update the pet record (and its breed selections) for a client. */
 export function writePatient(cid, d, patientId, primaryVet, clinicId) {
   const species = d.species, w = String(d.weight || '').trim() ? weightToKg(d.weight, d.weight_unit) : null;
-  const pv = { client_id: cid, name: d.pet_name.trim(), species_code: species, sex_code: d.sex, ...(d.is_neutered === undefined ? {} : { is_neutered: d.is_neutered === '' || d.is_neutered == null ? null : d.is_neutered === 'yes' }),
+  const pv = { client_id: cid, name: d.pet_name.trim(), species_code: species, sex_code: d.sex || null, ...(d.is_neutered === undefined ? {} : { is_neutered: d.is_neutered === '' || d.is_neutered == null ? null : d.is_neutered === 'yes' }),
     ...(d.birth_date === undefined ? {} : { birth_date: d.birth_date || null }), age_years_est: d.birth_date ? null : ageYears(d.age_years, d.age_months), weight_kg: w, weight_basis: w == null ? null : d.weight_basis || 'actual', weight_source: w == null ? null : 'family', weight_reported_at: w == null ? null : nowIso().slice(0, 10),
     ...(d.coat === undefined ? {} : { coat_description: d.coat || null }), behavior_history: d.behavior || null, ...(d.mobility === undefined ? {} : { mobility_notes: d.mobility || null }), ...(d.microchip === undefined ? {} : { microchip_no: d.microchip || null }), regular_clinic_id: clinicId || null, primary_veterinarian_id: primaryVet || null };
   const pet = patientId ? upd('party.patient', patientId, pv) : ins('party.patient', pv);
@@ -74,10 +74,11 @@ export function saveIntake(d, ids = {}) {
   // veterinarians
   const pv = resolveVetClinic(d.primary_vet), rv = d.referring_same ? pv : resolveVetClinic(d.referring_vet);
   const primaryVet = pv.vetId, referringVet = rv.vetId, clinicId = pv.clinicId, referringClinic = rv.clinicId;
-  const pet = writePatient(cid, d, ids.patientId, primaryVet, clinicId);
+  // a first call may end before the pet is named; the case still opens
+  const pet = String(d.pet_name || '').trim() && d.species ? writePatient(cid, d, ids.patientId, primaryVet, clinicId) : ids.patientId ? find('party.patient', ids.patientId) : null;
   // case
   const u = d.urg_date === undefined ? null : urgencyWindow(d.urg_date, d.urg_start, d.urg_end);
-  const cv = { client_id: cid, patient_id: pet.patient_id, service_address_id: svc ? svc.address_id : null, referring_clinic_id: referringClinic, referring_veterinarian_id: referringVet, preferred_service_team_id: d.preferred_team || null,
+  const cv = { client_id: cid, patient_id: pet ? pet.patient_id : null, service_address_id: svc ? svc.address_id : null, referring_clinic_id: referringClinic, referring_veterinarian_id: referringVet, preferred_service_team_id: d.preferred_team || null,
     ...(u ? { urgency_start: u.start, urgency_end: u.end } : {}), inquiry_source: d.inquiry_source || null, contact_channel: d.contact_channel || null, service_requested: d.service_requested || 'euthanasia', authorizer_name: d.authorizer_name || null, authorizer_relationship: d.authorizer_relationship || null };
   let cs;
   if (ids.caseId) cs = upd('casework.case_file', ids.caseId, cv);
@@ -86,5 +87,5 @@ export function saveIntake(d, ids = {}) {
     const ex = one('casework.intake_data_point', { case_id: cs.case_id, point_code: 'reason_for_call' });
     if (ex) upd('casework.intake_data_point', ex.data_point_id, { value_text: d.reason }); else ins('casework.intake_data_point', { case_id: cs.case_id, point_code: 'reason_for_call', category: 'inquiry', value_text: d.reason, status: 'known', source: 'family', owner_id: me(), blocks_progress: false });
   }
-  return { clientId: cid, patientId: pet.patient_id, caseId: cs.case_id, caseNumber: cs.case_number };
+  return { clientId: cid, patientId: pet ? pet.patient_id : null, caseId: cs.case_id, caseNumber: cs.case_number };
 }

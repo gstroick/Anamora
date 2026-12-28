@@ -1,6 +1,6 @@
 # Einstein Data Dictionary
 
-Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 112 tables and 7 reporting views, listed with the schema as prefix.
+Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 120 tables and 7 reporting views, listed with the schema as prefix.
 
 
 
@@ -59,8 +59,13 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `fin.refund` | Refund against a payment, with approver and Stripe reference. | 8 |
 | `hr.availability` | Employee availability or time-off window. | 5 |
 | `hr.credential` | Employee license or registration (type, jurisdiction, encrypted identifier, expiry, verification). | 8 |
-| `hr.employee` | Employee record linked to the identity provider; contact details and employment dates. | 10 |
+| `hr.dea_registration` | DEA license control number for a veterinarian. | 2 |
+| `hr.employee` | Employee record linked to the identity provider; contact details and employment dates. | 17 |
+| `hr.employee_phone` | Staff phone numbers. | 5 |
 | `hr.employee_role` | Role granted to an employee with grant and revoke times (drives access control). | 5 |
+| `hr.office` | Anamora office address and phone number. | 9 |
+| `hr.office_service_area` | County, city or neighborhood an office supports. | 5 |
+| `hr.vet_licensure` | Veterinary credential and the state it is licensed in. | 4 |
 | `inv.cycle_count` | Scheduled inventory cycle count with counter and approver. | 6 |
 | `inv.cycle_count_line` | Expected, counted and variance quantity per item and lot in a cycle count. | 6 |
 | `inv.daily_readiness` | Evening readiness check for tomorrow's vehicle: route, kits, vehicle, paperwork, sanitation and exceptions. | 11 |
@@ -105,10 +110,13 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `ref.sex` | List of pet sex values (Female, Male). | 4 |
 | `ref.species` | List of species (Canine, Feline). | 4 |
 | `ref.tax_code` | Tax code and rate in basis points per jurisdiction with effective dates. | 8 |
-| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 13 |
+| `sched.appointment` | Appointment window with status, hold expiry and conditions. | 16 |
 | `sched.route` | Daily route for a team with draft and approval and optimizer version. | 8 |
 | `sched.route_stop` | Ordered stop on a route with planned and actual times and override reason. | 9 |
-| `sched.service_team` | Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule. | 4 |
+| `sched.service_team` | Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule. | 7 |
+| `sched.service_team_area` | Service area covered by a field team. | 2 |
+| `sched.shift` | Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday. | 8 |
+| `sched.shift_assignment` | A field team or staff member placed on a shift for one date. | 5 |
 | `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 6 |
 | `sched.vehicle` | Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags. | 6 |
 | `visit.consent_record` | Signed consent with template version, signer, authority check, signature image and witness. | 11 |
@@ -1326,14 +1334,29 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | expires_on | date | yes |  |
 | verified_at | timestamp with time zone | yes |  |
 
+### hr.dea_registration
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** DEA license control number for a veterinarian.
+
+- **Primary key:** `employee_id`  ·  **Columns:** 2
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| employee_id | uuid | no | PK, FK to hr.employee |
+| control_number | text | no |  |
+
 ### hr.employee
 
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Employee record linked to the identity provider; contact details and employment dates.
 
-- **Primary key:** `employee_id`  ·  **Columns:** 10
-- **References:** none outside itself
-- **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.employee_role`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.route`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
+- **Primary key:** `employee_id`  ·  **Columns:** 17
+- **References:** `hr.office`
+- **Referenced by:** `casework.case_file`, `casework.case_state_history`, `casework.case_task`, `casework.contact_log`, `casework.intake_data_point`, `casework.records_request`, `casework.rfs_checklist`, `casework.safety_review`, `casework.vet_review`, `comms.complaint`, `cs.container`, `cs.destruction`, `cs.discrepancy`, `cs.field_transfer`, `cs.inventory_count`, `cs.loss_report`, `cs.reconciliation`, `cs.storage_area`, `cs.temperature_excursion`, `cs.use_entry`, `custody.aftercare_case`, `custody.aftercare_gate`, `custody.aftercare_state_history`, `custody.crematory_transfer`, `custody.custody_event`, `custody.custody_tag`, `custody.memorial_item`, `custody.release_record`, `custody.return_appointment`, `fin.payment`, `fin.payment_exception`, `fin.quote`, `fin.refund`, `hr.availability`, `hr.credential`, `hr.dea_registration`, `hr.employee_phone`, `hr.employee_role`, `hr.vet_licensure`, `inv.cycle_count`, `inv.daily_readiness`, `inv.kit`, `inv.purchase_order`, `inv.receipt`, `inv.stock_movement`, `platform.device`, `platform.document`, `platform.report_snapshot`, `platform.sync_conflict`, `ref.policy`, `sched.appointment`, `sched.route`, `sched.service_team`, `sched.shift_assignment`, `sched.team`, `visit.consent_record`, `visit.escalation`, `visit.guide_note`, `visit.incident_report`, `visit.medical_record`, `visit.medical_record_addendum`, `visit.medication_administration`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -1344,10 +1367,35 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | first_name | text | no |  |
 | last_name | text | no |  |
 | email | text | no |  |
+| personal_email | text | yes |  |
+| office_id | uuid | yes | FK to hr.office |
+| street_address | text | yes |  |
+| apt_suite | text | yes |  |
+| city | text | yes |  |
+| state_code | character | yes |  |
+| zip5 | character | yes |  |
 | mobile_e164 | text | yes |  |
 | is_active | boolean | no |  |
 | hired_on | date | yes |  |
 | terminated_on | date | yes |  |
+
+### hr.employee_phone
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Staff phone numbers.
+
+- **Primary key:** `employee_phone_id`  ·  **Columns:** 5
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| employee_phone_id | uuid | no | PK |
+| employee_id | uuid | no | FK to hr.employee |
+| phone_e164 | text | no |  |
+| label | text | no |  |
+| is_primary | boolean | no |  |
 
 ### hr.employee_role
 
@@ -1366,6 +1414,63 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | granted_by | uuid | yes | FK to hr.employee |
 | granted_at | timestamp with time zone | no | PK |
 | revoked_at | timestamp with time zone | yes |  |
+
+### hr.office
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Anamora office address and phone number.
+
+- **Primary key:** `office_id`  ·  **Columns:** 9
+- **References:** none outside itself
+- **Referenced by:** `hr.employee`, `hr.office_service_area`, `sched.service_team`, `sched.shift`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| office_id | uuid | no | PK |
+| name | text | no |  |
+| street_address | text | no |  |
+| suite | text | yes |  |
+| city | text | no |  |
+| state_code | character | no |  |
+| zip5 | character | no |  |
+| phone_e164 | text | yes |  |
+| is_active | boolean | no |  |
+
+### hr.office_service_area
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** County, city or neighborhood an office supports.
+
+- **Primary key:** `area_id`  ·  **Columns:** 5
+- **References:** `hr.office`
+- **Referenced by:** `sched.service_team_area`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| area_id | uuid | no | PK |
+| office_id | uuid | no | FK to hr.office |
+| kind | text | no |  |
+| name | text | no |  |
+| state_code | character | no |  |
+
+### hr.vet_licensure
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Veterinary credential and the state it is licensed in.
+
+- **Primary key:** `licensure_id`  ·  **Columns:** 4
+- **References:** `hr.employee`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| licensure_id | uuid | no | PK |
+| employee_id | uuid | no | FK to hr.employee |
+| credential | text | no |  |
+| state_code | character | no |  |
 
 ## Schema inv
 
@@ -1834,7 +1939,7 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | client_id | uuid | no | FK to party.client |
 | name | text | no |  |
 | species_code | text | no | FK to ref.species |
-| sex_code | text | no | FK to ref.sex |
+| sex_code | text | yes | FK to ref.sex |
 | is_neutered | boolean | yes |  |
 | birth_date | date | yes |  |
 | age_years_est | numeric | yes |  |
@@ -2311,8 +2416,8 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Appointment window with status, hold expiry and conditions.
 
-- **Primary key:** `appointment_id`  ·  **Columns:** 13
-- **References:** `casework.case_file`, `party.patient`, `ref.appointment_type`, `sched.service_team`, `sched.team`
+- **Primary key:** `appointment_id`  ·  **Columns:** 16
+- **References:** `casework.case_file`, `hr.employee`, `party.patient`, `ref.appointment_type`, `sched.service_team`, `sched.team`
 - **Referenced by:** `inv.kit`, `sched.route_stop`, `visit.visit`
 <!-- TABLE-ENTRY:END -->
 
@@ -2327,9 +2432,12 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | patient_id | uuid | yes | FK to party.patient |
 | appointment_type | text | yes | FK to ref.appointment_type |
 | duration_minutes | integer | yes |  |
+| travel_minutes | integer | no |  |
+| employee_id | uuid | yes | FK to hr.employee |
 | status | USER-DEFINED | no |  |
 | hold_expires_at | timestamp with time zone | yes |  |
 | conditions | text | yes |  |
+| is_emergency | boolean | no |  |
 | created_at | timestamp with time zone | no |  |
 
 ### sched.route
@@ -2380,9 +2488,9 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 <!-- TABLE-ENTRY:BEGIN -->
 **Purpose.** Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule.
 
-- **Primary key:** `service_team_id`  ·  **Columns:** 4
-- **References:** none outside itself
-- **Referenced by:** `casework.case_file`, `sched.appointment`, `sched.team`
+- **Primary key:** `service_team_id`  ·  **Columns:** 7
+- **References:** `hr.employee`, `hr.office`
+- **Referenced by:** `casework.case_file`, `sched.appointment`, `sched.service_team_area`, `sched.shift_assignment`, `sched.team`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -2391,6 +2499,63 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | name | text | no |  |
 | color_hex | text | yes |  |
 | is_active | boolean | no |  |
+| office_id | uuid | yes | FK to hr.office |
+| guide_id | uuid | yes | FK to hr.employee |
+| veterinarian_id | uuid | yes | FK to hr.employee |
+
+### sched.service_team_area
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Service area covered by a field team.
+
+- **Primary key:** `service_team_id`, `area_id`  ·  **Columns:** 2
+- **References:** `hr.office_service_area`, `sched.service_team`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| service_team_id | uuid | no | PK, FK to sched.service_team |
+| area_id | uuid | no | PK, FK to hr.office_service_area |
+
+### sched.shift
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday.
+
+- **Primary key:** `shift_id`  ·  **Columns:** 8
+- **References:** `hr.office`
+- **Referenced by:** `sched.shift_assignment`
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| shift_id | uuid | no | PK |
+| office_id | uuid | no | FK to hr.office |
+| shift_role | text | no |  |
+| name | text | no |  |
+| start_time | time without time zone | no |  |
+| end_time | time without time zone | no |  |
+| day_pattern | text | no |  |
+| is_active | boolean | no |  |
+
+### sched.shift_assignment
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** A field team or staff member placed on a shift for one date.
+
+- **Primary key:** `assignment_id`  ·  **Columns:** 5
+- **References:** `hr.employee`, `sched.service_team`, `sched.shift`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| assignment_id | uuid | no | PK |
+| shift_id | uuid | no | FK to sched.shift |
+| service_date | date | no |  |
+| service_team_id | uuid | yes | FK to sched.service_team |
+| employee_id | uuid | yes | FK to hr.employee |
 
 ### sched.team
 
