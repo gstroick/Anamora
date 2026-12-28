@@ -7,15 +7,15 @@ const SPEED = 40000 / 3600; // metres per second
 
 export const VEHICLES = [
   { id: 'aster', name: 'Team Aster', kind: 'field', color: '#7b2fbf', note: 'Ordinary shift', visit: 60, legs: [
-    { to: C('c1', 'Chen', '4120 France Ave S', 44.92835, -93.32916) }, { to: C('c2', 'Haugen', '905 W 50th St', 44.91226, -93.29094) }, { to: C('c3', 'Moreno', '8950 Penn Ave S', 44.84141, -93.30894) }] },
+    { to: C('c1', 'Chen', '101 Sample St', 44.92835, -93.32916) }, { to: C('c2', 'Haugen', '102 Sample St', 44.91226, -93.29094) }, { to: C('c3', 'Moreno', '103 Sample St', 44.84141, -93.30894) }] },
   { id: 'birch', name: 'Team Birch', kind: 'field', color: '#2e8b6f', note: 'Traffic light near a client, then a 6-minute fuel stop', visit: 60, legs: [
-    { to: C('c4', 'Berg', '640 Grand Ave', 44.93984, -93.12751), pause: { left: 110, secs: 90 } }, { to: C('c5', 'Park', '1730 Randolph Ave', 44.92696, -93.17507), pause: { at: 0.5, secs: 360 } }] },
+    { to: C('c4', 'Berg', '104 Sample St', 44.93984, -93.12751), pause: { left: 110, secs: 90 } }, { to: C('c5', 'Park', '105 Sample St', 44.92696, -93.17507), pause: { at: 0.5, secs: 360 } }] },
   { id: 'cedar', name: 'Team Cedar', kind: 'field', color: '#c0762b', note: 'Parks 400 m from the second client', visit: 60, legs: [
-    { to: C('c6', 'Abdi', '2900 Cedar Lake Rd', 44.95819, -93.32686) }, { to: C('c7', 'Larson', '3500 Plymouth Blvd', 45.02222, -93.47733), far: 400 }] },
+    { to: C('c6', 'Abdi', '106 Sample St', 44.95819, -93.32686) }, { to: C('c7', 'Larson', '107 Sample St', 45.02222, -93.47733), far: 400 }] },
   { id: 'alma', name: 'Aftercare 1', kind: 'aftercare', color: '#2f6fb0', note: 'Short visits; re-parks during the first', visit: 10, legs: [
-    { to: C('c8', 'Olson', '7009 York Ave S', 44.87615, -93.32102), repark: true }, { to: C('c9', 'Nguyen', '6300 Walker St', 44.93899, -93.35943) }, { to: C('c10', 'Schmidt', '11000 Minnetonka Blvd', 44.94506, -93.41863) }] },
+    { to: C('c8', 'Olson', '108 Sample St', 44.87615, -93.32102), repark: true }, { to: C('c9', 'Nguyen', '109 Sample St', 44.93899, -93.35943) }, { to: C('c10', 'Schmidt', '110 Sample St', 44.94506, -93.41863) }] },
   { id: 'aft2', name: 'Aftercare 2', kind: 'aftercare', color: '#b0366f', note: 'Loses signal for 12 minutes', visit: 10, legs: [
-    { to: C('c11', 'Ibrahim', '15000 Pennock Ln', 44.73195, -93.22291), loss: { at: 0.3, secs: 720 } }, { to: C('c12', 'Walsh', '5801 Brooklyn Blvd', 45.06032, -93.32494) }] },
+    { to: C('c11', 'Ibrahim', '111 Sample St', 44.73195, -93.22291), loss: { at: 0.3, secs: 720 } }, { to: C('c12', 'Walsh', '112 Sample St', 45.06032, -93.32494) }] },
 ];
 export const stopsOf = (v) => [...v.legs.map((l) => l.to), DEPOT];
 
