@@ -9,3 +9,4 @@
 8. Intake record: after intake, booking, cancelling, payment, stage, task and call log changes update the stored values.
 9. Travel: every visit holds the drive before arrival (30 minutes by default, adjustable). The drive must fall inside the shift and cannot overlap another visit, so a 5-hour shift holds about 3 field visits (1 hour plus travel).
 10. Aftercare: Aftercare > Visits, or Schedule > Add aftercare visit. Up to 10 minutes with the family plus travel, about 7 visits per shift.
+11. GPS simulation: Operations > GPS simulation. Start, Skip 10 minutes and Restart work; arrivals and departures are listed; Team Cedar needs "Mark arrived"; the client link shows the vehicle only when heading to that client; an out-of-range setting warns immediately.

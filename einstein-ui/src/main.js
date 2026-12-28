@@ -11,6 +11,7 @@ import * as after from './after.js';
 import * as mgmt from './mgmt.js';
 import * as sch from './schedule.js';
 import * as adm from './admin.js';
+import { simulation } from './sim.js';
 import { records } from './records.js';
 const REC = { id: 'records', label: 'Records', icon: 'pen', alias: ['records', 'forms'] };
 
@@ -19,9 +20,9 @@ const ROLES = {
     nav: [{ id: 'queue', label: 'Cases', icon: 'list', alias: ['cases', 'queue'] }, { id: 'new', label: 'New inquiry', icon: 'plus', alias: ['new inquiry'] }, { id: 'schedule', label: 'Schedule', icon: 'calendar', alias: ['schedule', 'calendar', 'appointments'] }, REC],
     screens: { queue: care.queue, new: care.newCase, case: care.detail, edit: care.editCase, schedule: sch.schedule, records: records('care') }, titles: { queue: 'Case queue', new: 'New inquiry', case: 'Case', edit: 'Edit client and pet', schedule: 'Schedule', records: 'Records' } },
   ops: { label: 'Operations', who: 'Operations Lead', blurb: 'Routes, inventory, readiness, cooler logs', icon: 'truck', start: 'route',
-    nav: [{ id: 'route', label: 'Route', icon: 'route' }, { id: 'inventory', label: 'Inventory', icon: 'box' }, { id: 'readiness', label: 'Readiness', icon: 'check', alias: ['ready', 'logs'] },
+    nav: [{ id: 'route', label: 'Route', icon: 'route' }, { id: 'sim', label: 'GPS simulation', icon: 'truck', alias: ['simulation', 'gps simulation'] }, { id: 'inventory', label: 'Inventory', icon: 'box' }, { id: 'readiness', label: 'Readiness', icon: 'check', alias: ['ready', 'logs'] },
       { id: 'shifts', label: 'Shifts', icon: 'calendar', alias: ['shifts', 'shift'] }, { id: 'staffschedule', label: 'Staff schedule', icon: 'calendar', alias: ['staff schedule', 'schedule', 'availability'] }, { id: 'staff', label: 'Staff', icon: 'heart', alias: ['staff', 'staff profile'] }, { id: 'teams', label: 'Field teams', icon: 'swap', alias: ['field team', 'teams'] }, { id: 'office', label: 'Office', icon: 'home', alias: ['office', 'anamora office'] }, REC],
-    screens: { route: ops.route, inventory: ops.inventory, readiness: ops.readiness, shifts: adm.shiftScreen, staffschedule: adm.staffScheduleScreen, staff: adm.staffScreen, teams: adm.fieldTeamScreen, office: adm.officeScreen, records: records('ops') }, titles: { route: 'Route', inventory: 'Inventory', readiness: 'Readiness and logs', shifts: 'Shifts', staffschedule: 'Staff schedule', staff: 'Staff profiles', teams: 'Field teams', office: 'Anamora office', records: 'Records' } },
+    screens: { route: ops.route, sim: simulation, inventory: ops.inventory, readiness: ops.readiness, shifts: adm.shiftScreen, staffschedule: adm.staffScheduleScreen, staff: adm.staffScreen, teams: adm.fieldTeamScreen, office: adm.officeScreen, records: records('ops') }, titles: { route: 'Route', sim: 'GPS simulation', inventory: 'Inventory', readiness: 'Readiness and logs', shifts: 'Shifts', staffschedule: 'Staff schedule', staff: 'Staff profiles', teams: 'Field teams', office: 'Anamora office', records: 'Records' } },
   guide: { label: 'Guide', who: 'Guide', blurb: 'Arrival, consent, payment, custody tag', icon: 'home', start: 'list',
     nav: [{ id: 'list', label: 'Visits', icon: 'home', alias: ['visits', 'today'] }, REC],
     screens: { list: (c) => fld.list(c, 'guide'), visit: fld.guideVisit, records: records('guide') }, titles: { list: "Today's visits", visit: 'Visit', records: 'Records' } },
