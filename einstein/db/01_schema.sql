@@ -535,15 +535,19 @@ CREATE TABLE sched.service_team_area (         -- geographic service areas a fie
   area_id         uuid NOT NULL REFERENCES hr.office_service_area(area_id),
   PRIMARY KEY (service_team_id, area_id)
 );
-CREATE TABLE sched.shift (                     -- working shifts Operations defines for each role
+CREATE TABLE sched.shift (                     -- working hours Operations draws for each role
   shift_id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   office_id    uuid NOT NULL REFERENCES hr.office(office_id),
   shift_role   text NOT NULL CHECK (shift_role IN ('field_team','care_coordinator','operations','aftercare')),
-  name         text NOT NULL,
   start_time   time NOT NULL,
-  end_time     time NOT NULL CHECK (end_time > start_time),
-  day_pattern  text NOT NULL DEFAULT 'daily' CHECK (day_pattern IN ('daily','mon_thu')),
+  end_time     time NOT NULL CHECK (end_time > start_time),  -- 24:00 means midnight at the end of the day
+  is_on_call   boolean NOT NULL DEFAULT false CHECK (NOT is_on_call OR shift_role IN ('field_team','aftercare')),
   is_active    boolean NOT NULL DEFAULT true
+);
+CREATE TABLE sched.shift_date (                -- the dates each shift applies to
+  shift_id     uuid NOT NULL REFERENCES sched.shift(shift_id),
+  service_date date NOT NULL,
+  PRIMARY KEY (shift_id, service_date)
 );
 CREATE TABLE sched.shift_assignment (          -- one field team or one staff member on a shift on one date
   assignment_id   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
