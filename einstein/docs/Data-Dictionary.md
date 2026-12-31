@@ -1,6 +1,6 @@
 # Einstein Data Dictionary
 
-Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 120 tables and 7 reporting views, listed with the schema as prefix.
+Generated from the validated schema (`db/schema.json`). Columns: name, type, null, key. Includes the 121 tables and 7 reporting views, listed with the schema as prefix.
 
 
 
@@ -115,8 +115,9 @@ Generated from the validated schema (`db/schema.json`). Columns: name, type, nul
 | `sched.route_stop` | Ordered stop on a route with planned and actual times and override reason. | 9 |
 | `sched.service_team` | Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule. | 7 |
 | `sched.service_team_area` | Service area covered by a field team. | 2 |
-| `sched.shift` | Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday. | 8 |
+| `sched.shift` | Working hours, regular or on-call, drawn by Operations for a role (field team, care coordinator, operations or aftercare) at an office. | 7 |
 | `sched.shift_assignment` | A field team or staff member placed on a shift for one date. | 5 |
+| `sched.shift_date` | A date on which a shift applies. | 2 |
 | `sched.team` | Daily team: Guide, veterinarian and vehicle for a service date. | 6 |
 | `sched.vehicle` | Service vehicle with encrypted plate, locked controlled-substance storage and temperature logger flags. | 6 |
 | `visit.consent_record` | Signed consent with template version, signer, authority check, signature image and witness. | 11 |
@@ -2521,11 +2522,11 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 ### sched.shift
 
 <!-- TABLE-ENTRY:BEGIN -->
-**Purpose.** Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday.
+**Purpose.** Working hours, regular or on-call, drawn by Operations for a role (field team, care coordinator, operations or aftercare) at an office.
 
-- **Primary key:** `shift_id`  ·  **Columns:** 8
+- **Primary key:** `shift_id`  ·  **Columns:** 7
 - **References:** `hr.office`
-- **Referenced by:** `sched.shift_assignment`
+- **Referenced by:** `sched.shift_assignment`, `sched.shift_date`
 <!-- TABLE-ENTRY:END -->
 
 | Column | Type | Null | Key |
@@ -2533,10 +2534,9 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | shift_id | uuid | no | PK |
 | office_id | uuid | no | FK to hr.office |
 | shift_role | text | no |  |
-| name | text | no |  |
 | start_time | time without time zone | no |  |
 | end_time | time without time zone | no |  |
-| day_pattern | text | no |  |
+| is_on_call | boolean | no |  |
 | is_active | boolean | no |  |
 
 ### sched.shift_assignment
@@ -2556,6 +2556,21 @@ Each table below carries an entry (purpose, keys, relationships, integrity rules
 | service_date | date | no |  |
 | service_team_id | uuid | yes | FK to sched.service_team |
 | employee_id | uuid | yes | FK to hr.employee |
+
+### sched.shift_date
+
+<!-- TABLE-ENTRY:BEGIN -->
+**Purpose.** A date on which a shift applies.
+
+- **Primary key:** `shift_id`, `service_date`  ·  **Columns:** 2
+- **References:** `sched.shift`
+- **Referenced by:** none
+<!-- TABLE-ENTRY:END -->
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| shift_id | uuid | no | PK, FK to sched.shift |
+| service_date | date | no | PK |
 
 ### sched.team
 

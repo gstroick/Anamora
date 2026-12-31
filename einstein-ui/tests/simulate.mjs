@@ -2,6 +2,19 @@
 import { actions, TB, session, getCase, db } from '../src/store.js';
 import { startSession } from '../src/pqc.js';
 import { ymd, addDays } from '../src/capture.js';
+import { defaultOffice, fieldTeams, staffWithRole } from '../src/availability.js';
+
+/** Shifts are not pre-defined, so tests draw morning and afternoon hours and put every team and office role on them. */
+export async function standardShifts(days = 140) {
+  const office = defaultOffice(), dates = Array.from({ length: days }, (_, i) => addDays(ymd(new Date()), i));
+  const hours = { care_coordinator: ['08:00', '13:00', '18:00'], field_team: ['08:00', '13:00', '18:00'], aftercare: ['08:00', '13:00', '18:00'], operations: ['10:00', '15:00', '20:00'] };
+  const blocks = Object.entries(hours).flatMap(([role, [a, b, c]]) => [{ role, on_call: false, start: a, end: b }, { role, on_call: false, start: b, end: c }]);
+  await actions.saveShifts(office, blocks, dates);
+  for (const s of TB.where('sched.shift', (x) => x.office_id === office)) {
+    const ids = s.shift_role === 'field_team' ? fieldTeams(office).map((t) => t.service_team_id) : staffWithRole(s.shift_role, office).map((e) => e.employee_id);
+    await actions.scheduleShift(s.shift_id, ids, dates[0], dates.at(-1), 'daily');
+  }
+}
 
 export const sampleIntake = (over = {}) => ({
   first_name: 'Test', last_name: 'Family', email: 'test.family@example.com', accommodations: '',
@@ -20,6 +33,7 @@ export async function simulate() {
   const id = await actions.newCase(d); const c = getCase(id);
   await actions.editCase(id, { ...d, pet_name: 'Biscuit', weight: '60', serviceSame: true });
   const pid = await actions.newPatient(c.clientId, { pet_name: 'Mochi', species: 'feline', sex: 'female', weight: '9', weight_unit: 'lbs', weight_basis: 'actual', age_years: '4', age_months: '0' });
+  await standardShifts();
   const team = TB.rows('sched.service_team')[0].service_team_id, day = ymd(new Date(Date.now() + 3 * 864e5));
   const r1 = await actions.addAppointment({ client_id: c.clientId, patient_id: c.patientId, team_id: team, date: day, time: '09:00', duration: 60, type: 'euthanasia' });
   const clash = await actions.addAppointment({ client_id: c.clientId, patient_id: pid, team_id: team, date: day, time: '09:30', duration: 30, type: 'aftercare_delivery' });
@@ -39,9 +53,8 @@ export async function addOperations() {
   const person = (first, roles) => actions.saveStaff(null, { first_name: first, last_name: 'Tester', email: `${first}.tester@anamora.example`, personal_email: '', office_id: office.id, street_address: '2 Test Way', apt_suite: '', city: 'Duluth', state_code: 'MN', zip5: '55802',
     phones: [{ number: '218-555-0111', label: 'mobile', primary: true }], roles, licensures: roles.includes('veterinarian') ? [{ credential: 'DVM', state_code: 'MN' }, { credential: 'DVM', state_code: 'wi' }] : [], has_dea: roles.includes('veterinarian'), dea_number: 'DEMO-TEST-1' });
   const guide = await person('Gail', ['guide']), vet = await person('Vaughn', ['veterinarian']);
-  const area = TB.where('hr.office_service_area', { office_id: office.id })[0].area_id;
-  const team = await actions.saveFieldTeam(null, { name: 'Team North', office_id: office.id, guide_id: guide.id, veterinarian_id: vet.id, areas: [area] });
+  const team = await actions.saveFieldTeam(null, { name: 'Team North', office_id: office.id, guide_id: guide.id, veterinarian_id: vet.id });
   await actions.setSchedule([guide.id, vet.id], [ymd(new Date(Date.now() + 20 * 864e5))], [18, 19, 20], 'on_call');
-  return { office: office.id, guide: guide.id, vet: vet.id, team: team.id, area };
+  return { office: office.id, guide: guide.id, vet: vet.id, team: team.id };
 }
 if (process.argv[1] && process.argv[1].endsWith('simulate.mjs')) { const r = await simulate(); console.log(JSON.stringify(r)); }

@@ -1,12 +1,12 @@
 // Operations windows: Anamora offices, staff profiles, field teams and the staff schedule.
 import { h } from './util.js';
-import { field, check, btn, card, chip, empty, kv, liveWarnings, setWarning } from './ui.js';
+import { field, check, btn, card, chip, empty, liveWarnings, setWarning } from './ui.js';
 import * as TB from './tables.js';
 import { actions, toast } from './store.js';
 import { phoneRows } from './intakeform.js';
 import { calendarPopup } from './schedule.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, shiftLoad, SHIFT_ROLES, DAY_PATTERNS, shiftsFor, runsOn, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
+import { STATUSES, STAFF_ROLES, fullName, rolesOf, fieldTeams, officeAreas, defaultOffice, dayMap, personSlot, staffWithRole, isFieldStaff, lastSchedulable, weeklyDates, statusLabel } from './availability.js';
 import { ymd, addDays, parseYmd, toE164, formatPhone, dayText } from './capture.js';
 
 const val = (el, n) => (el.querySelector(`[name="${n}"]`) || {}).value || '';
@@ -132,38 +132,49 @@ export function staffScreen(ctx) {
 export function fieldTeamScreen(ctx) {
   const id = S.team || 'new', t = id !== 'new' ? TB.find('sched.service_team', id) || {} : {};
   const pick = (x) => { S.team = x; ctx.go('teams'); window.scrollTo({ top: 0 }); };
-  const chosen = new Set(t.service_team_id ? TB.where('sched.service_team_area', { service_team_id: t.service_team_id }).map((x) => x.area_id) : []);
   const officeSel = field({ label: 'Anamora office', name: 'tm_office', options: officeOptions(), value: t.office_id || defaultOffice(), mic: false, chars: 18 });
-  const host = h('div', {});
-  const draw = () => {
-    const office = officeSel.querySelector('select').value;
-    const people = (role) => [['', `Select a ${role === 'guide' ? 'Guide' : 'Veterinarian'}`], ...staffWithRole(role, office).map((p) => [p.employee_id, `${p.first_name} ${p.last_name}`])];
-    const areas = officeAreas(office);
-    host.replaceChildren(wrap(field({ label: 'Guide', name: 'tm_guide', options: people('guide'), value: t.guide_id || '', mic: false, chars: 24 }), field({ label: 'Veterinarian', name: 'tm_vet', options: people('veterinarian'), value: t.veterinarian_id || '', mic: false, chars: 24 })),
-      h('h4', {}, 'Geographic service areas'), areas.length ? h('div', {}, ['county', 'city', 'neighborhood'].map((k) => { const l = areas.filter((a) => a.kind === k); return l.length ? h('fieldset', { class: 'areas' }, h('legend', {}, k === 'county' ? 'Counties' : k === 'city' ? 'Cities' : 'Neighborhoods'), h('div', { class: 'checks row' }, l.map((a) => { const c = check(a.name, chosen.has(a.area_id), (on) => { on ? chosen.add(a.area_id) : chosen.delete(a.area_id); }); c.querySelector('input').dataset.area = a.area_id; return c; }))) : null; })) : empty('Add service areas in the Anamora Office window first.'));
+  const office = () => officeSel.querySelector('select').value;
+  const dupPair = (g, v) => g && v && TB.rows('sched.service_team').find((x) => x.is_active !== false && x.service_team_id !== t.service_team_id && x.guide_id === g && x.veterinarian_id === v);
+  const ROLE = { guide: 'Guide', veterinarian: 'Veterinarian' };
+  /** People in `role` who are not yet paired with the person chosen in the other list. */
+  const open = (role, other) => staffWithRole(role, office()).filter((p) => !other || (p.employee_id !== other && !dupPair(...(role === 'guide' ? [p.employee_id, other] : [other, p.employee_id]))));
+  const options = (role, other) => [['', `Select a ${ROLE[role]}`], ...open(role, other).map((p) => [p.employee_id, `${p.first_name} ${p.last_name}`])];
+  const guide = field({ label: 'Guide', name: 'tm_guide', options: options('guide', t.veterinarian_id), value: t.guide_id || '', mic: false, chars: 24 });
+  const vet = field({ label: 'Veterinarian', name: 'tm_vet', options: options('veterinarian', t.guide_id), value: t.veterinarian_id || '', mic: false, chars: 24 });
+  const gs = guide.querySelector('select'), vs = vet.querySelector('select');
+  const refill = (select, role, other) => {
+    const had = select.value, list = options(role, other);
+    select.replaceChildren(...list.map(([v, l]) => h('option', { value: v }, l)));
+    select.value = list.some(([v]) => v === had) ? had : '';
+    return { dropped: !!had && !select.value, none: list.length === 1 };
   };
-  draw(); officeSel.querySelector('select').addEventListener('change', () => { chosen.clear(); draw(); });
+  const chose = (from, to, role) => {
+    const otherRole = role === 'guide' ? 'veterinarian' : 'guide';
+    const r = refill(to, otherRole, from.value);
+    setWarning(from, '');
+    setWarning(to, from.value && r.none ? `Every ${ROLE[otherRole]} at this office is already paired with this ${ROLE[role]}.` : r.dropped ? `That ${ROLE[otherRole]} is already paired with this ${ROLE[role]}. Choose another.` : '');
+    if (from.value && !to.value && !r.none) { to.focus(); try { to.showPicker(); } catch { /* the browser opens it on the next click */ } }
+  };
+  gs.addEventListener('change', () => chose(gs, vs, 'guide'));
+  vs.addEventListener('change', () => chose(vs, gs, 'veterinarian'));
+  officeSel.querySelector('select').addEventListener('change', () => { gs.value = vs.value = ''; refill(gs, 'guide', ''); refill(vs, 'veterinarian', ''); setWarning(gs, ''); setWarning(vs, ''); });
   const name = field({ label: 'Field team name', name: 'tm_name', value: t.name || '', required: true, chars: 24 });
   const dupName = (v) => TB.rows('sched.service_team').some((x) => x.service_team_id !== t.service_team_id && x.name.toLowerCase() === String(v).trim().toLowerCase());
-  const dupPair = (g, v) => g && v && TB.rows('sched.service_team').find((x) => x.service_team_id !== t.service_team_id && x.guide_id === g && x.veterinarian_id === v);
   const errors = errorList();
   const form = h('form', { class: 'intake', noValidate: true, onSubmit: async (e) => {
     e.preventDefault();
-    const d = { name: val(form, 'tm_name'), office_id: val(form, 'tm_office'), guide_id: val(form, 'tm_guide'), veterinarian_id: val(form, 'tm_vet'), areas: Array.from(form.querySelectorAll('[data-area]:checked')).map((x) => x.dataset.area) };
+    const d = { name: val(form, 'tm_name'), office_id: val(form, 'tm_office'), guide_id: val(form, 'tm_guide'), veterinarian_id: val(form, 'tm_vet') };
     const bad = [];
     if (!d.name.trim()) bad.push('Field team name is required'); else if (dupName(d.name)) bad.push('Another field team already has this name');
     if (!d.guide_id) bad.push('Select one Guide'); if (!d.veterinarian_id) bad.push('Select one Veterinarian');
     if (d.guide_id && d.guide_id === d.veterinarian_id) bad.push('The Guide and Veterinarian must be different people');
     const p = dupPair(d.guide_id, d.veterinarian_id); if (p) bad.push(`This Guide and Veterinarian are already ${p.name}`);
-    if (!d.areas.length) bad.push('Select at least one geographic service area');
     if (!showErrors(errors, bad)) return;
     const r = await actions.saveFieldTeam(t.service_team_id || null, d); S.team = r.id; toast('Field team saved'); ctx.go('teams');
-  } }, wrap(name, officeSel), host, errors, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn primary', 'data-primary': '' }, 'Save field team')));
+  } }, wrap(name, officeSel), wrap(guide, vet), errors, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn primary', 'data-primary': '' }, 'Save field team')));
   watch(form, 'tm_name', (v) => (dupName(v) ? 'Another field team already has this name.' : requiredRule('Field team name')(v)));
-  form.addEventListener('change', (e) => { const n = e.target.name; if (n !== 'tm_guide' && n !== 'tm_vet') return; const g = val(form, 'tm_guide'), v = val(form, 'tm_vet'), p = dupPair(g, v); setWarning(e.target, p ? `This Guide and Veterinarian are already ${p.name}.` : g && g === v ? 'The Guide and Veterinarian must be different people.' : ''); });
-  const areaNames = (tid) => TB.where('sched.service_team_area', { service_team_id: tid }).map((x) => TB.find('hr.office_service_area', x.area_id)?.name).filter(Boolean).join(', ');
   return h('div', { class: 'stack' }, card(t.service_team_id ? `Edit ${t.name}` : 'New field team', form),
-    chooser({ title: 'Field teams', items: fieldTeams().map((x) => ({ id: x.service_team_id, title: x.name, sub: `Guide ${fullName(x.guide_id)} · Veterinarian ${fullName(x.veterinarian_id)} · ${areaNames(x.service_team_id) || 'No service areas'}` })), current: t.service_team_id, onPick: pick, addLabel: 'Add a field team' }));
+    chooser({ title: 'Field teams', items: fieldTeams().map((x) => ({ id: x.service_team_id, title: x.name, sub: `Guide ${fullName(x.guide_id)} · Veterinarian ${fullName(x.veterinarian_id)}` })), current: t.service_team_id, onPick: pick, addLabel: 'Add a field team' }));
 }
 
 // ---------- staff schedule ----------
@@ -217,57 +228,4 @@ export function staffScheduleScreen(ctx) {
     bar);
 }
 
-// ---------- shifts ----------
-const W = { office: '', edit: '', shift: '', from: '', until: '', days: 'daily', picked: new Set(), date: ymd(new Date()) };
-const clock = (t) => new Date(2000, 0, 1, Number(t.slice(0, 2)), Number(t.slice(3, 5))).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-const hours = (s) => `${clock(s.start_time)} to ${clock(s.end_time)}`;
-const roleName = (k) => (SHIFT_ROLES.find(([v]) => v === k) || [k, k])[1];
-export function shiftScreen(ctx) {
-  const office = W.office || defaultOffice(), re = () => ctx.go('shifts'), list = shiftsFor(office);
-  const officeSel = field({ label: 'Anamora office', name: 'sh_office', options: officeOptions(), value: office, mic: false, chars: 18, onInput: (e) => { W.office = e.target.value; W.edit = W.shift = ''; W.picked.clear(); re(); } });
-
-  // define shifts
-  const cur = list.find((s) => s.shift_id === W.edit) || {}, errors = errorList();
-  const form = h('form', { class: 'intake', noValidate: true, onSubmit: async (e) => {
-    e.preventDefault();
-    const r = await actions.saveShift(cur.shift_id || null, { office_id: office, shift_role: val(form, 'sh_role'), name: val(form, 'sh_name'), start_time: val(form, 'sh_start'), end_time: val(form, 'sh_end'), day_pattern: val(form, 'sh_pattern') });
-    if (r.error) return showErrors(errors, [r.error]);
-    W.edit = ''; toast('Shift saved'); re();
-  } },
-    wrap(field({ label: 'Role', name: 'sh_role', options: SHIFT_ROLES, value: cur.shift_role || 'field_team', mic: false, chars: 20 }), field({ label: 'Shift name', name: 'sh_name', value: cur.name || '', chars: 16 }), field({ label: 'Starts', name: 'sh_start', type: 'time', value: (cur.start_time || '').slice(0, 5), mic: false }), field({ label: 'Ends', name: 'sh_end', type: 'time', value: (cur.end_time || '').slice(0, 5), mic: false }), field({ label: 'Runs', name: 'sh_pattern', options: DAY_PATTERNS, value: cur.day_pattern || 'daily', mic: false, chars: 24 })),
-    errors, h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn primary' }, cur.shift_id ? 'Save shift' : 'Add shift'), cur.shift_id ? btn('Remove shift', async () => { await actions.removeShift(cur.shift_id); W.edit = ''; toast('Shift removed'); re(); }, 'secondary') : null, cur.shift_id ? btn('Cancel', () => { W.edit = ''; re(); }, 'ghost') : null));
-  watch(form, 'sh_end', (v) => (v && val(form, 'sh_start') && v <= val(form, 'sh_start') ? 'The end time must be after the start time.' : ''));
-  const defs = card('Shifts by role', h('div', {}, h('ul', { class: 'records' }, list.map((s) => h('li', { class: s.shift_id === W.edit ? 'on' : '' }, h('div', {}, h('strong', {}, `${roleName(s.shift_role)}: ${s.name}`), h('span', { class: 'sub' }, `${hours(s)} · ${DAY_PATTERNS.find(([k]) => k === s.day_pattern)[1]}`)), btn('Edit', () => { W.edit = s.shift_id; re(); }, 'ghost', { 'aria-label': `Edit ${roleName(s.shift_role)} ${s.name}` })))), form));
-
-  // put teams and staff on a shift
-  const shift = list.find((s) => s.shift_id === W.shift) || list[0];
-  const people = !shift ? [] : shift.shift_role === 'field_team' ? fieldTeams(office).map((t) => [t.service_team_id, `${t.name} (${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)})`]) : staffWithRole(shift.shift_role, office).map((e) => [e.employee_id, fullName(e.employee_id)]);
-  const from = W.from || ymd(new Date()), until = W.until || addDays(from, 27);
-  const fromIn = field({ label: 'From', name: 'sh_from', type: 'date', value: from, mic: false }), untilIn = field({ label: 'Through', name: 'sh_until', type: 'date', value: until, mic: false });
-  for (const [el, key] of [[fromIn, 'from'], [untilIn, 'until']]) { const i = el.querySelector('input'); i.min = ymd(new Date()); i.max = lastSchedulable(); i.addEventListener('change', () => { W[key] = i.value; setWarning(i, i.value > lastSchedulable() ? 'Schedules can be set up to two years ahead.' : ''); }); }
-  const errors2 = errorList();
-  const run = async (remove) => {
-    const a = val(assign, 'sh_from'), b = val(assign, 'sh_until'), ids = people.map(([id]) => id).filter((id) => W.picked.has(id)), bad = [];
-    if (!ids.length) bad.push('Choose who to schedule'); if (!a || !b || b < a) bad.push('Choose a date range that ends on or after the start'); if (b > lastSchedulable()) bad.push('Schedules can be set up to two years ahead');
-    if (!showErrors(errors2, bad)) return;
-    const r = await actions.scheduleShift(shift.shift_id, ids, a, b, W.days, remove); toast(`${r.n} shift date${r.n === 1 ? '' : 's'} ${remove ? 'removed' : 'added'}`); re();
-  };
-  const assign = h('div', { class: 'intake' },
-    wrap(field({ label: 'Shift', name: 'sh_pick', options: list.map((s) => [s.shift_id, `${roleName(s.shift_role)}: ${s.name}, ${hours(s)}`]), value: shift ? shift.shift_id : '', mic: false, chars: 44, onInput: (e) => { W.shift = e.target.value; W.picked.clear(); re(); } }), fromIn, untilIn,
-      field({ label: 'Days', name: 'sh_days', options: [['daily', 'Every day the shift runs'], ['mon_thu', 'Monday through Thursday']], value: W.days, mic: false, chars: 26, onInput: (e) => { W.days = e.target.value; } })),
-    h('div', { class: 'checks row' }, people.map(([id, name]) => check(name, W.picked.has(id), (on) => { on ? W.picked.add(id) : W.picked.delete(id); }))),
-    people.length ? null : empty('No one at this office has this role yet.'), errors2,
-    h('div', { class: 'actions' }, btn('Add to shift', () => run(false), 'primary', { 'data-primary': '' }), btn('Remove from shift', () => run(true), 'secondary')));
-
-  // who is on each shift on one day
-  const day = field({ label: 'Show date', name: 'sh_day', type: 'date', value: W.date, mic: false });
-  const di = day.querySelector('input'); di.addEventListener('change', () => { if (di.value) { W.date = di.value; re(); } });
-  const who = (s) => TB.rows('sched.shift_assignment').filter((a) => a.shift_id === s.shift_id && a.service_date === W.date).map((a) => {
-    const name = a.service_team_id ? TB.find('sched.service_team', a.service_team_id)?.name : fullName(a.employee_id);
-    if (s.shift_role !== 'field_team' && s.shift_role !== 'aftercare') return name;
-    const load = shiftLoad(s, W.date, a.service_team_id || a.employee_id); return `${name} (${load.booked} of about ${load.capacity} visits)`;
-  }).sort().join(', ');
-  const roster = card(`On shift ${dayText(W.date)}`, h('div', {}, day, list.map((s) => kv(`${roleName(s.shift_role)}, ${hours(s)}`, !runsOn(s.day_pattern, W.date) ? 'Shift does not run this day' : who(s) || 'No one scheduled'))));
-
-  return h('div', { class: 'stack' }, officeSel, card('Schedule teams and staff', assign), roster, defs);
-}
+export { shiftScreen } from './shifts.js';

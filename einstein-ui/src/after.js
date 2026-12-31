@@ -6,7 +6,7 @@ import { caseDetails, petOf, appointments, apptView } from './view.js';
 import * as TB from './tables.js';
 import { toast } from './store.js';
 import { addAftercareVisit } from './schedule.js';
-import { staffWithRole, fullName, shiftsFor, shiftLoad, personDuty, defaultOffice, travelOf } from './availability.js';
+import { staffWithRole, fullName, shiftsOn, shiftHours, shiftLoad, personDuty, defaultOffice, travelOf } from './availability.js';
 import { ymd, dayText } from './capture.js';
 import { AFTERCARE_STATES, HOLDS, aftercareGuard, nextAftercare } from './domain.js';
 
@@ -39,8 +39,8 @@ export function visits(ctx) {
   day.querySelector('input').addEventListener('change', (e) => { if (e.target.value) { V.date = e.target.value; ctx.go('visits'); } });
   const person = (e) => {
     const list = appointments().filter((a) => a.employee_id === e.employee_id && ymd(new Date(a.window_start)) === V.date).sort((a, b) => new Date(a.window_start) - new Date(b.window_start));
-    const loads = shiftsFor(office, 'aftercare').filter((s) => TB.rows('sched.shift_assignment').some((a) => a.shift_id === s.shift_id && a.employee_id === e.employee_id && a.service_date === V.date))
-      .map((s) => { const l = shiftLoad(s, V.date, e.employee_id); return `${s.name}: ${l.booked} of about ${l.capacity} visits`; });
+    const loads = shiftsOn(office, V.date, 'aftercare').filter((s) => TB.rows('sched.shift_assignment').some((a) => a.shift_id === s.shift_id && a.employee_id === e.employee_id && a.service_date === V.date))
+      .map((s) => { const l = shiftLoad(s, V.date, e.employee_id); return `${shiftHours(s)}: ${l.booked} of about ${l.capacity} visits`; });
     return card(fullName(e.employee_id), h('div', {}, h('p', { class: 'hint' }, loads.join(' · ') || 'Not on a shift this day'),
       list.length ? h('ul', { class: 'records' }, list.map((a) => { const v = apptView(a); return h('li', {}, h('div', {}, h('strong', {}, `${v.start} · ${v.client} · ${v.pet}`), h('span', { class: 'sub' }, `${travelOf(a)} minutes travel · ${v.address || 'No service address'}`)), btn('Cancel visit', async () => { await actions.cancelAppointment(a.appointment_id); toast('Visit cancelled'); ctx.go('visits'); }, 'ghost')); })) : empty('No visits this day.')));
   };

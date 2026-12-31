@@ -1,13 +1,15 @@
 // Operations screen: GPS simulation of arrival and departure detection, Operations map and client link.
 import { h, hhmm } from './util.js';
 import { field, chip, btn, card, setWarning, empty } from './ui.js';
+import { streetMap } from './streetmap.js';
 import { createTracker, metres, DEFAULTS } from './tracking.js';
-import { VEHICLES, DEPOT, START, stopsOf, track } from './simdata.js';
+import { VEHICLES, DEPOT, START, stopsOf, track, positionAt } from './simdata.js';
 
 const tracks = VEHICLES.map(track);
 const END = Math.max(...tracks.map((r) => r.pings.at(-1).t));
 const settings = { radius: DEFAULTS.radius, dwell: DEFAULTS.dwell };
-let now = START, units, playing = false, speed = 120, filter = 'all', client = 'c1', eta = null, timer = null, paint = () => {};
+let now = START, units, playing = false, speed = 120, filter = 'all', client = 'c1', eta = null, timer = null, maps = [], paint = () => {};
+const TICK = 100, SPEED = 40000 / 3600; // screen refresh in milliseconds; assumed driving speed in metres per second
 
 function reset() {
   now = START; playing = false; eta = null;
@@ -29,20 +31,20 @@ function status(u) {
 }
 
 // ---------- map ----------
-const NS = 'http://www.w3.org/2000/svg';
-const S = (tag, a, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
-function mapOf(list, stops, label) {
-  const pts = [DEPOT, ...stops, ...list.map((u) => u.tracker.state.last || DEPOT)], k = Math.cos((45 * Math.PI) / 180);
-  const all = label === 'ops' ? [DEPOT, ...VEHICLES.flatMap(stopsOf)] : pts;
-  const xs = all.map((p) => p.lng * k), ys = all.map((p) => -p.lat);
-  const size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 0.04) * 1.35;
-  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2, u = size / 100;
-  const X = (p) => p.lng * k, Y = (p) => -p.lat;
-  const text = (p, s, dy, bold) => { const t = S('text', { x: X(p) + 1.8 * u, y: Y(p) + dy * u, 'font-size': (innerWidth < 600 ? 4 : 2.8) * u, fill: 'currentColor', 'font-weight': bold ? 700 : 400 }); t.textContent = s; return t; };
-  return S('svg', { viewBox: `${cx - size / 2} ${cy - size / 2} ${size} ${size}`, class: 'simmap', role: 'img', 'aria-label': label === 'ops' ? 'Simulated Operations map of vehicles and stops' : 'Simulated map of your vehicle' },
-    ...stops.filter((p) => p.id !== 'depot').flatMap((p) => [S('circle', { cx: X(p), cy: Y(p), r: 1 * u, fill: 'none', stroke: 'currentColor', 'stroke-width': 0.35 * u }), text(p, p.name, -0.8)]),
-    S('rect', { x: X(DEPOT) - 1.3 * u, y: Y(DEPOT) - 1.3 * u, width: 2.6 * u, height: 2.6 * u, fill: 'currentColor' }), text(DEPOT, 'Depot', 3.4, true),
-    ...list.filter((x) => x.tracker.state.last).flatMap((x, n) => { const p = x.tracker.state.last; return [S('circle', { cx: X(p), cy: Y(p), r: 1.6 * u, fill: x.v.color, stroke: '#fff', 'stroke-width': 0.4 * u, opacity: lost(x) ? 0.4 : 1 }), text(p, x.v.name, 1 - n * 3, true)]; }));
+/** Where each vehicle is drawn. During a signal loss it stays, faded, at the last position received. */
+function markers(list) {
+  const at = list.map((u) => {
+    const silent = u.loss && now >= u.loss.from && now < u.loss.to;
+    return { id: u.v.id, name: u.v.name, color: u.v.color, faded: lost(u), ...positionAt(u.path, silent ? u.seen : now) };
+  });
+  const home = at.filter((p) => metres(p, DEPOT) < 60); // side by side while parked together
+  home.forEach((p, n) => { p.shift = (n - (home.length - 1) / 2) * 28; p.heading = 0; });
+  return at;
+}
+function mapPanel(label, tall) {
+  const el = h('div', { class: `streetmap${tall ? ' tall' : ''}` }), m = streetMap(el, label);
+  maps.push(m);
+  return { el, m };
 }
 
 // ---------- screen ----------
@@ -55,7 +57,7 @@ function setting(label, name, value, apply) {
 }
 export function simulation() {
   if (!units) reset();
-  const live = h('div', { class: 'stack' }), view = h('div', {});
+  maps.forEach((m) => m.destroy()); maps = [];
   const play = btn('Start', () => { if (now >= END) reset(); playing = !playing; paint(); }, 'primary');
   const pick = (label, options, value, on) => field({ label, name: label, options, value, onInput: (e) => { on(e.target.value); paint(); } });
   const clockEl = h('p', { class: 'clock-read', 'aria-live': 'off' });
@@ -66,16 +68,35 @@ export function simulation() {
       pick('Show on map', [['all', 'All vehicles'], ['field', 'Field teams'], ['aftercare', 'Aftercare Coordinators'], ...VEHICLES.map((v) => [v.id, v.name])], filter, (v) => { filter = v; }),
       setting('Arrival distance (meters)', 'radius', settings.radius, (n) => { settings.radius = n; }),
       setting('Stationary time (minutes)', 'minutes', settings.dwell / 60, (n) => { settings.dwell = n * 60; })),
-    h('p', { class: 'hint' }, 'Synthetic clients and straight-line movement, not roads or live traffic. Changing a detection setting restarts the shift.')));
+    h('p', { class: 'hint' }, 'Synthetic clients. Vehicles follow real streets at a steady 40 km/h, without live traffic. Changing a detection setting restarts the shift.')));
   const clients = VEHICLES.flatMap((v) => v.legs.map((l) => [l.to.id, `${l.to.name} (${v.name})`]));
-  const clientCard = card('What the client sees', h('div', {}, pick('Client link', clients, client, (v) => { client = v; eta = null; }), view, h('div', { class: 'actions' }, btn('Refresh arrival time', () => { eta = null; paint(); }))));
+  const view = h('div', {}), own = mapPanel('Simulated map of your vehicle'), ops = mapPanel('Simulated Operations map of vehicles and stops', true);
+  const clientCard = card('What the client sees', h('div', {}, pick('Client link', clients, client, (v) => { client = v; eta = null; }), view, own.el, h('div', { class: 'actions' }, btn('Refresh arrival time', () => { eta = null; paint(); }))));
+  const fleet = h('ul', { class: 'simlist' }), log = h('div', {});
+  const opsCard = card('Operations map', h('div', {},
+    h('div', { class: 'actions mapfit' }, btn('Fit vehicles and stops', () => ops.m.fit([DEPOT, ...VEHICLES.flatMap(stopsOf)])), btn('Whole service area', () => ops.m.fitArea())),
+    ops.el, h('p', { class: 'hint' }, 'Zoom with the + and − buttons, the mouse wheel or a two-finger pinch. Drag to move. The dashed line marks the counties served.'), fleet));
+  const live = h('div', { class: 'stack' }, opsCard, card('Detected events', log));
+  ops.m.fit([DEPOT, ...VEHICLES.flatMap(stopsOf)]);
 
+  const seen = {}; // lists are rebuilt only when their content changes, so their buttons stay clickable
+  const changed = (key, value) => { if (seen[key] === value) return false; seen[key] = value; return true; };
   function clientView() {
     const u = units.find((x) => x.stops.some((s) => s.id === client)), s = u.tracker.state, idx = u.stops.findIndex((p) => p.id === client), dest = u.stops[idx];
-    if (s.events.some((e) => e.type === 'arrived' && e.stop === client)) return h('p', { class: 'gate good' }, 'Your team has arrived. Vehicle tracking has ended.');
-    if (!(s.phase === 'driving' && s.next === idx && s.revealed)) return empty('Your vehicle will appear once it is heading to you.');
-    if (!eta || eta.id !== client) eta = { id: client, at: now, mins: Math.max(5, Math.round(metres(s.last, dest) / (40000 / 60) / 5) * 5) };
-    return h('div', {}, h('p', { class: 'gate good' }, `On the way. About ${eta.mins} minutes, arriving near ${clock(eta.at + eta.mins * 60)} (calculated ${clock(eta.at)}).`), lost(u) ? h('p', { class: 'gate bad' }, `Position last updated ${clock(u.seen)}.`) : null, mapOf([u], [dest], 'client'));
+    const arrived = s.events.some((e) => e.type === 'arrived' && e.stop === client);
+    const visible = !arrived && s.phase === 'driving' && s.next === idx && s.revealed;
+    own.el.hidden = !visible;
+    if (!visible) {
+      if (changed('view', arrived ? 'arrived' : 'waiting')) view.replaceChildren(arrived ? h('p', { class: 'gate good' }, 'Your team has arrived. Vehicle tracking has ended.') : empty('Your vehicle will appear once it is heading to you.'));
+      return;
+    }
+    if (!eta || eta.id !== client) eta = { id: client, at: now, mins: Math.max(5, Math.round(positionAt(u.path, u.seen).left / SPEED / 60 / 5) * 5) };
+    const [car] = markers([u]);
+    if (changed('view', `${client} ${eta.at} ${lost(u) ? u.seen : ''}`)) view.replaceChildren(h('p', { class: 'gate good' }, `On the way. About ${eta.mins} minutes, arriving near ${clock(eta.at + eta.mins * 60)} (calculated ${clock(eta.at)}).`), ...(lost(u) ? [h('p', { class: 'gate bad' }, `Position last updated ${clock(u.seen)}.`)] : []));
+    const fresh = changed('ownFit', client);
+    if (fresh) own.m.setStops([dest]);
+    own.m.setVehicles([car]);
+    if (fresh || !own.m.contains(car)) own.m.fit([car, dest]);
   }
   function events() {
     const rows = units.flatMap((u) => u.tracker.state.events.map((e) => ({ u, e, real: u.truth.find((x) => x.type === e.type && x.stop === e.stop) }))).sort((a, b) => b.e.t - a.e.t);
@@ -85,21 +106,26 @@ export function simulation() {
   }
   paint = () => {
     play.textContent = playing ? 'Pause' : now >= END ? 'Play again' : now > START ? 'Resume' : 'Start';
-    clockEl.textContent = clock(now);
+    clockEl.textContent = clock(Math.floor(now));
     const shown = units.filter((u) => filter === 'all' || u.v.kind === filter || u.v.id === filter);
-    live.replaceChildren(
-      card('Operations map', h('div', {}, mapOf(shown, shown.flatMap((u) => u.stops), 'ops'),
-        h('ul', { class: 'simlist' }, shown.map((u) => { const [text, kind] = status(u), s = u.tracker.state; return h('li', {}, h('span', { class: 'dot', style: { background: u.v.color } }), h('div', {}, h('strong', {}, u.v.name), h('span', { class: 'sub' }, u.v.note)),
-          h('div', { class: 'simstate' }, chip(text, kind), lost(u) ? chip(`No signal since ${clock(u.seen)}`, 'warn') : null, s.alert ? btn('Mark arrived', () => { u.tracker.correct(); paint(); }) : null)); })))),
-      card('Detected events', events()));
-    view.replaceChildren(clientView());
+    if (changed('stops', filter)) ops.m.setStops([DEPOT, ...shown.flatMap((u) => u.stops).filter((p) => p.id !== 'depot')]);
+    ops.m.setVehicles(markers(shown));
+    const rows = shown.map((u) => ({ u, state: status(u), silent: lost(u) ? clock(u.seen) : '', alert: u.tracker.state.alert }));
+    if (changed('fleet', JSON.stringify(rows.map((r) => [r.u.v.id, r.state, r.silent, r.alert])))) {
+      fleet.replaceChildren(...rows.map(({ u, state: [text, kind], silent, alert }) => h('li', {}, h('span', { class: 'dot', style: { background: u.v.color } }), h('div', {}, h('strong', {}, u.v.name), h('span', { class: 'sub' }, u.v.note)),
+        h('div', { class: 'simstate' }, chip(text, kind), silent ? chip(`No signal since ${silent}`, 'warn') : null, alert ? btn('Mark arrived', () => { u.tracker.correct(); paint(); }) : null))));
+    }
+    if (changed('events', JSON.stringify(units.map((u) => u.tracker.state.events.length)))) log.replaceChildren(events());
+    clientView();
   };
   clearInterval(timer);
+  let onScreen = false;
   timer = setInterval(() => {
-    if (!live.isConnected) { clearInterval(timer); playing = false; return; }
+    if (live.isConnected) onScreen = true;
+    else { if (onScreen) { clearInterval(timer); playing = false; } return; }
     if (!playing) return;
-    advance(now + speed / 2); if (now >= END) playing = false; paint();
-  }, 500);
+    advance(now + (speed * TICK) / 1000); if (now >= END) playing = false; paint();
+  }, TICK);
   paint();
   return h('div', { class: 'stack' }, controls, clientCard, live);
 }

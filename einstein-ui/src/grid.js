@@ -51,16 +51,36 @@ export function dayGrid({ columns, key, selection, onSelect, onCell, label }) {
   return box;
 }
 
-/** Columns for the chosen office and roles: one per staff member, or one per field team when Field Team is selected. */
+// Left to right: Guides, Veterinarians, Care Coordinators, Field Teams, Aftercare Coordinators, Operations.
+export const COLUMN_ORDER = ['guide', 'veterinarian', 'care_coordinator', 'field_team', 'aftercare', 'operations'];
+const roleLabel = (k) => (ROLE_CHOICES.find(([v]) => v === k) || [k, k])[1];
+/** A team that is working one of its own visits shows as scheduled; unavailable is only for members who cannot take a visit. */
+function teamCell(map, team, i) {
+  const busy = [team.guide_id, team.veterinarian_id].map((id) => personSlot(map, id, i)).filter(Boolean);
+  if (!busy.length) return null;
+  if (busy.every((v) => v.status === 'scheduled' && (!v.appt || v.appt.service_team_id === team.service_team_id))) return { status: 'scheduled', title: 'booked appointment' };
+  return { status: 'unavailable', title: teamSlot(map, team, i).why };
+}
+/** columns: one per staff member of the chosen roles (all roles when none is chosen), and one per field team. */
 export function scheduleColumns(officeId, roles, map, date) {
-  const cols = [], all = !roles.size;
-  if (roles.has('field_team')) for (const t of fieldTeams(officeId)) cols.push({ label: t.name, duty: date ? teamDuty(date, t.service_team_id) : null, sub: `${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)}`, team: t, ids: [t.guide_id, t.veterinarian_id], cell: (i) => { const v = teamSlot(map, t, i); return v ? { status: 'unavailable', title: v.why } : null; } });
-  const people = TB.rows('hr.employee').filter((e) => e.is_active !== false && (!officeId || e.office_id === officeId) && (all || rolesOf(e.employee_id).some((r) => roles.has(r))) && (!all || rolesOf(e.employee_id).some((r) => STAFF_ROLES.some(([k]) => k === r))))
-    .sort((a, b) => { const rank = (x) => STAFF_ROLES.findIndex(([k]) => rolesOf(x.employee_id).includes(k)); return rank(a) - rank(b) || a.first_name.localeCompare(b.first_name); });
-  for (const e of people) cols.push({ duty: date ? personDuty(date, e.employee_id) : null, label: `${e.first_name} ${e.last_name}`, sub: STAFF_ROLES.filter(([k]) => rolesOf(e.employee_id).includes(k)).map(([, l]) => l).join(', '), ids: [e.employee_id], person: e, cell: (i) => { const v = personSlot(map, e.employee_id, i); return v ? { status: v.status, title: v.appt ? 'booked appointment' : '' } : null; } });
+  const all = !roles.size, wanted = COLUMN_ORDER.filter((k) => all || roles.has(k));
+  const people = TB.rows('hr.employee').filter((e) => e.is_active !== false && (!officeId || e.office_id === officeId)).sort((a, b) => a.first_name.localeCompare(b.first_name));
+  const listed = new Set(), cols = [];
+  for (const role of wanted) {
+    if (role === 'field_team') {
+      for (const t of fieldTeams(officeId)) cols.push({ label: t.name, duty: date ? teamDuty(date, t.service_team_id) : null, sub: `${fullName(t.guide_id)} + ${fullName(t.veterinarian_id)}`, team: t, ids: [t.guide_id, t.veterinarian_id], cell: (i) => teamCell(map, t, i) });
+      continue;
+    }
+    for (const e of people) {
+      if (listed.has(e.employee_id) || !rolesOf(e.employee_id).includes(role)) continue;
+      listed.add(e.employee_id);
+      cols.push({ duty: date ? personDuty(date, e.employee_id) : null, label: `${e.first_name} ${e.last_name}`, sub: [role, ...STAFF_ROLES.map(([k]) => k).filter((k) => k !== role && rolesOf(e.employee_id).includes(k))].map(roleLabel).join(', '), ids: [e.employee_id], person: e, cell: (i) => { const v = personSlot(map, e.employee_id, i); return v ? { status: v.status, title: v.appt ? 'booked appointment' : '' } : null; } });
+    }
+  }
   return cols;
 }
 export function roleFilter(selected, onChange, choices = ROLE_CHOICES) {
+  choices = [...choices].sort((a, b) => COLUMN_ORDER.indexOf(a[0]) - COLUMN_ORDER.indexOf(b[0]));
   return h('fieldset', { class: 'rolefilter' }, h('legend', {}, 'Roles to schedule'), h('div', { class: 'checks row' }, choices.map(([k, l]) => { const c = check(l, selected.has(k), (on) => { on ? selected.add(k) : selected.delete(k); onChange(); }); c.querySelector('input').dataset.rolefilter = k; return c; })));
 }
 

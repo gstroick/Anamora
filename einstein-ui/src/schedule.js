@@ -5,7 +5,7 @@ import * as TB from './tables.js';
 import { actions, getCase, toast } from './store.js';
 import { appointments, apptView, teamName, teamColor } from './view.js';
 import { dayGrid, legend, scheduleColumns, roleFilter } from './grid.js';
-import { dayMap, fieldTeams, defaultOffice, slotStart, slotText, bookingProblems, aftercareProblems, nextArrival, blockStart, travelOf, rolesOf, staffWithRole, fullName, TRAVEL_DEFAULT, TRAVEL_CHOICES, AFTERCARE_VISIT_MINUTES, isOpen, BOOKING_ROLE_CHOICES, teamDuty, SLOTS } from './availability.js';
+import { dayMap, fieldTeams, defaultOffice, slotStart, slotText, bookingProblems, aftercareProblems, nextArrival, blockStart, travelOf, rolesOf, staffWithRole, fullName, TRAVEL_DEFAULT, TRAVEL_CHOICES, shiftsOn, AFTERCARE_VISIT_MINUTES, isOpen, BOOKING_ROLE_CHOICES, teamDuty, SLOTS } from './availability.js';
 import { intakeForm, petSection } from './intakeform.js';
 import { DURATIONS, ymd, parseYmd, addDays, viewDays, onDay, mergeRuns, slotSpan, monthGrid, dayText, minutesOf, timeText } from './capture.js';
 
@@ -111,7 +111,8 @@ function availabilityView(day, ctx) {
     return { ...col, cell };
   });
   const note = hidden ? h('p', { class: 'hint', role: 'status' }, `${hidden} not shown because ${hidden === 1 ? 'it is' : 'they are'} not available ${S.start === '' ? 'on this day' : 'for this visit time'}.`) : null;
-  if (!cols.length) return h('div', {}, h('p', { class: 'empty' }, 'No one is available. Choose another time or day.'), note);
+  if (!cols.length) return h('div', {}, h('p', { class: 'empty' }, 'No one is available. Choose another time or day.'), unset, note);
+  const unset = !S.emergency && !shiftsOn(office(), day).some((s) => !s.is_on_call) ? h('p', { class: 'hint', role: 'status' }, 'No shifts are defined for this day. Operations can draw them in the Shifts window, or choose Emergency.') : null;
   const table = dayGrid({ columns: cols, key: 'care', label: `Availability for ${longDay(day)}`, onCell: (c, i) => {
     const col = cols[c], v = col.cell(i);
     if (v && v.appts && v.appts.length > 1) { const pick = modal('Visits in this half hour', h('ul', {}, v.appts.map((a) => apptLine(a, { go: (...x) => { pick.close(); ctx.go(...x); } })))); return pick; }
@@ -125,7 +126,7 @@ function availabilityView(day, ctx) {
     if (aftercare) return addAftercareVisit(ctx, { date: day, employee: col.ids[0], time, emergency: S.emergency });
     addAppointment(ctx, { date: day, team: col.team.service_team_id, duration: S.start === '' ? undefined : S.length, emergency: S.emergency, time });
   } });
-  return h('div', {}, table, note);
+  return h('div', {}, unset, table, note);
 }
 function tableView(days, ctx) {
   if (S.span === 'team') return availabilityView(days[0], ctx);

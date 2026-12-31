@@ -13,7 +13,8 @@ P = {
 "ref.breed":"Breed list per species, including Unknown; loaded from provided tables.",
 "ref.sex":"List of pet sex values (Female, Male).",
 "ref.species":"List of species (Canine, Feline).",
-"sched.shift":"Working shift for a role (field team, care coordinator, operations or aftercare) at an office, daily or Monday through Thursday.",
+"sched.shift":"Working hours, regular or on-call, drawn by Operations for a role (field team, care coordinator, operations or aftercare) at an office.",
+"sched.shift_date":"A date on which a shift applies.",
 "sched.shift_assignment":"A field team or staff member placed on a shift for one date.",
 "sched.service_team":"Anamora service team (for example Aster, Birch, Cedar) with its display color for the schedule.",
 "casework.case_file":"Intake case file for one family and pet; holds state, owner, next action and the seven Ready for Service flags.",
@@ -137,7 +138,7 @@ sql=open('db/02_integrity.sql').read()
 appendonly={m for m in re.findall(r"ON ([a-z_]+\.[a-z_]+) FOR EACH ROW EXECUTE FUNCTION platform.forbid_mutation",sql)}
 special={"visit.medical_record":"Locked once signed (trigger `trg_med_record_lock`); later changes are addenda.","casework.case_file":"State changes are written to `casework.case_state_history` by trigger `trg_case_state`."}
 tabs=[k for k in P]
-assert len(tabs)==120 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
+assert len(tabs)==121 and set(tabs)==set(pks), (len(tabs), set(pks)^set(tabs))
 md=open('docs/Data-Dictionary.md').read()
 md=re.sub(r"\n<!-- TABLE-ENTRY:BEGIN -->.*?<!-- TABLE-ENTRY:END -->\n","\n",md,flags=re.S)
 def entry(k):

@@ -53,3 +53,8 @@ The role screens now capture the schema's data elements; see `einstein/docs/UI-D
 - Records: a schema-driven screen per role for tables without a purpose-built screen. Management Data screen: SQL download and CSV import for breeds and referral veterinarians.
 - Voice: say "pause" to stop dictation and "resume" to continue, or use the Pause dictation button.
 - After a schema change run `node ../einstein/db/export_ui_meta.mjs` to refresh `src/schema-meta.json`.
+
+## Shifts and the street map
+No shifts are pre-defined. Operations draws hours per role in the Shifts window, then chooses the dates they apply to.
+
+The GPS simulation draws streets and water from U.S. Census Bureau TIGER/Line 2024 files for the seven-county metro (`public/mapdata.json`, rebuilt with `python3 tools/build_map.py`, which needs `pyshp`). Vehicle routes in `src/routes.js` are OpenStreetMap driving routes (ODbL). Vehicles move at a steady 40 km/h with no traffic.

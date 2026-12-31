@@ -6,7 +6,7 @@ import { record, seal } from './pqc.js';
 import * as TB from './tables.js';
 import { seedAll } from './seed.js';
 import { pointValues, pointRows, openingProblems, visitAddress, coverageText, byCode, openItems } from './intake-logic.js';
-import { bookingProblems, aftercareProblems, TRAVEL_DEFAULT, AFTERCARE_VISIT_MINUTES, membersOf, setSlots, isFieldStaff, assignShift, unassignShift, ensureDefaultShifts, officeAreas, defaultOffice, fullName } from './availability.js';
+import { bookingProblems, aftercareProblems, TRAVEL_DEFAULT, AFTERCARE_VISIT_MINUTES, membersOf, setSlots, isFieldStaff, assignShift, unassignShift, defineShifts, lastSchedulable, officeAreas, defaultOffice, fullName } from './availability.js';
 import { guessJurisdiction, COUNTIES } from './taxrates.js';
 import { saveIntake, writePatient, nextCaseNumber, resolveVet, resolveVetClinic } from './intake.js';
 import { me, employeeFor, session } from './session.js';
@@ -245,7 +245,7 @@ export const actions = {
       keep.add((ex || TB.ins('hr.office_service_area', v)).area_id);
     }
     for (const r of TB.where('hr.office_service_area', { office_id: id })) if (!keep.has(r.area_id)) { if (used.has(r.area_id)) TB.replaceWhere('sched.service_team_area', { area_id: r.area_id }, []); TB.del('hr.office_service_area', r.area_id); }
-    ensureDefaultShifts(id); await signed('office_save', id, {}); notify(); return { id };
+    await signed('office_save', id, {}); notify(); return { id };
   },
   async saveStaff(employeeId, s) {
     const vals = { first_name: s.first_name.trim(), last_name: s.last_name.trim(), email: s.email.trim(), personal_email: s.personal_email.trim() || null, office_id: s.office_id || null, street_address: s.street_address.trim() || null, apt_suite: s.apt_suite.trim() || null, city: s.city.trim() || null, state_code: s.state_code.trim().toUpperCase() || null, zip5: s.zip5.trim() || null };
@@ -267,20 +267,18 @@ export const actions = {
     const vals = { name: t.name.trim(), office_id: t.office_id, guide_id: t.guide_id, veterinarian_id: t.veterinarian_id, is_active: true };
     const colors = ['#7b2fbf', '#2e8b6f', '#c0762b', '#2f6fb0', '#a8447a', '#5c6b2f'];
     const row = teamId ? TB.upd('sched.service_team', teamId, vals) : TB.ins('sched.service_team', { ...vals, color_hex: colors[TB.rows('sched.service_team').length % colors.length] }), id = row.service_team_id;
-    TB.replaceWhere('sched.service_team_area', { service_team_id: id }, t.areas.map((area_id) => ({ service_team_id: id, area_id })));
+    if (t.areas) TB.replaceWhere('sched.service_team_area', { service_team_id: id }, t.areas.map((area_id) => ({ service_team_id: id, area_id })));
     const today = ymd(new Date());
     for (const x of TB.where('sched.team', (x) => x.service_team_id === id && x.service_date >= today)) Object.assign(x, { guide_id: t.guide_id, veterinarian_id: t.veterinarian_id });
     await signed('field_team_save', id, {}); notify(); return { id };
   },
   async setSchedule(employeeIds, dates, slots, status) { if (status === 'scheduled' && employeeIds.some(isFieldStaff)) return { error: 'Guides and veterinarians are scheduled only by booking their field team.' }; setSlots(employeeIds, dates, slots, status); await signed('staff_schedule', employeeIds[0], { people: employeeIds.length, days: dates.length, status }); notify(); },
-  async saveShift(shiftId, v) {
-    if (!v.name.trim() || !v.start_time || !v.end_time) return { error: 'Enter the shift name, start and end.' };
-    if (v.end_time <= v.start_time) return { error: 'The end time must be after the start time.' };
-    if ([v.start_time, v.end_time].some((t) => !['00', '30'].includes(t.slice(3, 5)))) return { error: 'Shifts start and end on the hour or half hour.' };
-    const vals = { ...v, name: v.name.trim() }; const id = shiftId ? (TB.upd('sched.shift', shiftId, vals), shiftId) : TB.ins('sched.shift', { ...vals, is_active: true }).shift_id;
-    await signed('shift_save', id, { role: v.shift_role }); notify(); return { id };
+  async saveShifts(officeId, blocks, dates, clear = []) {
+    const today = ymd(new Date()), last = lastSchedulable(), days = dates.filter((d) => d >= today && d <= last);
+    if (!blocks.length && !clear.length) return { error: 'Draw at least one shift, or check a box to clear a role.' };
+    if (!days.length) return { error: 'Choose the dates the shifts apply to, from today up to two years ahead.' };
+    const r = defineShifts(officeId, blocks, days, new Set(clear)); await signed('shift_define', officeId, { shifts: blocks.length, days: days.length, assignmentsRemoved: r.removed }); notify(); return { days: days.length, removed: r.removed };
   },
-  async removeShift(shiftId) { TB.upd('sched.shift', shiftId, { is_active: false }); await signed('shift_remove', shiftId, {}); notify(); },
   async scheduleShift(shiftId, ids, from, until, pattern, remove = false) { const n = (remove ? unassignShift : assignShift)(shiftId, ids, from, until, pattern); await signed(remove ? 'shift_unassign' : 'shift_assign', shiftId, { n }); notify(); return { n }; },
   async newPatient(clientId, d) { const p = writePatient(clientId, d, null, resolveVet(d.primary_vet), null); await signed('patient_create', p.patient_id, { client: clientId }); notify(); return p.patient_id; },
   async advanceCase(id) {
